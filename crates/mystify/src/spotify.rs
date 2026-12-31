@@ -560,6 +560,10 @@ impl Desk {
     }
     fn spotify_rail(&mut self, ui: &mut Ui) {
         let a = ui.available();
+        let b = sub(a, a.width() * 0.5 - 20., 12., 40., 40.);
+        if icon(ui, "unfold", b, Icon::Library, tr("Open library"), false) {
+            self.fold_library(false)
+        }
         let pin_tip = if self.extra.auto_hide_sidebar {
             tr("Pin sidebar")
         } else {
@@ -568,7 +572,7 @@ impl Desk {
         if icon(
             ui,
             "auto-hide-sidebar",
-            sub(a, a.width() * 0.5 - 17., 12., 34., 34.),
+            sub(a, a.width() * 0.5 - 17., 56., 34., 34.),
             Icon::Pin,
             pin_tip,
             self.extra.auto_hide_sidebar,
@@ -576,8 +580,8 @@ impl Desk {
             self.toggle_auto_hide_sidebar();
         }
         let shift = self.spotify_rail_download(ui, a);
-        let shift = shift + self.offline_rail_badge(ui, a, 50. + shift);
-        self.items(ui, Rect { min: vec2(a.left(), a.top() + 52. + shift), max: a.max }, true)
+        let shift = shift + self.offline_rail_badge(ui, a, 94. + shift);
+        self.items(ui, Rect { min: vec2(a.left(), a.top() + 96. + shift), max: a.max }, true)
     }
     fn lyrics_page(&mut self, ctx: &mut Context, a: Rect, song: &Track, shown: f32) {
         let color = self.v.dynamic_cover_color.unwrap_or_else(|| self.cover_color(Some((&song.art, song.color))));

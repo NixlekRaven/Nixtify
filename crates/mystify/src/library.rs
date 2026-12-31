@@ -1405,7 +1405,7 @@ impl Desk {
             self.cover(ui, a, &i.art, i.kind == LibraryKind::Artist, item_icon(i))
         }
     }
-    /// The library folded to covers. Click or drag its edge to open it.
+    /// The library folded to covers. A button at the top, or a press on its edge, opens it again.
     pub fn rail(&mut self, ui: &mut Ui, history: bool) {
         let a = ui.available();
         let mut y = 12.;
@@ -1415,6 +1415,15 @@ impl Desk {
             y += 66.;
         } else {
             y += 38.;
+            let open = sub(a, a.width() * 0.5 - 22., y, 44., 32.);
+            let r = side_button(ui, "unfold", open, Icon::Sidebar, tr("Open library"));
+            if r.hovered {
+                beside(ui, r.id, open, tr("Open library"))
+            }
+            if r.clicked() {
+                self.fold_library(false)
+            }
+            y += 40.;
         }
         let home_on = matches!(self.route, Route::Home(_));
         let home = sub(a, a.width() * 0.5 - 22., y, 44., 32.);

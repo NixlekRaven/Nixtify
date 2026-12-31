@@ -3213,7 +3213,11 @@ async fn folded_library_edge() {
         w.desk().fold_library(true);
         w.wait().await;
         assert!(w.desk().v.rail);
-        assert!(w.node_anywhere("Open library").is_none());
+        w.click("Open library");
+        w.wait().await;
+        assert!(!w.desk().v.rail, "{skin:?} button");
+        w.desk().fold_library(true);
+        w.wait().await;
         assert!(w.find("Library width").is_some());
         w.pull(160.).await;
         assert!(!w.desk().v.rail, "{skin:?} drag");
