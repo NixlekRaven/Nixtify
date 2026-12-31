@@ -1973,28 +1973,25 @@ fn evict_page_map(
                 .map(|t| self.saved(&t.uri));
             tray::thumbnail::liked(liked);
         }
-        let tip = match a.now_playing.as_ref().filter(|_| a.playing || a.paused) {
-            Some(t) => {
-                let artists = t.artist_names.trim();
-                if artists.is_empty() {
-                    format!("Mystify — {}", t.title)
-                } else {
-                    format!("Mystify — {} — {}", t.title, artists)
-                }
-            }
-            None => "Mystify".into(),
+        let (title, artists) = match a.now_playing.as_ref().filter(|_| a.playing || a.paused) {
+            Some(t) => (t.title.as_str(), t.artist_names.trim()),
+            None => ("", ""),
         };
         let playing = a.is_playing();
-        if self
-            .v
-            .last_tray
-            .as_ref()
-            .is_some_and(|(last_tip, last_playing)| last_tip == &tip && *last_playing == playing)
-        {
+        if self.v.last_tray.as_ref().is_some_and(|(lt, la, lp)| {
+            lt == title && la == artists && *lp == playing
+        }) {
             return;
         }
+        let tip = if title.is_empty() {
+            "Mystify".to_owned()
+        } else if artists.is_empty() {
+            format!("Mystify — {title}")
+        } else {
+            format!("Mystify — {title} — {artists}")
+        };
         tray::status(&tip, playing);
-        self.v.last_tray = Some((tip, playing));
+        self.v.last_tray = Some((title.to_owned(), artists.to_owned(), playing));
     }
     pub fn start(&mut self, label: &str, uri: &str, ts: &[Track], idx: usize) {
         if ts.is_empty() {

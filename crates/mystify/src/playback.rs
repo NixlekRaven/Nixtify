@@ -1484,7 +1484,7 @@ impl Desk {
         }
         for (entry, r) in entries.iter().zip(responses.iter()) {
             let t = &entry.item.track;
-            if r.rect.intersects(&ui.clip) {
+            if r.rect.intersects(&ui.clip) && ui.ctx.input.secondary_clicked && ui.ctx.input.pointer.is_some_and(|p| r.rect.contains(p)) {
                 self.v
                     .right_targets
                     .push((r.rect, Menu::track(t.clone(), None)));

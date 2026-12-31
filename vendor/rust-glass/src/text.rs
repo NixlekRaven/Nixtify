@@ -552,6 +552,7 @@ impl TextEngine {
             // during this frame.
             self.full = false;
             self.atlas.clear();
+            self.swash = SwashCache::new();
             self.shelf = Shelf::new(self.atlas_size);
             self.sprite_shelf = Shelf::new(SPRITE_ATLAS_SIZE);
             self.uploads.clear();
@@ -561,8 +562,11 @@ impl TextEngine {
             let (f, now, keep) = (self.frame, self.time, self.retention);
             // A budget keeps text that changes all the time, such as a clock,
             // from filling memory while the time limit has not passed.
-            let keep = if self.layouts.len() > 20_000 { 0.0 } else { keep };
+            let keep = if self.layouts.len() > 4_096 { 0.0 } else { keep };
             self.layouts.retain(|_, v| f - v.1 < 240 || now - v.2 < keep);
+            if self.layouts.capacity() > 8_192 && self.layouts.len() < 2_048 {
+                self.layouts.shrink_to_fit();
+            }
         }
     }
 

@@ -245,7 +245,9 @@ impl Desk {
                 let b = row(ui, ROW);
                 let (r, h) = hit(ui, "current", b, item_title(&song.uri, &song.title));
                 self.side_row(ui, b, &recent_item_from_track(&song), song.explicit, h, true);
-                self.v.right_targets.push((b, Menu::track(song.clone(), None)));
+                if ui.ctx.input.secondary_clicked && ui.ctx.input.pointer.is_some_and(|p| b.contains(p)) {
+                    self.v.right_targets.push((b, Menu::track(song.clone(), None)));
+                }
                 if r.secondary_clicked || r.clicked() && on_menu(ui, b) {
                     self.popup(ui.ctx, Menu::track(song, None))
                 } else if r.clicked() {
@@ -567,7 +569,9 @@ impl Desk {
         let b = sub(a, ROW_PAD, 50.5, a.width() - 2. * ROW_PAD, ROW);
         let (r, h) = hit(ui, "next", b, item_title(&t.uri, &t.title));
         self.side_row(ui, b, &recent_item_from_track(t), t.explicit, h, false);
-        self.v.right_targets.push((b, Menu::track(t.clone(), None)));
+        if ui.ctx.input.secondary_clicked && ui.ctx.input.pointer.is_some_and(|p| b.contains(p)) {
+            self.v.right_targets.push((b, Menu::track(t.clone(), None)));
+        }
         if r.secondary_clicked || r.clicked() && on_menu(ui, b) {
             self.popup(ui.ctx, Menu::track(t.clone(), None))
         } else if r.clicked() {
