@@ -1153,6 +1153,7 @@ mod imp {
         if icon.0.is_null() {
             icon = unsafe { LoadIconW(None, IDI_APPLICATION).unwrap_or(HICON::default()) };
         }
+        crate::instance::mark(hwnd);
         HWND_RAW.store(hwnd.0 as isize, Ordering::Relaxed);
         HICON_RAW.store(icon.0 as isize, Ordering::Relaxed);
         BUTTON_CREATED.store(thumbnail::register(), Ordering::Relaxed);
