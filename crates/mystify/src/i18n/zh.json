@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "留空以使用 Mystify 内置的 Discord 应用，或输入自定义的 Application ID。",
   "Double-click to play songs": "双击播放歌曲",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "需要双击歌曲行才会开始播放；单击将改为选中该行。",
-  "Save to Liked Songs": "保存到喜欢的歌曲"
+  "Save to Liked Songs": "保存到喜欢的歌曲",
+  "Show the widget on the desktop": "在桌面上显示小组件",
+  "Drag it anywhere. It shows the song, lyrics, queue, and playlists while Mystify runs.": "可拖到任意位置。Mystify 运行时显示歌曲、歌词、队列和歌单。"
 }

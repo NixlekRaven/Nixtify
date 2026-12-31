@@ -1239,6 +1239,8 @@ pub struct Extras {
     pub hide_menu_song: bool,
     /// macOS: the song and its controls around the notch.
     pub notch: bool,
+    /// macOS: the song, its queue and the playlists on the desktop.
+    pub desktop_widget: bool,
     /// macOS: the song and its lyrics over the lock screen and the screen saver.
     pub lock_screen: bool,
     /// One-time migration so existing installs switch from the legacy tray default to Quit.

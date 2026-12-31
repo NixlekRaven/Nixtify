@@ -485,6 +485,11 @@ impl Desk {
                         }
                         setting_hint(ui, tr("Move the pointer there for controls and lyrics."));
                     }
+                    if this.setting_switch(ui, tr("Show the widget on the desktop"), this.extra.desktop_widget) {
+                        this.extra.desktop_widget ^= true;
+                        this.save();
+                    }
+                    setting_hint(ui, tr("Drag it anywhere. It shows the song, lyrics, queue, and playlists while Mystify runs."));
                     if this.setting_switch(ui, tr("Show the song on the lock screen and screen saver"), this.extra.lock_screen) {
                         this.extra.lock_screen ^= true;
                         this.save();

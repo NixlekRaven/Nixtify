@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Оставьте пустым, чтобы использовать встроенное приложение Mystify для Discord, или введите свой Application ID.",
   "Double-click to play songs": "Двойной клик для воспроизведения треков",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "Запускать воспроизведение двойным кликом по строке трека; одиночный клик просто выделяет строку.",
-  "Save to Liked Songs": "Сохранить в «Любимые треки»"
+  "Save to Liked Songs": "Сохранить в «Любимые треки»",
+  "Show the widget on the desktop": "Показывать виджет на рабочем столе",
+  "Drag it anywhere. It shows the song, lyrics, queue, and playlists while Mystify runs.": "Перетащите его куда угодно. Показывает трек, текст, очередь и плейлисты, пока Mystify запущен."
 }

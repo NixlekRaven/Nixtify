@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Mystify के बिल्ट-इन Discord ऐप का उपयोग करने के लिए खाली छोड़ें, या कस्टम एप्लिकेशन ID दर्ज करें।",
   "Double-click to play songs": "गाने चलाने के लिए डबल-क्लिक करें",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "प्लेबैक शुरू करने के लिए ट्रैक पर डबल-क्लिक आवश्यक होगा; सिंगल क्लिक उसे चुनेगा।",
-  "Save to Liked Songs": "पसंद किए गए गानों में सहेजें"
+  "Save to Liked Songs": "पसंद किए गए गानों में सहेजें",
+  "Show the widget on the desktop": "डेस्कटॉप पर विजेट दिखाएँ",
+  "Drag it anywhere. It shows the song, lyrics, queue, and playlists while Mystify runs.": "इसे कहीं भी खींचें। Mystify चलने के दौरान यह गाना, बोल, कतार और प्लेलिस्ट दिखाता है।"
 }

@@ -780,6 +780,30 @@ impl Jobs {
         });
     }
 
+    /// The file of a cover, for the cards outside the window.
+    #[cfg(target_os = "macos")]
+    pub async fn cover_file(&self, url: String) -> Option<Vec<u8>> {
+        let key = url.clone();
+        if let Some(bytes) = tokio::task::spawn_blocking(move || Self::disk_art(&key)).await.ok()? {
+            return Some(bytes);
+        }
+        #[cfg(feature = "lab")]
+        if let Some(bytes) = lab::fixture::image(&url) {
+            return Some(bytes);
+        }
+        if !url.starts_with("https://") {
+            return None;
+        }
+        let _slot = self.limit.acquire().await.ok()?;
+        let bytes = tokio::time::timeout(Duration::from_secs(14), self.api.get_public_bytes(&url, &[("User-Agent", "Spotify/1.3.14.3042")])).await.ok()?.ok()?;
+        let _ = tokio::task::spawn_blocking({
+            let bytes = bytes.clone();
+            move || cover_cache::store(&url, &bytes)
+        })
+        .await;
+        Some(bytes)
+    }
+
     /// `full` keeps up to 1920 pixels instead of [`COVER_PX`].
     pub fn image(&self, url: String, avatar: bool, full: bool) {
         let j = self.clone();

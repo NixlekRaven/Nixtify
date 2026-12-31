@@ -48,6 +48,12 @@ pub fn song(song: Option<(&str, Option<objc2::rc::Retained<objc2_app_kit::NSImag
     imp::song(song)
 }
 
+/// Keeps the icon in the menu bar as wide as it is while a card hangs from it.
+#[cfg(target_os = "macos")]
+pub fn hold_width(hold: bool) {
+    imp::hold_width(hold)
+}
+
 /// Whether macOS shows no icon because the menu bar is full.
 #[cfg(target_os = "macos")]
 pub fn crowded_out() -> bool {
@@ -798,6 +804,18 @@ mod imp {
             let tray = cell.borrow();
             let window = tray.as_ref().filter(|t| t.item.isVisible()).and_then(|t| t.item.button(t.delegate.mtm())?.window());
             window.is_some_and(|w| !w.occlusionState().contains(NSWindowOcclusionState::Visible))
+        })
+    }
+
+    /// Keeps the icon as wide as it is now, or lets it follow the name of the song again.
+    pub fn hold_width(hold: bool) {
+        TRAY.with(|cell| {
+            let tray = cell.borrow();
+            let Some(tray) = tray.as_ref() else { return };
+            let width = tray.item.button(tray.delegate.mtm()).filter(|_| hold).map_or(NSVariableStatusItemLength, |b| b.frame().size.width);
+            if tray.item.length() != width {
+                tray.item.setLength(width)
+            }
         })
     }
 

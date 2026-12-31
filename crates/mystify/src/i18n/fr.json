@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Laissez vide pour utiliser l’application Discord intégrée de Mystify, ou saisissez un ID d’application personnalisé.",
   "Double-click to play songs": "Double-cliquer pour lire les titres",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "Exige un double-clic sur une ligne pour lancer la lecture ; un simple clic sélectionne le titre.",
-  "Save to Liked Songs": "Enregistrer dans Titres likés"
+  "Save to Liked Songs": "Enregistrer dans Titres likés",
+  "Show the widget on the desktop": "Afficher le widget sur le bureau",
+  "Drag it anywhere. It shows the song, lyrics, queue, and playlists while Mystify runs.": "Faites-le glisser où vous voulez. Il affiche le titre, les paroles, la file d’attente et les playlists tant que Mystify est ouvert."
 }
