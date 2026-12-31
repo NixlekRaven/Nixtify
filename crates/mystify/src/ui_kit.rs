@@ -226,25 +226,26 @@ pub fn fitted(ui: &mut Ui, s: &str, style: &TextStyle, w: f32) -> Option<std::rc
     if ui.layout_text(s, style).size.x <= w + 0.05 {
         return None;
     }
-    let id = Id::new(("fit", s, style.size.to_bits(), style.weight, w.to_bits()));
-    Some(ui
-        .ctx
-        .try_get::<std::rc::Rc<String>>(id)
-        .unwrap_or_else(|| {
-            let (mut low, mut high) = (0, s.chars().count());
-            while low < high {
-                let n = (low + high).div_ceil(2);
-                let t = format!("{}…", s.chars().take(n).collect::<String>());
-                if ui.layout_text(&t, style).size.x <= w.floor() {
-                    low = n
-                } else {
-                    high = n - 1
-                }
-            }
-            let t = std::rc::Rc::new(format!("{}…", s.chars().take(low).collect::<String>()));
-            ui.ctx.set(id, t.clone());
-            t
-        }))
+    let rev = ui.ctx.text.font_revision();
+    let id = Id::new(("fit", rev, s, style.size.to_bits(), style.weight, w.to_bits()));
+    if let Some(cached) = ui.ctx.try_get::<std::rc::Rc<String>>(id) {
+        if ui.layout_text(&cached, style).size.x <= w + 0.5 {
+            return Some(cached);
+        }
+    }
+    let (mut low, mut high) = (0, s.chars().count());
+    while low < high {
+        let n = (low + high).div_ceil(2);
+        let t = format!("{}…", s.chars().take(n).collect::<String>());
+        if ui.layout_text(&t, style).size.x <= w.floor() {
+            low = n
+        } else {
+            high = n - 1
+        }
+    }
+    let t = std::rc::Rc::new(format!("{}…", s.chars().take(low).collect::<String>()));
+    ui.ctx.set(id, t.clone());
+    Some(t)
 }
 fn draw_text(ui: &mut Ui, a: Rect, s: &str, size: f32, weight: Weight, c: Color, mid: bool) {
     if s.is_empty() || a.width() < 4. || !a.intersects(&ui.clip) {
@@ -259,11 +260,14 @@ fn draw_text(ui: &mut Ui, a: Rect, s: &str, size: f32, weight: Weight, c: Color,
     } else {
         a.left()
     };
+    let old_clip = ui.clip;
+    ui.clip = old_clip.intersect(rect(a.left(), old_clip.top(), a.width(), old_clip.height()));
     ui.painter().text(
         vec2(x.round(), (a.center().y - l.size.y * 0.5).round()),
         &l,
         c,
-    )
+    );
+    ui.clip = old_clip;
 }
 /// Draws clickable text that highlights and underlines on hover.
 pub fn link_text_ex(
@@ -2327,6 +2331,32 @@ mod tests {
             assert!(uv.left() >= 0. && uv.right() <= 1. && uv.top() >= 0. && uv.bottom() <= 1., "{uv:?}");
             assert!(uv.width() > 0.75 && uv.height() > 0.75, "fluid mode should crop gently: {uv:?}");
         }
+    }
+
+    #[test]
+    fn fitted_truncates_wide_cjk_title_and_invalidates_on_font_revision() {
+        let mut ctx = Context::new();
+        ctx.begin_frame(vec2(800., 600.), 1., 0.0, &[]);
+        let title = "白い肌に狂う愛と哀しみの輪舞 (Instrumental)";
+        let style = TextStyle::new(15.).weight(Weight::Semibold);
+        let max_w = 180.;
+        let layer = ctx.layer(Id::new("fit-test"), Order::Background);
+        let short = {
+            let mut ui = Ui::new(&mut ctx, layer, Id::new("fit-test"), rect(0., 0., 800., 600.));
+            fitted(&mut ui, title, &style, max_w)
+        };
+        let short = short.expect("long CJK title must be truncated");
+        assert!(short.ends_with('…'));
+        assert!(ctx.text.layout(&short, &style).size.x <= max_w + 0.5);
+        // Changing locale bumps font_revision so fitted recomputes cleanly.
+        let before = ctx.text.font_revision();
+        ctx.text.set_locale("ja-JP");
+        assert!(ctx.text.font_revision() > before);
+        let short2 = {
+            let mut ui = Ui::new(&mut ctx, layer, Id::new("fit-test"), rect(0., 0., 800., 600.));
+            fitted(&mut ui, title, &style, max_w).unwrap()
+        };
+        assert!(ctx.text.layout(&short2, &style).size.x <= max_w + 0.5);
     }
 }
 
