@@ -17,12 +17,13 @@ use pages::CustomPageDef;
 use ui::fields::Act;
 
 const README: &str = include_str!("README.md");
-const EXAMPLES: [(&str, &str); 5] = [
+const EXAMPLES: [(&str, &str); 6] = [
     ("skip-explicit.js", include_str!("examples/skip-explicit.js")),
     ("bookmarks.js", include_str!("examples/bookmarks.js")),
     ("cover-accent.js", include_str!("examples/cover-accent.js")),
     ("song-sections.js", include_str!("examples/song-sections.js")),
     ("animated-covers.js", include_str!("examples/animated-covers.js")),
+    ("cat-jam.js", include_str!("examples/cat-jam.js")),
 ];
 const LARGEST: u64 = 2 << 20;
 /// How many songs of the queue extensions see.

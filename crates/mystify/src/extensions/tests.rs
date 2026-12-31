@@ -310,7 +310,7 @@ fn the_examples_work() {
     while !matches!(b.next(), Call::Seek { ms } if (9_500..=10_500).contains(&ms)) {}
     for (file, code) in EXAMPLES {
         let m = Meta::parse(file, code);
-        let expects_network = file == "animated-covers.js";
+        let expects_network = matches!(file, "animated-covers.js" | "cat-jam.js");
         assert_eq!(m.network, expects_network, "{file}");
         assert!(!m.description.is_empty() && m.name != file);
     }
