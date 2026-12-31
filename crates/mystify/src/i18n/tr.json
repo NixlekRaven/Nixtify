@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "Sözler, ses dosyasının yanındaki .lrc, .txt veya OpenLyrics .xml dosyalarından otomatik algılanır.",
   "Lyrics dictionary licenses": "Şarkı sözü sözlüğü lisansları",
   "Lyrics require an internet connection.": "Şarkı sözleri için internet bağlantısı gerekir.",
+  "Lyrics preview": "Şarkı sözü önizlemesi",
   "Lyrics tab": "Sözler",
   "Lyrics unavailable": "Şarkı sözleri yok",
   "Made by {name}": "Yapan: {name}",

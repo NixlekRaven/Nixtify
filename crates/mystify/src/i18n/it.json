@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "I testi vengono rilevati automaticamente dai file .lrc, .txt o OpenLyrics .xml accanto al file audio.",
   "Lyrics dictionary licenses": "Licenze dizionari testi",
   "Lyrics require an internet connection.": "I testi richiedono una connessione Internet.",
+  "Lyrics preview": "Anteprima del testo",
   "Lyrics tab": "Testo",
   "Lyrics unavailable": "Testo non disponibile",
   "Made by {name}": "Creato da {name}",

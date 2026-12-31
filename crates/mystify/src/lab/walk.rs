@@ -985,9 +985,14 @@ async fn spotify_sidebar() {
     w.at(art);
     w.frames(40);
     w.save("sb-2-song-hover");
-    for name in ["Share", "Song options", "Close panel", "Open queue", "Show all"] {
+    for name in ["Share", "Song options", "Close panel", "Show all"] {
         assert!(w.find(name).is_some(), "{name} is missing");
     }
+    w.click("Lyrics preview");
+    w.wait().await;
+    assert!(w.desk().v.lyrics_open && w.desk().v.pane == Pane::Details, "all lyrics open beside the song");
+    w.desk().v.lyrics_open = false;
+    w.wait().await;
     w.events(&[E::Scroll(vec2(0., -2000.))]);
     w.wait().await;
     w.save("sb-3-song-end");
@@ -1029,6 +1034,19 @@ async fn spotify_sidebar() {
     w.wait().await;
     assert!(w.find("Recently played").is_none());
     w.save("sb-9-lyrics");
+}
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+async fn glass_details_preview_the_lyrics() {
+    let mut w = Walk::playing(NORMAL).await;
+    w.play("water", 1, 74_000, true).await;
+    w.desk().v.pane = Pane::Details;
+    w.wait().await;
+    w.save("gd-1-details");
+    w.click("Lyrics preview");
+    w.wait().await;
+    assert!(w.desk().v.lyrics_open && w.desk().v.pane == Pane::Details);
+    w.save("gd-2-lyrics");
 }
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "needs MYSTIFY_FIXTURE and a GPU"]

@@ -451,6 +451,7 @@ impl Desk {
                 ui.opacity = before
             }
             self.heart(ui, "like", place(11.), &song, 1.);
+            self.lyrics_card(ui, &song);
             let artist = lead.as_ref().and_then(|r| self.pages.get(r).cloned());
             if let Some(Page::Artist(p)) = artist.as_deref() {
                 self.artist_card(ui, p);
@@ -465,6 +466,42 @@ impl Desk {
                 ui.space(GAP)
             }
         })
+    }
+    /// The line being sung and the ones after it. A press opens all of them.
+    pub fn lyrics_card(&mut self, ui: &mut Ui, song: &Track) {
+        let Some(page) = self.lyrics_of(song) else { return };
+        let Page::Lyrics(l) = &*page else { return };
+        if l.lines.iter().all(|line| line.words.trim().is_empty()) {
+            return;
+        }
+        let ms = self.audio.position_ms.saturating_add_signed(self.extra.effective_lyric_offset(&song.uri));
+        let now = playback::active_line(l, ms);
+        let flat = css::spotify();
+        if !flat {
+            ui.space(18.)
+        }
+        let a = row(ui, 176.);
+        let (r, h) = hit(ui, "lyrics-preview", a, tr("Lyrics preview"));
+        let color = self.v.dynamic_cover_color.unwrap_or_else(|| self.cover_color(Some((&song.art, song.color))));
+        ui.painter().fill(a, if flat { 7.2 } else { 14. }, color.lerp(Color::WHITE, 0.06 * h));
+        let w = a.width() - 2. * PAD;
+        text(ui, sub(a, PAD, 13., w, 22.), tr("Lyrics preview"), TEXT, Weight::Bold, Color::WHITE);
+        let mut y = 46.;
+        for (n, line) in l.lines.iter().enumerate().skip(now.unwrap_or(0)) {
+            let words = line.words.trim();
+            let words = clamp(ui, if words.is_empty() { "♪" } else { words }, 19., Weight::Bold, w, 2);
+            if y + words.size.y > a.height() - 8. {
+                break;
+            }
+            ui.painter().text(vec2(a.left() + PAD, a.top() + y), &words, Color::WHITE.fade(if now == Some(n) { 1. } else { 0.62 }));
+            y += words.size.y + 8.
+        }
+        if r.clicked() {
+            self.flip(Pane::Lyrics)
+        }
+        if flat {
+            ui.space(GAP)
+        }
     }
     /// The title of a card and the link on its right. Returns whether that was pressed.
     fn card_head(&mut self, ui: &mut Ui, a: Rect, title: &str, link: Option<&str>) -> bool {

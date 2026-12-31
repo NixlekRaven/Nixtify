@@ -1032,6 +1032,7 @@ impl Desk {
                 a
             };
             self.artist_line(ui, ui.make_id("by"), a, &song, 14.);
+            self.lyrics_card(ui, &song);
             if let Some(Page::Artist(p)) = lead.and_then(|r| self.pages.get(&r).cloned()).as_deref() {
                 self.about(ui, p)
             }

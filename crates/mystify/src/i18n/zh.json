@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "歌词会从音频文件旁的 .lrc、.txt 或 OpenLyrics .xml 文件中自动识别。",
   "Lyrics dictionary licenses": "歌词词典许可",
   "Lyrics require an internet connection.": "歌词需要网络连接。",
+  "Lyrics preview": "歌词预览",
   "Lyrics tab": "歌词",
   "Lyrics unavailable": "无歌词",
   "Made by {name}": "作者：{name}",

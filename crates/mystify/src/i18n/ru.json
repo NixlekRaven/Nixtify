@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "Тексты находятся автоматически в файлах .lrc, .txt или OpenLyrics .xml рядом с аудиофайлом.",
   "Lyrics dictionary licenses": "Лицензии словарей текстов",
   "Lyrics require an internet connection.": "Для текстов песен требуется подключение к интернету.",
+  "Lyrics preview": "Предпросмотр текста",
   "Lyrics tab": "Текст",
   "Lyrics unavailable": "Текст песни недоступен",
   "Made by {name}": "Автор: {name}",

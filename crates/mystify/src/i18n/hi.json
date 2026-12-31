@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "बोल ऑडियो फ़ाइल के पास रखी .lrc, .txt या OpenLyrics .xml फ़ाइल से अपने आप मिल जाते हैं।",
   "Lyrics dictionary licenses": "बोल शब्दकोश लाइसेंस",
   "Lyrics require an internet connection.": "गीत के बोल के लिए इंटरनेट कनेक्शन आवश्यक है।",
+  "Lyrics preview": "बोल का पूर्वावलोकन",
   "Lyrics tab": "बोल",
   "Lyrics unavailable": "बोल उपलब्ध नहीं",
   "Made by {name}": "{name} द्वारा बनाई गई",

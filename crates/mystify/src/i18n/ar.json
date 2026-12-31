@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "تُكتشف الكلمات تلقائياً من ملفات .lrc أو .txt أو OpenLyrics .xml المجاورة للملف الصوتي.",
   "Lyrics dictionary licenses": "تراخيص قواميس الكلمات",
   "Lyrics require an internet connection.": "تتطلب كلمات الأغاني اتصالاً بالإنترنت.",
+  "Lyrics preview": "معاينة الكلمات",
   "Lyrics tab": "الكلمات",
   "Lyrics unavailable": "كلمات الأغنية غير متوفرة",
   "Made by {name}": "من إعداد {name}",

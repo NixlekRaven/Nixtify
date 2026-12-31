@@ -500,7 +500,8 @@ impl Desk {
             self.save()
         }
     }
-    pub fn verse(&mut self, ui: &mut Ui, a: Rect, song: &Track, pos: u64, big: bool) {
+    /// The page with the lyrics of `song`, which starts to load if it is not there yet.
+    pub fn lyrics_of(&mut self, song: &Track) -> Option<Arc<Page>> {
         let key = Route::Lyrics(song.uri.clone());
         let is_local = local_files::is_local_uri(&song.uri);
         let has_lyrics_source =
@@ -516,7 +517,14 @@ impl Desk {
             }
             self.ensure(&key)
         }
-        let page = self.pages.get(&key).cloned();
+        self.pages.get(&key).cloned()
+    }
+    pub fn verse(&mut self, ui: &mut Ui, a: Rect, song: &Track, pos: u64, big: bool) {
+        let key = Route::Lyrics(song.uri.clone());
+        let is_local = local_files::is_local_uri(&song.uri);
+        let has_lyrics_source =
+            song.uri.starts_with("spotify:track:") || is_local;
+        let page = self.lyrics_of(song);
         let Some(Page::Lyrics(l)) = page.as_deref() else {
             if self.v.offline && !is_local {
                 state(

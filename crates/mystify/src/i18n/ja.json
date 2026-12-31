@@ -711,6 +711,7 @@
   "Lyrics are detected automatically from .lrc, .txt, or OpenLyrics .xml files beside the audio file.": "歌詞は、音声ファイルと同じ場所にある.lrc、.txt、またはOpenLyrics .xmlファイルから自動で検出されます。",
   "Lyrics dictionary licenses": "歌詞辞書ライセンス",
   "Lyrics require an internet connection.": "歌詞の表示にはインターネット接続が必要です。",
+  "Lyrics preview": "歌詞のプレビュー",
   "Lyrics tab": "歌詞",
   "Lyrics unavailable": "歌詞はありません",
   "Made by {name}": "作成者: {name}",
