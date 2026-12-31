@@ -439,6 +439,9 @@ impl Desk {
             let on = matches!(self.route, Route::Home(_));
             ui.painter().fill(b.expand(h), Corner::Capsule, raised_color().lerp(hover_color(), h));
             ui.painter().icon(b.center(), 24., Icon::Home, if on { text_color() } else { muted_color().lerp(text_color(), h) });
+            if seasonal::christmas_active(&self.extra) {
+                seasonal::paint_santa_hat(&mut ui.painter(), b.center(), 24.);
+            }
             if r.clicked() {
                 self.visit(Route::home())
             }

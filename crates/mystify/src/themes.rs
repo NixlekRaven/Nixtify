@@ -393,6 +393,15 @@ impl Desk {
                 );
             }
         }
+        if seasonal::is_holiday_now() {
+            if self.setting_switch(ui, tr("Seasonal touches"), !self.extra.hide_seasonal_details) {
+                self.extra.hide_seasonal_details ^= true;
+                self.v.last_tray = None;
+                self.save();
+                ui.ctx.request_repaint();
+            }
+            settings::setting_hint(ui, tr("Subtle holiday accents during December and early January."));
+        }
         if !css::spotify() && self.extra.graphics != Graphics::Off {
             let custom_glass = self.extra.glass_blur.is_some()
                 || self.extra.glass_opacity.is_some()

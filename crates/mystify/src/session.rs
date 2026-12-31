@@ -1973,16 +1973,17 @@ fn evict_page_map(
                 .map(|t| self.saved(&t.uri));
             tray::thumbnail::liked(liked);
         }
+        let brand = if seasonal::christmas_active(&self.extra) { "Mystify ❄" } else { "Mystify" };
         let tip = match a.now_playing.as_ref().filter(|_| a.playing || a.paused) {
             Some(t) => {
                 let artists = t.artist_names.trim();
                 if artists.is_empty() {
-                    format!("Mystify — {}", t.title)
+                    format!("{brand} — {}", t.title)
                 } else {
-                    format!("Mystify — {} — {}", t.title, artists)
+                    format!("{brand} — {} — {}", t.title, artists)
                 }
             }
-            None => "Mystify".into(),
+            None => brand.into(),
         };
         let playing = a.is_playing();
         if self

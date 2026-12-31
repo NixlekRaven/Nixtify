@@ -1384,6 +1384,9 @@ pub struct Extras {
     /// Animation style used when `moving_background` is enabled.
     #[serde(default)]
     pub moving_background_style: BackgroundMotionStyle,
+    /// Hide subtle seasonal/holiday UI accents during December and early January.
+    #[serde(default)]
+    pub hide_seasonal_details: bool,
 }
 fn normal_size() -> usize {
     1

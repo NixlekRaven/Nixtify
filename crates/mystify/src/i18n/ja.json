@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "空欄のままにすると Mystify 内蔵の Discord アプリを使用します。独自の Application ID も指定できます。",
   "Double-click to play songs": "ダブルクリックで曲を再生",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "行をダブルクリックしたときだけ再生を開始し、シングルクリックでは行を選択します。",
-  "Save to Liked Songs": "お気に入りの曲に保存"
+  "Save to Liked Songs": "お気に入りの曲に保存",
+  "Seasonal touches": "季節の演出",
+  "Subtle holiday accents during December and early January.": "12月から1月初旬にかけて、さりげないホリデー演出を表示します。"
 }

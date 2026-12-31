@@ -1420,6 +1420,9 @@ impl Art {
         }
         *self = Self::default();
     }
+    pub fn drift_phase(&self) -> f32 {
+        self.drift.phase
+    }
     pub fn trim(&mut self, ctx: &mut Context) {
         loop {
             let full = self.bytes > ART_BUDGET || self.images.len() > MAX_ART_IMAGES;

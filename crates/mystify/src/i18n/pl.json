@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Zostaw puste, aby użyć wbudowanej aplikacji Discord Mystify, lub wpisz własne ID aplikacji.",
   "Double-click to play songs": "Podwójne kliknięcie odtwarza utwory",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "Wymagaj podwójnego kliknięcia wiersza, aby uruchomić odtwarzanie; pojedyncze kliknięcie zaznacza utwór.",
-  "Save to Liked Songs": "Zapisz w Polubionych utworach"
+  "Save to Liked Songs": "Zapisz w Polubionych utworach",
+  "Seasonal touches": "Akcenty sezonowe",
+  "Subtle holiday accents during December and early January.": "Subtelne świąteczne detale w grudniu i na początku stycznia."
 }

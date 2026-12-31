@@ -370,6 +370,9 @@ impl Desk {
         });
         ui.ctx.access_label(r.id, tr("Seek"));
         if let Some(p) = r.pointer.filter(|_| r.hovered && !r.held && self.audio.duration_ms > 0) {
+            if seasonal::christmas_active(&self.extra) {
+                seasonal::paint_seek_glint(&mut ui.painter(), vec2(p.x, b.top() + 5.));
+            }
             // Match the travel of the thumb in rust-glass, including its half-width.
             let inset = if ui.ctx.theme.flat.is_some() { 6. } else { 37. * 0.52 * 0.5 };
             let at = seek_hover_ms(p.x - r.rect.left(), r.rect.width(), inset, duration);

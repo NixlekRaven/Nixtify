@@ -422,6 +422,9 @@ impl Desk {
             self.extra.moving_background_style,
             self.v.expanded && !css::light(),
         );
+        if seasonal::christmas_active(&self.extra) && !self.extra.eco {
+            seasonal::paint_winter_backdrop(ctx, self.art.drift_phase());
+        }
     }
     fn in_lyrics_or_fullscreen(&self) -> bool {
         self.v.expanded
@@ -543,6 +546,11 @@ impl Desk {
                         let top = base_bg.lerp(cover_bg, if css::light() { 0.16 } else { 0.32 });
                         ctx.background().gradient(all, 0., top, base_bg, vec2(0.25, 1.));
                     }
+                    if seasonal::christmas_active(&self.extra) && !self.extra.eco {
+                        seasonal::paint_winter_backdrop(ctx, 0.0);
+                    }
+                } else if seasonal::christmas_active(&self.extra) && !self.extra.eco {
+                    seasonal::paint_winter_backdrop(ctx, 0.0);
                 }
             }
             self.spotify_layout(ctx)
@@ -562,9 +570,15 @@ impl Desk {
                 let all = ctx.screen;
                 let theme = css::active();
                 ctx.background().gradient(all, 0., theme.bg_top.unwrap_or(Color::BLACK), theme.bg_bottom.unwrap_or(Color::BLACK), vec2(0.25, 1.));
+                if seasonal::christmas_active(&self.extra) && !self.extra.eco {
+                    seasonal::paint_winter_backdrop(ctx, 0.0);
+                }
             } else if self.extra.graphics == Graphics::Off || scope_blocks_backdrop {
                 let all = ctx.screen;
                 ctx.background().fill(all, 0., css::active().bg_top.unwrap_or(Color::hex(0x141419)));
+                if seasonal::christmas_active(&self.extra) && !self.extra.eco {
+                    seasonal::paint_winter_backdrop(ctx, 0.0);
+                }
             } else {
                 self.backdrop(ctx, g);
             }

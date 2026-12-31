@@ -1575,5 +1575,7 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "اتركه فارغاً لاستخدام تطبيق Mystify المدمج في Discord، أو أدخل معرّف تطبيق مخصّصاً.",
   "Double-click to play songs": "النقر المزدوج لتشغيل الأغاني",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "يتطلب النقر المزدوج على صف الأغنية لبدء التشغيل؛ النقر المفرد يحدد الصف بدلاً من ذلك.",
-  "Save to Liked Songs": "حفظ في الأغاني المعجب بها"
+  "Save to Liked Songs": "حفظ في الأغاني المعجب بها",
+  "Seasonal touches": "لمسات موسمية",
+  "Subtle holiday accents during December and early January.": "تفاصيل احتفالية خفيفة خلال ديسمبر وأوائل يناير."
 }

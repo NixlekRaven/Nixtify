@@ -750,6 +750,9 @@ impl Desk {
             let color = muted_color().lerp(text_color(), h.max(t));
             ui.painter().fill(c, 14., tone(0.13 * t + 0.07 * h * (1. - t)));
             ui.painter().icon(vec2(c.center().x, c.top() + 17.), 18., i, color);
+            if i == Icon::Home && seasonal::christmas_active(&self.extra) {
+                seasonal::paint_santa_hat(&mut ui.painter(), vec2(c.center().x, c.top() + 17.), 18.);
+            }
             center(ui, sub(c, 0., 27., cell, 16.), tr(label), 12., Weight::Medium, color);
             if r.clicked() {
                 self.visit(route)
@@ -1422,6 +1425,9 @@ impl Desk {
         let t = ui.ctx.animate_bool(r.id.with("on"), home_on, Tuning::SNAP);
         ui.painter().fill(home, 12., tone(0.14 * t + 0.07 * h * (1. - t)));
         ui.painter().icon(home.center(), 19., Icon::Home, muted_color().lerp(text_color(), h.max(t)));
+        if seasonal::christmas_active(&self.extra) {
+            seasonal::paint_santa_hat(&mut ui.painter(), home.center(), 19.);
+        }
         if r.hovered {
             beside(ui, r.id, home, tr("Home"))
         }
