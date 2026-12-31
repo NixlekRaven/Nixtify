@@ -3201,6 +3201,33 @@ fn now_playing_regression_neutral_glass() {
 
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "requires a GPU and isolated MYSTIFY_FIXTURE and app-data directories"]
+async fn gray_cover_keeps_the_window_gray() {
+    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("fixture directory"));
+    assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
+    std::fs::create_dir_all(base.join("art")).unwrap();
+    image::GrayImage::from_fn(64, 64, |x, y| image::Luma([(x + y) as u8])).save(base.join("art/water.jpg")).unwrap();
+    let mut w = Walk::playing(NORMAL).await;
+    w.desk().extra.moving_background = true;
+    w.play("water", 1, 74_000, true).await;
+    // The page has a color of its own.
+    w.go(list("m_road")).await;
+    for expanded in [false, true] {
+        w.desk().v.expanded = expanded;
+        w.wait().await;
+        w.frames(60);
+        w.save(if expanded { "gray-2-player" } else { "gray-1-window" });
+        let (pixels, width) = (w.host.pixels(), w.size.0 as usize);
+        // Between the sidebar and the page, where nothing but the background is.
+        for y in (100..700).step_by(50) {
+            let n = (y * width + 328) * 4;
+            let px = &pixels[n..n + 3];
+            assert!(px[0].abs_diff(px[1]) <= 3 && px[1].abs_diff(px[2]) <= 3, "expanded {expanded}, y {y}: {px:?}");
+        }
+    }
+}
+
+#[tokio::test(flavor = "multi_thread")]
+#[ignore = "requires a GPU and isolated MYSTIFY_FIXTURE and app-data directories"]
 async fn folded_library_edge() {
     let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
