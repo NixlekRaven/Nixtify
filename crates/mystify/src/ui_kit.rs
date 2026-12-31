@@ -1727,7 +1727,12 @@ impl Desk {
     }
 
     pub fn cover(&mut self, ui: &mut Ui, a: Rect, art: &ImageSet, round: bool, fallback: Icon) {
-        self.cover_ex(ui, a, art, round, fallback, false, 1., 0.)
+        self.cover_ex(ui, a, art, round, fallback, false, 1., 0., 0.)
+    }
+
+    /// Full-bleed, circular artwork using the normal cover cache and GPU UV rotation.
+    pub fn cover_rotated(&mut self, ui: &mut Ui, a: Rect, art: &ImageSet, fallback: Icon, angle: f32) {
+        self.cover_ex(ui, a, art, true, fallback, false, 1., 0., angle)
     }
 
     /// Cover art drawn without UV cropping (used for flip/squash transitions)
@@ -1742,7 +1747,7 @@ impl Desk {
         alpha_mul: f32,
         shade: f32,
     ) {
-        self.cover_ex(ui, a, art, round, fallback, true, alpha_mul, shade)
+        self.cover_ex(ui, a, art, round, fallback, true, alpha_mul, shade, 0.)
     }
 
     pub fn preview_picture(&mut self, ui: &mut Ui, view: &ArtworkPreview, dest: Rect, t: f32) -> Rect {
@@ -1831,6 +1836,7 @@ impl Desk {
         full_uv: bool,
         alpha_mul: f32,
         shade: f32,
+        angle: f32,
     ) {
         if !ui.clip.intersects(&a) || a.width() < 0.5 || a.height() < 0.5 {
             return;
@@ -1879,12 +1885,13 @@ impl Desk {
                 let h = aspect / target;
                 (0., (1. - h) * 0.5, 1., h)
             };
-            p.image(
+            p.image_rotated(
                 a,
                 corner,
                 id,
                 rect(ux, uy, uw, uh),
                 WHITE.fade(alpha.min(1.)),
+                angle,
             )
         }
         if shade > 0.001 {

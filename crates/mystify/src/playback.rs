@@ -569,8 +569,12 @@ impl Desk {
         let Some(t) = self.audio.now_playing.clone() else {
             return self.cover(ui, a, &ImageSet::default(), round, Icon::Heart);
         };
-        if css::active().parts.get(css::Part::PlayerCover) == 1 && t.narration.is_none() {
-            return self.record(ui, a, &t);
+        if t.narration.is_none() {
+            match css::active().parts.get(css::Part::PlayerCover) {
+                1 => return self.record(ui, a, &t),
+                2 => return self.picture_disc(ui, a, &t),
+                _ => {}
+            }
         }
         let x = self.track_change(ui);
         let old = self.v.bar_old.clone().filter(|_| x < 0.5);
@@ -615,6 +619,39 @@ impl Desk {
         }
         self.cover(ui, ring(0.6), &t.art, true, Icon::Music);
         ui.painter().fill(ring(0.09), Corner::Capsule, Color::hex(0x0b0b0c));
+    }
+    /// A full-art picture disc, separate from the original black vinyl style.
+    fn picture_disc(&mut self, ui: &mut Ui, a: Rect, t: &Track) {
+        let id = Id::new("picture-disc");
+        let (mut angle, last): (f32, f64) = ui.ctx.get(id);
+        if self.audio.is_playing() && ui.ctx.input.focused && !ui.ctx.theme.reduce_motion && ui.ctx.quality != Quality::Low {
+            // 33 1/3 revolutions per minute.
+            let speed = std::f32::consts::TAU * (100. / 3.) / 60.;
+            angle = (angle + (ui.ctx.time - last).clamp(0., 0.1) as f32 * speed) % std::f32::consts::TAU;
+            ui.ctx.request_repaint_after(Duration::from_millis(33));
+        }
+        let now = ui.ctx.time;
+        ui.ctx.set(id, (angle, now));
+        let (mid, r) = (a.center(), a.width().min(a.height()) * 0.5);
+        let ring = |k: f32| Rect::from_center_size(mid, Vec2::splat(r * 2. * k));
+        let art = self.v.ext_cover_image.as_ref()
+            .filter(|(uri, _)| uri == &t.uri)
+            .map(|(_, set)| set.clone()).unwrap_or_else(|| t.art.clone());
+        // The spindle hole is transparent through the artwork and grooves.
+        let old_mask = ui.mask;
+        ui.mask = ui.painter().add_mask(ring(0.075), Corner::Capsule, true, Default::default());
+        self.cover_rotated(ui, ring(1.), &art, Icon::Music, angle);
+        let mut p = ui.painter();
+        for k in [0.94, 0.85, 0.76, 0.67, 0.58, 0.49, 0.40, 0.31, 0.22] {
+            p.stroke(ring(k), Corner::Capsule, 0.65, Color::black(0.16));
+            p.stroke(ring(k - 0.021), Corner::Capsule, 0.45, Color::white(0.12));
+        }
+        p.stroke(ring(0.985), Corner::Capsule, 0.8, Color::white(0.24));
+        for turn in [0., std::f32::consts::PI] {
+            p.arc(mid, r * 0.96, r * 0.16, angle + turn, 0.55, Color::white(0.), Color::white(0.13));
+        }
+        p.stroke(ring(0.105), Corner::Capsule, 0.55, Color::black(0.4));
+        ui.mask = old_mask;
     }
     /// Title over artists for the current track. Without one it offers Liked Songs.
     pub fn track_line(&mut self, ui: &mut Ui, a: Rect, size: f32) {
@@ -876,9 +913,17 @@ impl Desk {
         // own shape, and a narrow bar has no room.
         let round = self.extra.cover_shape == CoverShape::Circle;
         let square = self.extra.cover_shape == CoverShape::Square;
-        let filled = !round && !square && css::active().parts.get(css::Part::PlayerCover) != 1 && (!small || w >= WIDE_COVER);
+        let cover_style = css::active().parts.get(css::Part::PlayerCover);
+        let picture_disc = cover_style == 2 && !speaking && self.audio.now_playing.is_some();
+        let large_disc = picture_disc && (!small || w >= WIDE_COVER);
+        let filled = !round && !square && cover_style != 1 && !picture_disc && (!small || w >= WIDE_COVER);
         let (clip, mask) = (ui.clip, ui.mask);
-        let art = if filled {
+        let art = if large_disc {
+            let size = (a.height() - 8.).max(0.);
+            let art = sub(a, 4., 4., size, size);
+            self.now_cover(ui, art);
+            art
+        } else if filled {
             // The rim of the glass stays free.
             let inside = a.shrink(1.);
             let radius = if small { self.look.radius } else { a.height() * 0.5 };
@@ -894,12 +939,12 @@ impl Desk {
             art
         };
         // Where the text begins.
-        let x = if filled { a.height() + 14. } else { 74. };
+        let x = if filled { a.height() + 14. } else if large_disc { a.height() + 10. } else { 74. };
         let (r, h) = hit(ui, "expand", art, tr("Expand player"));
         if let Some(t) = self.audio.now_playing.clone().filter(library::can_drag_track) {
             self.maybe_start_song_drag(ui.ctx, r.id, || vec![t]);
         }
-        let cover_corner = if round {
+        let cover_corner = if round || picture_disc {
             Corner::Capsule
         } else {
             Corner::from(if filled { 0. } else { cover_radius(art.width()) })
@@ -919,7 +964,7 @@ impl Desk {
             self.steps(ui, vec2(a.left() + mid, a.top() + 34.));
             self.volume(ui, sub(a, w - volume - 10., 17., volume, 34.));
             if !speaking {
-                let left = if filled { x } else { 10. };
+                let left = if filled || large_disc { x } else { 10. };
                 self.progress(ui, sub(a, left, 63., w - left - 154., 32.));
             }
             self.bar_buttons(ui, a, 62.);
