@@ -196,6 +196,8 @@ cargo run --locked --release -p mystify
 
 If Wayland misbehaves on your GPU driver, try launching with `WINIT_UNIX_BACKEND=x11`.
 
+On Fedora, `packaging/fedora/build-rpm.sh` builds an RPM from a checkout (`sudo dnf install rpm-build` first; the `-devel` packages above are needed too). The package lands in `dist/fedora/`.
+
 </details>
 
 <details>
