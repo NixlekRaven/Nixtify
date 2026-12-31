@@ -1575,5 +1575,6 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Mystify’ın yerleşik Discord uygulamasını kullanmak için boş bırakın veya özel bir Uygulama Kimliği girin.",
   "Double-click to play songs": "Şarkıları çalmak için çift tıkla",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "Oynatmayı başlatmak için şarkı satırına çift tıklama gerekir; tek tıklama satırı seçer.",
-  "Save to Liked Songs": "Beğenilen Şarkılara Kaydet"
+  "Save to Liked Songs": "Beğenilen Şarkılara Kaydet",
+  "Drag onto a button, or onto … to add/remove": "Bir düğmeye veya eklemek/kaldırmak için … üzerine sürükleyin"
 }

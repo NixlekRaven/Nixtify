@@ -292,22 +292,111 @@ pub enum BarTool {
     Lyrics, Queue, Details, Devices, Output, Friends, Pitch, Mini, Full, Song, Canvas, Shuffle, Repeat, Like,
 }
 
-#[derive(Clone, Copy, Debug, PartialEq, serde::Serialize, serde::Deserialize)]
-pub struct BarTools(pub [BarTool; 3]);
+pub const MIN_BAR_TOOLS: usize = 1;
+pub const MAX_BAR_TOOLS: usize = 8;
+
+#[derive(Clone, Debug, PartialEq, serde::Serialize)]
+pub struct BarTools(pub Vec<BarTool>);
+
+impl<'de> serde::Deserialize<'de> for BarTools {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        let raw = Vec::<BarTool>::deserialize(deserializer)?;
+        let mut out = Vec::with_capacity(raw.len().min(MAX_BAR_TOOLS));
+        for tool in raw {
+            if !out.contains(&tool) && out.len() < MAX_BAR_TOOLS {
+                out.push(tool);
+            }
+        }
+        if out.is_empty() {
+            Ok(Self::default())
+        } else {
+            Ok(Self(out))
+        }
+    }
+}
 
 impl Default for BarTools {
     fn default() -> Self {
-        Self([BarTool::Lyrics, BarTool::Queue, BarTool::Devices])
+        Self(vec![BarTool::Lyrics, BarTool::Queue, BarTool::Devices])
     }
 }
 
 impl BarTools {
+    pub fn contains(&self, tool: BarTool) -> bool {
+        self.0.contains(&tool)
+    }
+
     pub fn place(&mut self, slot: usize, tool: BarTool) {
         if let Some(from) = self.0.iter().position(|&t| t == tool) {
-            self.0.swap(from, slot);
-        } else {
+            if slot < self.0.len() {
+                self.0.swap(from, slot);
+            }
+        } else if slot < self.0.len() {
             self.0[slot] = tool;
+        } else {
+            self.add(tool);
         }
+    }
+
+    pub fn add(&mut self, tool: BarTool) -> bool {
+        if self.0.contains(&tool) || self.0.len() >= MAX_BAR_TOOLS {
+            return false;
+        }
+        self.0.push(tool);
+        true
+    }
+
+    pub fn remove(&mut self, tool: BarTool) -> bool {
+        if self.0.len() <= MIN_BAR_TOOLS {
+            return false;
+        }
+        if let Some(idx) = self.0.iter().position(|&t| t == tool) {
+            self.0.remove(idx);
+            true
+        } else {
+            false
+        }
+    }
+}
+
+#[cfg(test)]
+mod bar_tools_tests {
+    use super::*;
+
+    #[test]
+    fn bar_tools_serde_and_mutations() {
+        // Legacy 3-item array deserializes cleanly.
+        let legacy: BarTools = serde_json::from_str(r#"["Lyrics","Queue","Devices"]"#).unwrap();
+        assert_eq!(legacy, BarTools::default());
+
+        // Empty array falls back to default.
+        let empty: BarTools = serde_json::from_str("[]").unwrap();
+        assert_eq!(empty, BarTools::default());
+
+        // Duplicates removed and >MAX capped.
+        let many: BarTools = serde_json::from_str(
+            r#"["Lyrics","Lyrics","Queue","Devices","Details","Output","Friends","Pitch","Mini","Full","Song"]"#,
+        )
+        .unwrap();
+        assert_eq!(many.0.len(), MAX_BAR_TOOLS);
+        assert_eq!(many.0[0], BarTool::Lyrics);
+        assert_eq!(many.0[1], BarTool::Queue);
+
+        // Add, swap, replace, remove respect min/max bounds.
+        let mut bt = BarTools::default();
+        assert!(bt.add(BarTool::Friends));
+        assert!(!bt.add(BarTool::Friends));
+        assert_eq!(bt.0.len(), 4);
+        bt.place(0, BarTool::Friends);
+        assert_eq!(bt.0[0], BarTool::Friends);
+        assert_eq!(bt.0[3], BarTool::Lyrics);
+        bt.place(1, BarTool::Mini);
+        assert_eq!(bt.0[1], BarTool::Mini);
+        assert!(bt.remove(BarTool::Mini));
+        assert!(bt.remove(BarTool::Devices));
+        assert!(bt.remove(BarTool::Lyrics));
+        assert_eq!(bt.0.len(), MIN_BAR_TOOLS);
+        assert!(!bt.remove(BarTool::Friends));
     }
 }
 

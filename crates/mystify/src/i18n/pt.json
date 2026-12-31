@@ -1575,5 +1575,6 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Deixe em branco para usar o app Discord integrado do Mystify ou insira um ID de aplicativo personalizado.",
   "Double-click to play songs": "Clique duplo para reproduzir músicas",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "Exige clique duplo na faixa para iniciar a reprodução; um clique apenas seleciona a faixa.",
-  "Save to Liked Songs": "Salvar em Músicas Curtidas"
+  "Save to Liked Songs": "Salvar em Músicas Curtidas",
+  "Drag onto a button, or onto … to add/remove": "Arraste para um botão ou para … para adicionar/remover"
 }

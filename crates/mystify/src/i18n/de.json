@@ -1575,5 +1575,6 @@
   "Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID.": "Leer lassen, um die integrierte Mystify-Discord-App zu verwenden, oder eine eigene Anwendungs-ID eingeben.",
   "Double-click to play songs": "Doppelklick zum Abspielen von Titeln",
   "Require double-clicking a track row to start playback; single clicks select the row instead.": "Titelzeilen erst per Doppelklick abspielen; ein einfacher Klick wählt die Zeile stattdessen aus.",
-  "Save to Liked Songs": "In Lieblingssongs speichern"
+  "Save to Liked Songs": "In Lieblingssongs speichern",
+  "Drag onto a button, or onto … to add/remove": "Auf einen Button ziehen oder auf … zum Hinzufügen/Entfernen"
 }
