@@ -172,6 +172,7 @@ fn remote_track_fallback(rt: &connect::RemoteTrackView, duration_ms: u64) -> Tra
 #[derive(Clone, Default)]
 struct SeekRun {
     song: String,
+    generation: u64,
     to: u64,
     /// Time of the last press, and of the last request.
     at: f64,
@@ -1448,7 +1449,7 @@ fn evict_page_map(
                 self.connect.seek(&id, ms);
             }
         } else {
-            self.player.seek_ms(ms);
+            self.player.seek_ms_guarded(self.local.playback_generation, ms);
         }
     }
     /// Seeks `by` milliseconds from here, or from the last target while presses follow each other:
@@ -1459,11 +1460,12 @@ fn evict_page_map(
         let Some(song) = self.audio.now_playing.as_ref().map(|t| &t.uri).filter(|_| duration > 0) else { return };
         let id = Id::new("seek-run");
         let mut run: SeekRun = ctx.take(id);
-        if run.song != *song || ctx.time - run.at > 2. {
+        let gen = self.audio.playback_generation;
+        if run.song != *song || run.generation != gen || ctx.time - run.at > 2. {
             if by == 0 {
                 return;
             }
-            run = SeekRun { song: song.clone(), to: self.audio.position_ms, at: ctx.time, sent: f64::NEG_INFINITY, waits: false }
+            run = SeekRun { song: song.clone(), generation: gen, to: self.audio.position_ms, at: ctx.time, sent: f64::NEG_INFINITY, waits: false }
         }
         if by != 0 {
             let played = if self.audio.is_playing() { ((ctx.time - run.at) * 1000.) as u64 } else { 0 };
@@ -1474,7 +1476,7 @@ fn evict_page_map(
         // Whatever else was pressed may move the song too.
         let over = by == 0 && (ctx.input.pressed || !ctx.input.keys.is_empty());
         // Another device takes one request after the other, and Spotify limits how many.
-        if run.waits && (over || self.remote_target().is_none() || ctx.time - run.sent >= 0.2) {
+        if run.waits && !self.local.audio_loading && (over || self.remote_target().is_none() || ctx.time - run.sent >= 0.2) {
             self.seek_active(run.to);
             run.sent = ctx.time;
             run.waits = false
