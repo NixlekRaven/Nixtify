@@ -134,7 +134,7 @@ mod imp {
     use zbus::interface;
     use zbus::zvariant::{OwnedObjectPath, OwnedValue, Str, Value};
 
-    const BUS_NAME: &str = "org.kde.StatusNotifierItem.mystify";
+    const BUS_NAME: &str = "org.kde.StatusNotifierItem.nixtify";
     const ITEM_PATH: &str = "/StatusNotifierItem";
     const ITEM: &str = "org.kde.StatusNotifierItem";
     const WATCHER: &str = "org.kde.StatusNotifierWatcher";
@@ -165,7 +165,7 @@ mod imp {
     fn tip() -> String {
         TIP.lock()
             .map(|s| s.clone())
-            .unwrap_or_else(|_| "Mystify".into())
+            .unwrap_or_else(|_| "Nixtify".into())
     }
 
     fn icon_pixmap() -> Vec<Pixmap> {
@@ -196,11 +196,11 @@ mod imp {
         }
         #[zbus(property)]
         fn id(&self) -> String {
-            "mystify".into()
+            "nixtify".into()
         }
         #[zbus(property)]
         fn title(&self) -> String {
-            "Mystify".into()
+            "Nixtify".into()
         }
         #[zbus(property)]
         fn status(&self) -> String {
@@ -214,7 +214,7 @@ mod imp {
         fn icon_theme_path(&self) -> String {
             String::new()
         }
-        // No icon named "mystify" is installed in any icon theme, and bars that
+        // No icon named "nixtify" is installed in any icon theme, and bars that
         // prefer the name draw a missing-icon square instead of the picture.
         // With no name they use `icon_pixmap`.
         #[zbus(property)]
@@ -295,9 +295,9 @@ mod imp {
             let label = match id {
                 1 => {
                     if VISIBLE.load(Ordering::Relaxed) {
-                        tr("Hide Mystify")
+                        tr("Hide Nixtify")
                     } else {
-                        tr("Show Mystify")
+                        tr("Show Nixtify")
                     }
                 }
                 2 => {
@@ -309,7 +309,7 @@ mod imp {
                 }
                 3 => tr("Next track"),
                 4 => tr("Previous track"),
-                5 => tr("Quit Mystify"),
+                5 => tr("Quit Nixtify"),
                 _ => "",
             };
             p.insert("label".into(), sval(label));
@@ -432,7 +432,7 @@ mod imp {
         }
     }
 
-    /// Shows the window of the Mystify that is already running.
+    /// Shows the window of the Nixtify that is already running.
     pub fn raise_running() -> bool {
         zbus::blocking::connection::Builder::session()
             .and_then(|b| b.method_timeout(Duration::from_secs(1)).build())
@@ -446,7 +446,7 @@ mod imp {
             return;
         }
         let _ = std::thread::Builder::new()
-            .name("mystify-tray".into())
+            .name("nixtify-tray".into())
             .spawn(|| {
                 let conn = loop {
                     match serve() {
@@ -604,7 +604,7 @@ mod imp {
                     item.setMenu(None);
                 }
             }
-            #[unsafe(method(quitMystify:))]
+            #[unsafe(method(quitNixtify:))]
             fn quit(&self, _sender: Option<&AnyObject>) {
                 EXITING.store(true, Ordering::Relaxed);
                 push(Command::Quit);
@@ -662,7 +662,7 @@ mod imp {
         let item = NSStatusBar::systemStatusBar().statusItemWithLength(NSVariableStatusItemLength);
         if let Some(button) = item.button(mtm) {
             button.setTitle(&NSString::from_str("♪"));
-            button.setToolTip(Some(&NSString::from_str("Mystify")));
+            button.setToolTip(Some(&NSString::from_str("Nixtify")));
         }
         let menu = NSMenu::new(mtm);
         menu.setAutoenablesItems(false);
@@ -671,7 +671,7 @@ mod imp {
         let visibility = menu_item(
             &menu,
             mtm,
-            crate::i18n::tr("Hide Mystify"),
+            crate::i18n::tr("Hide Nixtify"),
             sel!(toggleVisibility:),
             target,
         );
@@ -704,8 +704,8 @@ mod imp {
         let quit = menu_item(
             &menu,
             mtm,
-            crate::i18n::tr("Quit Mystify"),
-            sel!(quitMystify:),
+            crate::i18n::tr("Quit Nixtify"),
+            sel!(quitNixtify:),
             target,
         );
         if let Some(button) = item.button(mtm) {
@@ -743,9 +743,9 @@ mod imp {
 
     fn sync_visibility(tray: &MacTray) {
         let label = if VISIBLE.load(Ordering::Relaxed) {
-            crate::i18n::tr("Hide Mystify")
+            crate::i18n::tr("Hide Nixtify")
         } else {
-            crate::i18n::tr("Show Mystify")
+            crate::i18n::tr("Show Nixtify")
         };
         tray.visibility.setTitle(&NSString::from_str(label));
     }
@@ -768,7 +768,7 @@ mod imp {
                 tray.previous
                     .setTitle(&NSString::from_str(crate::i18n::tr("Previous track")));
                 tray.quit
-                    .setTitle(&NSString::from_str(crate::i18n::tr("Quit Mystify")));
+                    .setTitle(&NSString::from_str(crate::i18n::tr("Quit Nixtify")));
             }
         });
     }
@@ -928,7 +928,7 @@ mod imp {
         data.hIcon = HICON(HICON_RAW.load(Ordering::Relaxed) as *mut _);
         let tip = TIP.lock().map(|s| s.clone()).unwrap_or_default();
         let tip = if tip.is_empty() {
-            "Mystify".to_owned()
+            "Nixtify".to_owned()
         } else {
             tip
         };
@@ -992,9 +992,9 @@ mod imp {
             menu,
             1,
             if visible {
-                tr("Hide Mystify")
+                tr("Hide Nixtify")
             } else {
-                tr("Show Mystify")
+                tr("Show Nixtify")
             },
         );
         menu_separator(menu);
@@ -1010,7 +1010,7 @@ mod imp {
         menu_item(menu, 3, tr("Next track"));
         menu_item(menu, 4, tr("Previous track"));
         menu_separator(menu);
-        menu_item(menu, 5, tr("Quit Mystify"));
+        menu_item(menu, 5, tr("Quit Nixtify"));
         let mut point = POINT::default();
         let _ = unsafe { GetCursorPos(&mut point) };
         unsafe {
