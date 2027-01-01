@@ -2,7 +2,7 @@
 //! window forward instead of creating another copy.
 use std::time::{Duration, Instant};
 
-/// Installed copies are called `Nixtify.exe` (or legacy `Nixtify.exe`), downloaded ones carry the version in their name.
+/// Installed copies are called `Nixtify.exe`; downloaded copies carry the version in their name.
 #[cfg(any(windows, test))]
 pub(crate) fn player_file(path: &std::path::Path) -> bool {
     let name = path.to_string_lossy().to_ascii_lowercase();
