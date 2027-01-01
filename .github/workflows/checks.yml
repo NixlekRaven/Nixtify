@@ -3,6 +3,9 @@ name: Checks
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - 'branding/**'
   pull_request:
 
 permissions:
@@ -77,6 +80,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && runner.os == 'macOS' }}
         with:
-          name: mystify-macos
+          name: nixtify-macos
           path: dist/macos/*.zip
           if-no-files-found: error
