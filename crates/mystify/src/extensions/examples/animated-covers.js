@@ -5,7 +5,6 @@
 // @category Appearance, Playback
 // @example Toggle quickly: Use "Animated cover" in the player menu (...) or configure quality in Settings -> Extensions.
 // @version 1.0.0
-// @author omar-bakrr
 // @permission network
 
 (function AnimatedCovers() {
