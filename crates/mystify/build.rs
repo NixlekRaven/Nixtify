@@ -6,7 +6,7 @@ fn git(args: &[&str]) -> Option<String> {
 
 /// `branch (commit)` for Settings and bug reports. A build without git just says less.
 fn build_id() {
-    println!("cargo:rerun-if-env-changed=MYSTIFY_COMMIT");
+    println!("cargo:rerun-if-env-changed=NIXTIFY_COMMIT");
     println!("cargo:rerun-if-env-changed=GITHUB_REF_TYPE");
     // An unpacked source archive can lie inside someone else's repository.
     let ours = git(&["rev-parse", "--show-prefix"]).as_deref() == Some("crates/mystify/");
@@ -18,13 +18,13 @@ fn build_id() {
         }
     }
     // Nix builds without a repository and passes the commit.
-    let commit = std::env::var("MYSTIFY_COMMIT").ok().filter(|c| !c.is_empty()).or_else(|| git(&["rev-parse", "HEAD"]));
+    let commit = std::env::var("NIXTIFY_COMMIT").ok().filter(|c| !c.is_empty()).or_else(|| git(&["rev-parse", "HEAD"]));
     let commit = commit.map(|c| format!("({})", c.chars().take(7).collect::<String>()));
     // CI checks a release tag out without a branch. The tag would only repeat the version.
     let release = ours && std::env::var("GITHUB_REF_TYPE").as_deref() == Ok("tag");
     let branch = git(&["symbolic-ref", "--short", "-q", "HEAD"]).or_else(|| release.then(|| "release".into()));
     let id: Vec<String> = branch.into_iter().chain(commit).collect();
-    println!("cargo:rustc-env=MYSTIFY_BUILD={}", id.join(" "));
+    println!("cargo:rustc-env=NIXTIFY_BUILD={}", id.join(" "));
 }
 
 fn compress_gz(src: &std::path::Path, dst: &std::path::Path) {
@@ -81,21 +81,21 @@ fn main() {
     }
     let manifest = std::env::var("CARGO_MANIFEST_DIR").expect("manifest dir");
     let icon = std::path::Path::new(&manifest)
-        .join("../../assets/mystify.ico")
+        .join("../../assets/nixtify.ico")
         .canonicalize()
-        .expect("assets/mystify.ico");
+        .expect("assets/nixtify.ico");
     println!("cargo:rerun-if-changed={}", icon.display());
 
     let mut res = winresource::WindowsResource::new();
     res.set_language(0x0409);
     res.set_icon(icon.to_str().expect("icon path"));
-    res.set("ProductName", "Mystify");
-    res.set("FileDescription", "Mystify");
-    res.set("OriginalFilename", "Mystify.exe");
-    res.set("InternalName", "Mystify");
-    res.set("CompanyName", "Mystify");
-    res.set("LegalCopyright", "Copyright (c) 2026 Mystify");
-    res.set("Comments", "Mystify - independent Spotify client");
+    res.set("ProductName", "Nixtify");
+    res.set("FileDescription", "Nixtify");
+    res.set("OriginalFilename", "Nixtify.exe");
+    res.set("InternalName", "Nixtify");
+    res.set("CompanyName", "Nixtify");
+    res.set("LegalCopyright", "Copyright (c) 2027 Nixtify");
+    res.set("Comments", "Nixtify - independent music desktop");
     res.set_manifest(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0" xmlns:asmv3="urn:schemas-microsoft-com:asm.v3">
