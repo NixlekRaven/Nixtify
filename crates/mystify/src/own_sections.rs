@@ -2,7 +2,8 @@
 //! listener can move and hide them the same way.
 use super::*;
 
-const OWN: &str = "mystify:section:";
+const OWN: &str = "nixtify:section:";
+const LEGACY_OWN: &str = "mystify:section:";
 /// How often the new releases are asked for while the app stays open.
 const RELEASES_EVERY: Duration = Duration::from_secs(3 * 3600);
 /// A favorite counts as forgotten when it was liked this long ago and not played for that long.
@@ -122,7 +123,7 @@ impl Desk {
 
 /// Behind the shortcuts, which are always the first of Spotify.
 fn place(h: &mut HomeData, own: impl IntoIterator<Item = HomeSection>) {
-    h.sections.retain(|s| !s.uri.starts_with(OWN));
+    h.sections.retain(|s| !s.uri.starts_with(OWN) && !s.uri.starts_with(LEGACY_OWN));
     if h.sections.is_empty() {
         return;
     }
