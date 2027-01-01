@@ -11,7 +11,7 @@ const OP_FRAME: u32 = 1;
 const MAX_FRAME_BYTES: u32 = 64 * 1024;
 const RECONNECT_INTERVAL: Duration = Duration::from_secs(15);
 const SEEK_DRIFT_MS: u64 = 3_000;
-/// Official Mystify Discord Application ID used when no custom ID is configured.
+/// Official Nixtify Discord Application ID used when no custom ID is configured.
 pub const DEFAULT_APP_ID: &str = "1588115762961457164";
 
 pub fn effective_app_id(custom: &str) -> &str {
@@ -103,7 +103,7 @@ pub fn build_set_activity_payload(
         None => serde_json::Value::Null,
         Some(a) => {
             let details = clamp_discord_text(&a.title, "Unknown track");
-            let state = clamp_discord_text(&a.artist, "Mystify");
+            let state = clamp_discord_text(&a.artist, "Nixtify");
             let large_image = if !a.is_local
                 && (a.art_url.starts_with("https://") || a.art_url.starts_with("http://"))
             {
@@ -112,9 +112,9 @@ pub fn build_set_activity_payload(
                 "mystify"
             };
             let large_text = if a.album.trim().is_empty() {
-                "Mystify".to_owned()
+                "Nixtify".to_owned()
             } else {
-                clamp_discord_text(&a.album, "Mystify")
+                clamp_discord_text(&a.album, "Nixtify")
             };
             let mut obj = serde_json::json!({
                 "type": 2,
