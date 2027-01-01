@@ -18,7 +18,7 @@ const MAX_EVENTS: usize = 256;
 const MAX_ERRORS: usize = 48;
 const MAX_CRASH_FILES: usize = 10;
 const MAX_SESSION_LOG_BYTES: usize = 512 * 1024;
-const CRASH_HEADER: &str = "=== Mystify Crash Report ===";
+const CRASH_HEADER: &str = "=== Nixtify Crash Report ===";
 
 struct State {
     started: Option<Instant>,
@@ -174,10 +174,10 @@ fn find_spotify_token(lower: &str) -> Option<usize> {
 
 /// Directory holding `session.log`, `debug.log`, `last-crash.log`, and rotated crash reports.
 pub fn logs_dir() -> PathBuf {
-    mystify_core::user_data::data_dir().join("logs")
+    nixtify_core::user_data::data_dir().join("logs")
 }
 
-/// Returns true only when `text` is a genuine Mystify crash report (not a corrupted CSS template
+/// Returns true only when `text` is a genuine Nixtify crash report (not a corrupted CSS template
 /// written by older builds).
 pub fn is_valid_crash_report(text: &str) -> bool {
     text.trim_start().starts_with(CRASH_HEADER)
@@ -421,7 +421,7 @@ pub fn extract_summary(report: &str) -> Option<String> {
         } else if line == "--- Backtrace ---" {
             in_bt = true;
         } else if in_bt && frames.len() < 4 {
-            if line.contains("mystify") || line.contains("rust_glass") {
+            if line.contains("nixtify") || line.contains("rust_glass") {
                 frames.push(sanitize(line));
             }
         }
@@ -462,7 +462,7 @@ pub fn write_debug_log(report: &str) -> Option<PathBuf> {
     let dir = logs_dir();
     std::fs::create_dir_all(&dir).ok()?;
     let (iso, _) = utc_stamp();
-    let mut out = format!("=== Mystify Debug Log ===\nTimestamp (UTC): {iso}\n\n");
+    let mut out = format!("=== Nixtify Debug Log ===\nTimestamp (UTC): {iso}\n\n");
     out.push_str(&sanitize(report));
     if !out.ends_with('\n') {
         out.push('\n');
@@ -512,12 +512,12 @@ pub fn open_logs_folder() {
     }
 }
 
-struct MystifyLogger;
+struct NixtifyLogger;
 
-static LOGGER: MystifyLogger = MystifyLogger;
+static LOGGER: NixtifyLogger = NixtifyLogger;
 
 fn is_own_log_target(target: &str) -> bool {
-    target.starts_with("mystify")
+    target.starts_with("nixtify")
         || target.starts_with("rust_glass")
         || target.starts_with("stopify")
 }
@@ -526,7 +526,7 @@ fn short_target(target: &str) -> &str {
     target.split("::").next().unwrap_or(target)
 }
 
-impl log::Log for MystifyLogger {
+impl log::Log for NixtifyLogger {
     fn enabled(&self, metadata: &log::Metadata) -> bool {
         match metadata.level() {
             log::Level::Error | log::Level::Warn => true,
@@ -578,7 +578,7 @@ fn init_session_log() {
     let (iso, _) = utc_stamp();
     let mut writer = BufWriter::new(file);
     let header = format!(
-        "=== Mystify Session Log ===\nStarted (UTC): {iso}\nBuild: {}\nOS: {} / {}\nPID: {}\n\n",
+        "=== Nixtify Session Log ===\nStarted (UTC): {iso}\nBuild: {}\nOS: {} / {}\nPID: {}\n\n",
         crate::debug_info::build(),
         std::env::consts::OS,
         std::env::consts::ARCH,
@@ -769,13 +769,13 @@ pub fn install() {
             use windows::core::PCWSTR;
             use windows::Win32::UI::WindowsAndMessaging::{MessageBoxW, MB_ICONERROR, MB_OK};
             let body_text = format!(
-                "Mystify ran into an unexpected error and had to close.\n\nLocation: {}\nReason: {}\n\nA full crash report was saved to:\n{}\n\nYou can also use Settings → System → About → Copy debug info on next launch to share it in a bug report.",
+                "Nixtify ran into an unexpected error and had to close.\n\nLocation: {}\nReason: {}\n\nA full crash report was saved to:\n{}\n\nYou can also use Settings → System → About → Copy debug info on next launch to share it in a bug report.",
                 sanitize(&location),
                 sanitize(&message),
                 last_path.display()
             );
             let body: Vec<u16> = body_text.encode_utf16().chain(Some(0)).collect();
-            let title: Vec<u16> = "Mystify Crash Report".encode_utf16().chain(Some(0)).collect();
+            let title: Vec<u16> = "Nixtify Crash Report".encode_utf16().chain(Some(0)).collect();
             unsafe {
                 MessageBoxW(None, PCWSTR(body.as_ptr()), PCWSTR(title.as_ptr()), MB_OK | MB_ICONERROR);
             }
@@ -792,7 +792,7 @@ mod tests {
 
     #[test]
     fn sanitize_redacts_home_paths_and_tokens() {
-        let raw = r#"panic at C:\Users\Alice\AppData\Local\mystify\file.rs and D:\Users\Carol\doc.txt with Bearer BQAbCdEfGhIjKlMnOpQrStUvWxYz123456 and spotify:user:alice123:playlist:xyz and /home/bob/Music/song.flac"#;
+        let raw = r#"panic at C:\Users\Alice\AppData\Local\nixtify\file.rs and D:\Users\Carol\doc.txt with Bearer BQAbCdEfGhIjKlMnOpQrStUvWxYz123456 and spotify:user:alice123:playlist:xyz and /home/bob/Music/song.flac"#;
         let clean = sanitize(raw);
         assert!(!clean.contains("Alice"), "{clean}");
         assert!(!clean.contains("Carol"), "{clean}");
@@ -811,12 +811,12 @@ mod tests {
         let report = format_report(
             "2026-12-28T09:00:00Z",
             "main",
-            r"C:\Users\Dev\repo\crates\mystify\src\pages.rs:2723:41",
+            r"C:\Users\Dev\repo\crates\nixtify\src\pages.rs:2723:41",
             "min > max",
             "GPU: TestGPU | route=Album | focused=true",
             &["[+3.2s] route: Album".into()],
             &["[+3.0s] playback: http status 429".into()],
-            "   0: mystify::pages::artwork_uv\n   1: rust_glass::app::run",
+            "   0: nixtify::pages::artwork_uv\n   1: rust_glass::app::run",
         );
         assert!(!report.contains("Dev"));
         assert!(report.contains("Kind: Rust Panic"), "{report}");
@@ -826,12 +826,12 @@ mod tests {
         assert!(summary.contains("2026-12-28T09:00:00Z"));
         assert!(summary.contains("pages.rs:2723:41"));
         assert!(summary.contains("min > max"));
-        assert!(summary.contains("mystify::pages::artwork_uv"));
+        assert!(summary.contains("nixtify::pages::artwork_uv"));
     }
 
     #[test]
     fn corrupted_css_template_is_not_treated_as_crash_report() {
-        let bogus = "/* Mystify Custom CSS — changes apply immediately (hot-reload)\n * :root { --bg-top: #181825; }\n */";
+        let bogus = "/* Nixtify Custom CSS — changes apply immediately (hot-reload)\n * :root { --bg-top: #181825; }\n */";
         assert!(!is_valid_crash_report(bogus));
         assert!(extract_summary(bogus).is_none());
     }
