@@ -126,7 +126,8 @@ impl QueueModel {
 
     pub(crate) fn is_hidden(&self, track: &Track) -> bool {
         // A playlist search plays under a synthetic context, but keeps its playlist preferences.
-        let context = self.context_uri.strip_prefix("mystify:found:")
+        let context = self.context_uri.strip_prefix("nixtify:found:")
+            .or_else(|| self.context_uri.strip_prefix("mystify:found:"))
             .map_or(self.context_uri.as_str(), |found| found.split('?').next().unwrap_or(found));
         self.hidden_tracks.get(context).is_some_and(|tracks| tracks.contains(&track.uri))
     }
