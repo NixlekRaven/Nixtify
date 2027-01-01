@@ -270,7 +270,7 @@ impl Card {
         }
         // The window cannot be reached while the screen is locked.
         if !matches!(shape, Shape::Lock(_)) {
-            let show = button(mtm, &view, place(4.), "macwindow", tr("Show Mystify"));
+            let show = button(mtm, &view, place(4.), "macwindow", tr("Show Nixtify"));
             unsafe {
                 show.setTarget(Some(&view));
                 show.setAction(Some(sel!(mystifyShow:)));

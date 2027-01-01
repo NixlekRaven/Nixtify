@@ -46,7 +46,7 @@ impl Extras {
 #[derive(Default)]
 pub struct Monitor {
     default: Option<String>,
-    /// Endpoint Mystify's player is currently bound to while following system default.
+    /// Endpoint Nixtify's player is currently bound to while following system default.
     bound: Option<String>,
     /// Non-default endpoint to watch for unplug when Auto-switch is turned off.
     pinned_watch: Arc<std::sync::Mutex<Option<String>>>,

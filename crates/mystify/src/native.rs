@@ -284,7 +284,7 @@ fn png(image: &image::RgbaImage) -> Result<Vec<u8>, String> {
 /// Puts a picture on the clipboard.
 #[cfg(target_os = "macos")]
 pub fn copy_image(image: &image::RgbaImage) -> Result<(), String> {
-    let path = std::env::temp_dir().join("mystify-recap.png");
+    let path = std::env::temp_dir().join("nixtify-recap.png");
     std::fs::write(&path, png(image)?).map_err(|e| e.to_string())?;
     let script = format!("set the clipboard to (read (POSIX file \"{}\") as «class PNGf»)", path.display());
     let out = std::process::Command::new("osascript").args(["-e", &script]).output().map_err(|e| e.to_string());

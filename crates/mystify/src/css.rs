@@ -19,7 +19,7 @@ use std::{
 /// What a theme can place or draw in another way. The first value of each is the usual one.
 #[derive(Clone, Copy)]
 pub enum Part {
-    /// The player of the Mystify layout goes under the search or stays at the bottom.
+    /// The player of the Nixtify layout goes under the search or stays at the bottom.
     Player,
     /// A panel of its own around that player.
     PlayerFrame,
@@ -30,7 +30,7 @@ pub enum Part {
     PlayerCover,
     /// The name of the album under the artists in the player.
     PlayerAlbum,
-    /// The blurred cover behind the panels of the Mystify layout.
+    /// The blurred cover behind the panels of the Nixtify layout.
     Backdrop,
     /// The side of the window where the library is.
     Library,
@@ -292,7 +292,7 @@ pub fn spotify() -> bool {
     SKIN.get() == Skin::Spotify
 }
 
-/// Whether the blurred cover is behind the panels of the Mystify layout.
+/// Whether the blurred cover is behind the panels of the Nixtify layout.
 pub fn backdrop() -> bool {
     spotify() && active().parts.get(Part::Backdrop) > 0
 }
@@ -348,7 +348,7 @@ pub fn default_css_path() -> PathBuf {
     user_data::data_dir().join("custom.css")
 }
 
-const TEMPLATE_CSS: &str = r#"/* Mystify Custom CSS — changes apply immediately (hot-reload)
+const TEMPLATE_CSS: &str = r#"/* Nixtify Custom CSS — changes apply immediately (hot-reload)
  *
  * Examples:
  *
@@ -565,7 +565,7 @@ impl CssWatcher {
         let stop = self.stop.clone();
         let enabled = self.watch_enabled.clone();
         let _ = std::thread::Builder::new()
-            .name("mystify-css-watch".into())
+            .name("nixtify-css-watch".into())
             .spawn(move || {
                 let mut pending: Option<(SystemTime, u64)> = None;
                 while !stop.load(Ordering::Relaxed) {
@@ -1762,7 +1762,7 @@ mod tests {
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         let dir = std::env::temp_dir().join(format!(
-            "mystify-css-lazy-{}",
+            "nixtify-css-lazy-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
@@ -1790,7 +1790,7 @@ mod tests {
             .lock()
             .unwrap_or_else(|poisoned| poisoned.into_inner());
         let dir = std::env::temp_dir().join(format!(
-            "mystify-css-test-{}",
+            "nixtify-css-test-{}",
             std::time::SystemTime::now()
                 .duration_since(std::time::UNIX_EPOCH)
                 .unwrap()
