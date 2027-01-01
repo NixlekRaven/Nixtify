@@ -71,7 +71,7 @@ const LYRICS: &[&str] = &[
     "", "So leave the gate, I know the way", "I've walked it every night this year",
 ];
 
-fn dir() -> Option<PathBuf> {
+pub fn dir() -> Option<PathBuf> {
     std::env::var_os("NIXTIFY_FIXTURE").or_else(|| std::env::var_os("MYSTIFY_FIXTURE")).map(PathBuf::from)
 }
 pub fn active() -> bool {
