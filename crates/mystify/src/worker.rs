@@ -683,31 +683,36 @@ impl Jobs {
 
     fn is_local_art(url: &str) -> bool {
         url.starts_with(local_files::LOCAL_ART_PREFIX)
+            || url.starts_with(local_files::LEGACY_LOCAL_ART_PREFIX)
+            || url.starts_with("nixtify-import-art:")
             || url.starts_with("mystify-import-art:")
+            || url.starts_with("nixtify-cover:")
             || url.starts_with("mystify-cover:")
+            || url.starts_with("nixtify-ext-asset:")
             || url.starts_with("mystify-ext-asset:")
             || url.starts_with(themes::PICTURE)
+            || url.starts_with(themes::LEGACY_PICTURE)
     }
 
     fn disk_art(url: &str) -> Option<Vec<u8>> {
         if Self::is_local_art(url) {
             use std::path::Component;
-            if let Some(uri) = url.strip_prefix(local_files::LOCAL_ART_PREFIX) {
+            if let Some(uri) = url.strip_prefix(local_files::LOCAL_ART_PREFIX).or_else(|| url.strip_prefix(local_files::LEGACY_LOCAL_ART_PREFIX)) {
                 let path = local_files::path_for_uri(uri)?;
                 return local_files::cover_art_for_path(&path);
             }
-            if let Some(raw) = url.strip_prefix("mystify-import-art:") {
+            if let Some(raw) = url.strip_prefix("nixtify-import-art:").or_else(|| url.strip_prefix("mystify-import-art:")) {
                 let path = std::path::Path::new(raw);
                 if local_files::is_audio_file(path) {
                     return local_files::cover_art_for_path(path);
                 }
                 return std::fs::read(path).ok().filter(|b| !b.is_empty());
             }
-            let (raw, root) = if let Some(raw) = url.strip_prefix("mystify-cover:") {
+            let (raw, root) = if let Some(raw) = url.strip_prefix("nixtify-cover:").or_else(|| url.strip_prefix("mystify-cover:")) {
                 (raw, mystify_core::user_data::data_dir().join("covers"))
-            } else if let Some(raw) = url.strip_prefix("mystify-ext-asset:") {
+            } else if let Some(raw) = url.strip_prefix("nixtify-ext-asset:").or_else(|| url.strip_prefix("mystify-ext-asset:")) {
                 (raw, mystify_core::user_data::data_dir().join("extensions"))
-            } else if let Some(raw) = url.strip_prefix(themes::PICTURE) {
+            } else if let Some(raw) = url.strip_prefix(themes::PICTURE).or_else(|| url.strip_prefix(themes::LEGACY_PICTURE)) {
                 (raw, themes::folder())
             } else {
                 return None;
@@ -992,7 +997,7 @@ impl Jobs {
                     let cover_art = if cover_bytes.is_some() {
                         ImageSet {
                             sources: vec![mystify_core::catalog::ImageSource {
-                                url: format!("mystify-import-art:{}", path.display()),
+                                url: format!("nixtify-import-art:{}", path.display()),
                                 width: None,
                                 height: None,
                             }],
@@ -1027,7 +1032,7 @@ impl Jobs {
                 }
                 let art = ImageSet {
                     sources: vec![mystify_core::catalog::ImageSource {
-                        url: format!("mystify-import-art:{p}"),
+                        url: format!("nixtify-import-art:{p}"),
                         width: None,
                         height: None,
                     }],
@@ -1823,7 +1828,7 @@ async fn artwork_download_preserves_the_largest_local_file_and_existing_download
     let dir = std::env::temp_dir().join(format!("nixtify-art-{}", uuid::Uuid::new_v4()));
     let data = include_bytes!("../../../assets/nixtify-icon-64.png");
     let source = |name: &str, width| ImageSource {
-        url: format!("mystify-import-art:{}", dir.join(name).display()), width: Some(width), height: None,
+        url: format!("nixtify-import-art:{}", dir.join(name).display()), width: Some(width), height: None,
     };
     let art = ImageSet { sources: vec![source("source.jpg", 64), source("thumb.jpg", 16)] };
     let api = ApiClient::new("");
