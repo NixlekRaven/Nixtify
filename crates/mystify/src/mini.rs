@@ -1532,7 +1532,7 @@ mod tests {
                 h.step(a,0.05,&[E::PointerUp]);
                 h.step(a,0.05,&[]);
             };
-            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS") {
+            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS").or_else(|| std::env::var_os("MYSTIFY_MINI_SHOTS")) {
                 image::RgbaImage::from_raw(w,h,host.pixels()).unwrap()
                     .save(PathBuf::from(dir).join(format!("mini-cover-clean-{w}x{h}@{dpi}.png"))).unwrap();
             }
@@ -1565,7 +1565,7 @@ mod tests {
             // touches native playback, provider traffic or credentials.
             host.step(&mut app,0.05,&[E::PointerLeft]);
             for _ in 0..22 {host.step(&mut app,0.05,&[])}
-            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS") {
+            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS").or_else(|| std::env::var_os("MYSTIFY_MINI_SHOTS")) {
                 image::RgbaImage::from_raw(w,h,host.pixels()).unwrap()
                     .save(PathBuf::from(dir).join(format!("mini-spotify-{w}x{h}@{dpi}.png"))).unwrap();
             }
@@ -1686,7 +1686,7 @@ mod tests {
             for _ in 0..25{host.step(&mut app,0.05,&[]);}
             assert!(selected(&host,"We follow the road past sleeping lights"));
             assert!(!selected(&host,"The room is quiet, the night is blue"));
-            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS"){
+            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS").or_else(|| std::env::var_os("MYSTIFY_MINI_SHOTS")){
                 image::RgbaImage::from_raw(w,h,host.pixels()).unwrap()
                     .save(PathBuf::from(dir).join(format!("mini-lyrics-{w}x{h}@{dpi}.png"))).unwrap();
             }

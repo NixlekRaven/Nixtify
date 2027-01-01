@@ -250,7 +250,7 @@ impl Desk {
                     state(
                         ui,
                         Icon::Search,
-                        tr("Search Mystify"),
+                        tr("Search Nixtify"),
                         tr("Type in the search bar above to find songs, artists, albums, or playlists"),
                         None,
                     );

@@ -1977,12 +1977,12 @@ fn evict_page_map(
             Some(t) => {
                 let artists = t.artist_names.trim();
                 if artists.is_empty() {
-                    format!("Mystify — {}", t.title)
+                    format!("Nixtify — {}", t.title)
                 } else {
-                    format!("Mystify — {} — {}", t.title, artists)
+                    format!("Nixtify — {} — {}", t.title, artists)
                 }
             }
-            None => "Mystify".into(),
+            None => "Nixtify".into(),
         };
         let playing = a.is_playing();
         if self

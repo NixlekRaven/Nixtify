@@ -465,7 +465,7 @@ mod tests {
         };
         let req_id2 = uuid::Uuid::new_v4().to_string();
         let lp = build_set_activity_payload(42, &req_id2, Some(&local), 1_000);
-        assert_eq!(lp["args"]["activity"]["assets"]["large_image"], "mystify");
+        assert_eq!(lp["args"]["activity"]["assets"]["large_image"], "nixtify");
         assert!(!lp.to_string().contains("secret"));
 
         let paused = ActivityUpdate { playing: false, ..spotify };
