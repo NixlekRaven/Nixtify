@@ -3,7 +3,7 @@ use super::own_themes::seconds;
 use super::*;
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn playlists_wait_for_their_download() {
     for (skin, tag) in [(Skin::Spotify, "flat"), (Skin::Glass, "glass")] {
         let mut w = Walk::new(NORMAL).await;
