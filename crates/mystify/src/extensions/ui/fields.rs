@@ -67,7 +67,7 @@ impl Desk {
             .collect()
     }
 
-    /// Shared renderer for `Mystify.settings` fields, used by both Settings → Extensions and the Extensions detail page.
+    /// Shared renderer for `Nixtify.settings` fields, used by both Settings → Extensions and the Extensions detail page.
     pub(in crate::extensions) fn render_extension_settings_fields(
         &mut self,
         ui: &mut Ui,
