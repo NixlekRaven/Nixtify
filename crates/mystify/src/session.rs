@@ -2575,7 +2575,7 @@ fn evict_page_map(
                     format!("{artists} - {}", t.title)
                 }
             }
-            None => "Mystify".into(),
+            None => "Nixtify".into(),
         };
         if self.v.last_window_title != title {
             w.set_title(&title);
