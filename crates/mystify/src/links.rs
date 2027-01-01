@@ -1,4 +1,4 @@
-//! Opens `spotify:` links from other programs. Mystify only offers itself to Windows, which asks
+//! Opens `spotify:` links from other programs. Nixtify only offers itself to Windows, which asks
 //! the listener, so what the Spotify app registered stays as it is.
 use crate::model::Route;
 
@@ -18,7 +18,7 @@ mod imp {
     use windows::Win32::UI::Shell::{SHChangeNotify, SHCNE_ASSOCCHANGED, SHCNF_IDLIST};
     use windows_registry::CURRENT_USER;
 
-    const CLASS: &str = "Mystify.spotify";
+    const CLASS: &str = "Nixtify.spotify";
     static WAITING: Mutex<Option<String>> = Mutex::new(None);
 
     /// Keeps a link until the window can open it. Anything else is ignored.
@@ -44,7 +44,7 @@ mod imp {
         write("Software", &exe)?;
         changed();
         // Only the listener can choose the app, on this page.
-        std::process::Command::new("explorer.exe").arg("ms-settings:defaultapps?registeredAppUser=Mystify").spawn()?;
+        std::process::Command::new("explorer.exe").arg("ms-settings:defaultapps?registeredAppUser=Nixtify").spawn()?;
         Ok(())
     }
 
@@ -73,36 +73,36 @@ mod imp {
         class.set_string("", "Spotify link")?;
         class.set_string("URL Protocol", "")?;
         class.create(r"shell\open\command")?.set_string("", format!("\"{exe}\" \"%1\""))?;
-        let about = CURRENT_USER.create(format!(r"{root}\Mystify\Capabilities"))?;
-        about.set_string("ApplicationName", "Mystify")?;
-        about.set_string("ApplicationDescription", "Mystify")?;
+        let about = CURRENT_USER.create(format!(r"{root}\Nixtify\Capabilities"))?;
+        about.set_string("ApplicationName", "Nixtify")?;
+        about.set_string("ApplicationDescription", "Nixtify")?;
         about.create("URLAssociations")?.set_string("spotify", CLASS)?;
-        CURRENT_USER.create(format!(r"{root}\RegisteredApplications"))?.set_string("Mystify", format!(r"{root}\Mystify\Capabilities"))?;
+        CURRENT_USER.create(format!(r"{root}\RegisteredApplications"))?.set_string("Nixtify", format!(r"{root}\Nixtify\Capabilities"))?;
         Ok(())
     }
 
     fn remove(root: &str) -> io::Result<()> {
-        CURRENT_USER.options().write().open(format!(r"{root}\RegisteredApplications"))?.remove_value("Mystify")?;
-        CURRENT_USER.remove_tree(format!(r"{root}\Mystify\Capabilities"))?;
+        CURRENT_USER.options().write().open(format!(r"{root}\RegisteredApplications"))?.remove_value("Nixtify")?;
+        CURRENT_USER.remove_tree(format!(r"{root}\Nixtify\Capabilities"))?;
         CURRENT_USER.remove_tree(format!(r"{root}\Classes\{CLASS}"))?;
         Ok(())
     }
 
     #[test]
     fn offer_round_trip() -> io::Result<()> {
-        let root = format!(r"Software\MystifyTest-{}", uuid::Uuid::new_v4());
-        let installed = Path::new(r"C:\Program Files\Музыка\Mystify.exe");
+        let root = format!(r"Software\NixtifyTest-{}", uuid::Uuid::new_v4());
+        let installed = Path::new(r"C:\Program Files\Музыка\Nixtify.exe");
         assert!(!read(&root, installed));
         write(&root, installed)?;
         assert!(read(&root, installed));
-        assert!(!read(&root, Path::new(r"D:\Mystify portable.exe")));
+        assert!(!read(&root, Path::new(r"D:\Nixtify portable.exe")));
         assert_eq!(
             CURRENT_USER.open(format!(r"{root}\Classes\{CLASS}\shell\open\command"))?.get_string("")?,
-            r#""C:\Program Files\Музыка\Mystify.exe" "%1""#
+            r#""C:\Program Files\Музыка\Nixtify.exe" "%1""#
         );
         remove(&root)?;
         assert!(!read(&root, installed));
-        assert!(CURRENT_USER.open(format!(r"{root}\RegisteredApplications"))?.get_string("Mystify").is_err());
+        assert!(CURRENT_USER.open(format!(r"{root}\RegisteredApplications"))?.get_string("Nixtify").is_err());
         CURRENT_USER.remove_tree(root)?;
         Ok(())
     }
@@ -117,7 +117,7 @@ fn only_links_to_pages_are_opened() {
     ] {
         assert_eq!(page(link).as_deref(), Some(uri), "{link}");
     }
-    for link in ["", "--autostart", "spotify:", "spotify:track:", "spotify:track:a b", "https://example.com/track/1", r"C:\Mystify.exe"] {
+    for link in ["", "--autostart", "spotify:", "spotify:track:", "spotify:track:a b", "https://example.com/track/1", r"C:\Nixtify.exe"] {
         assert_eq!(page(link), None, "{link}");
     }
 }
