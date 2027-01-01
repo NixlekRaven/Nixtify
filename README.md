@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/nixtify_logo.png" width="112" alt="Nixtify logo">
+<img src="assets/nixtify-logo.png" width="112" alt="Nixtify logo">
 
 # Nixtify
 
