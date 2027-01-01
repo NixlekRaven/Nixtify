@@ -2,7 +2,7 @@
 use super::*;
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_heart_shows_where_the_song_is() {
     let paper = "/* @name Paper\n * @layout spotify */\n:root { --bg-top: #ffffff; --bg-bottom: #ffffff; --panel: #f4f4f4; --raised: #e6e6e6; --hover: #d6d6d6; --popup: #ffffff; --text: #111111; --muted: #4a4a4a; --faint: #767676; --accent: #8a4b2f; --ink: #ffffff; }\n";
     for tag in ["flat", "glass", "light"] {
@@ -43,7 +43,7 @@ async fn a_heart_shows_where_the_song_is() {
 
 /// A song that is not liked still shows that it is in a playlist, before any menu was opened.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_song_shows_that_it_is_in_a_playlist() {
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "flat")] {
         let mut w = Walk::new(NORMAL).await;
