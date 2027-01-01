@@ -87,7 +87,7 @@ pub fn contrast_ratio(a: Color, b: Color) -> f32 {
 }
 
 impl Desk {
-    /// Makes, adds and changes the listener's own themes. That is for the Mystify layout only.
+    /// Makes, adds and changes the listener's own themes. That is for the Nixtify layout only.
     pub(super) fn own_themes(&mut self, ui: &mut Ui) {
         ui.space(2.);
         let on = self.effective_theme().to_owned();
@@ -100,7 +100,7 @@ impl Desk {
                 about(ui, a, &theme);
                 self.theme_script(ui);
             }
-            return settings::setting_hint(ui, tr("To make a theme of your own, switch to the Mystify layout."));
+            return settings::setting_hint(ui, tr("To make a theme of your own, switch to the Nixtify layout."));
         }
         // Community sharing shortcut + Install theme from URL.
         let url_row = row(ui, 36.);
@@ -276,7 +276,7 @@ impl Desk {
         let slot = |n: f32| sub(a, n * (w + 8.), 0., w, 38.);
         if pill(ui, "share-theme", slot(1.), tr("Copy theme"), Some(Icon::Copy), false) {
             ui.ctx.copy_text(theme.source.clone());
-            ui.ctx.toast(Some(Icon::Check), tr("Theme copied. Others paste it into Mystify with Ctrl+V."));
+            ui.ctx.toast(Some(Icon::Check), tr("Theme copied. Others paste it into Nixtify with Ctrl+V."));
         }
         if pill(ui, "theme-file", slot(0.), tr("Edit code"), Some(Icon::Pencil), true) {
             css::open_file(&folder().join(&theme.file));
