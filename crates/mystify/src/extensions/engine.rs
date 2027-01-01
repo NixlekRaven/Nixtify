@@ -369,7 +369,7 @@ impl Handle {
         let (stop, waiting) = (Arc::new(AtomicBool::new(false)), Arc::new(AtomicUsize::new(0)));
         let out = Out { run: start.run, calls, waiting: waiting.clone(), wake };
         let ends = stop.clone();
-        let thread = std::thread::Builder::new().name("mystify-extension".into()).stack_size(8 << 20).spawn(move || {
+        let thread = std::thread::Builder::new().name("nixtify-extension".into()).stack_size(8 << 20).spawn(move || {
             let end = run(&start, &rx, &out, &ends);
             let _ = out.calls.send((out.run, Call::Over(end)));
             (out.wake)()
