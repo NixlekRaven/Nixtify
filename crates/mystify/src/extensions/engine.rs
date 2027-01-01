@@ -552,7 +552,7 @@ fn run(start: &Start, events: &Receiver<String>, out: &Out, stop: &Arc<AtomicBoo
         };
         let api: RefCell<Option<Object>> = RefCell::new(None);
         let ready = turn(START, &|| {
-            let make: Function = eval(&ctx, "mystify", API)?;
+            let make: Function = eval(&ctx, "nixtify", API)?;
             let info = ctx.json_parse(start.info.to_string())?;
             *api.borrow_mut() = Some(make.call((host(&ctx, out, &storage, &log)?, info))?);
             eval::<Value>(&ctx, &start.file, &start.code).map(|_| ())
@@ -621,7 +621,7 @@ fn host<'js>(ctx: &Ctx<'js>, out: &Out, storage: &Rc<RefCell<Storage>>, log: &Rc
         if json.len() > MESSAGE {
             return Err(Exception::throw_message(&ctx, "That is too much at once"));
         }
-        let call: Call = serde_json::from_str(&json).map_err(|e| Exception::throw_message(&ctx, &format!("Mystify does not understand this: {e}")))?;
+        let call: Call = serde_json::from_str(&json).map_err(|e| Exception::throw_message(&ctx, &format!("Nixtify does not understand this: {e}")))?;
         if waiting.fetch_add(1, Relaxed) >= WAITING {
             waiting.fetch_sub(1, Relaxed);
             return Err(Exception::throw_message(&ctx, "Too many calls in a short time"));
