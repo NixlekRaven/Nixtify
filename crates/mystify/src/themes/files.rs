@@ -4,7 +4,8 @@ use super::*;
 use std::{ops::Range, time::SystemTime};
 
 /// Starts the address of a picture in the folder of themes.
-pub const PICTURE: &str = "mystify-theme:";
+pub const PICTURE: &str = "nixtify-theme:";
+pub const LEGACY_PICTURE: &str = "mystify-theme:";
 /// Starts the id of a theme that is a file.
 const OWN: &str = "file:";
 const LARGEST: u64 = 256 << 10;
