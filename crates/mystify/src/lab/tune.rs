@@ -2,7 +2,7 @@
 //!
 //! Ctrl+Shift+T opens the window. "Copy values" puts every changed value on the clipboard as
 //! JSON: hand that to whoever writes the final numbers into [`Look`], or start with it again
-//! through `MYSTIFY_TUNE='{"blur":20.0}'`.
+//! through `NIXTIFY_TUNE='{"blur":20.0}'`.
 use super::*;
 
 /// State of the tuner.
@@ -43,9 +43,9 @@ fn changes(mut look: Look, speed: f32) -> String {
     }
     format!("{{{}}}", out.join(","))
 }
-/// The values of `MYSTIFY_TUNE`, for a build that starts with a decision already made.
+/// The values of `NIXTIFY_TUNE`, for a build that starts with a decision already made.
 pub fn look() -> Look {
-    std::env::var("MYSTIFY_TUNE").ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default()
+    std::env::var("NIXTIFY_TUNE").or_else(|_| std::env::var("MYSTIFY_TUNE")).ok().and_then(|s| serde_json::from_str(&s).ok()).unwrap_or_default()
 }
 fn slider(ui: &mut Ui, label: &str, value: &mut f32, range: std::ops::RangeInclusive<f32>, step: f32) {
     let a = row(ui, 30.);
