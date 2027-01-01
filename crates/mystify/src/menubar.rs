@@ -12,7 +12,7 @@ use std::sync::Mutex;
 
 /// Tags of our items start here, so the ones of the system stay apart.
 const TAG: isize = 1000;
-const HELP: &str = "https://github.com/Angelydapeely56/Mystify";
+const HELP: &str = "https://github.com/NixlekRaven/Nixtify";
 
 macro_rules! commands {
     ($($name:ident),* $(,)?) => {
@@ -304,7 +304,7 @@ pub fn init() {
     let help = menu(mtm, tr("Help"), &[
         Some((C::Shortcuts, tr("Keyboard shortcuts"), "")),
         Some((C::News, tr("What’s new"), "")),
-        Some((C::Help, "Mystify — GitHub", "")),
+        Some((C::Help, "Nixtify — GitHub", "")),
     ]);
     for m in [&file, &edit, &view, &playback(mtm), &window, &help] {
         attach(mtm, &bar, m, None);

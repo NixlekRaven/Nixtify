@@ -24,7 +24,7 @@ pub enum Route {
     Settings,
     /// Extensions gallery (`""`) or a single extension's detail page (`"<file>"`).
     Extensions(String),
-    /// A custom native page registered by an extension via `Mystify.pages`.
+    /// A custom native page registered by an extension via `Nixtify.pages`.
     CustomPage(String),
     Profile,
     Lyrics(String),
@@ -451,7 +451,7 @@ pub enum Skin {
     Spotify,
 }
 impl Skin {
-    pub const ALL: [(Self, &'static str); 2] = [(Self::Spotify, "Mystify"), (Self::Glass, "Liquid Glass")];
+    pub const ALL: [(Self, &'static str); 2] = [(Self::Spotify, "Nixtify"), (Self::Glass, "Liquid Glass")];
 }
 /// How the line that is being sung lights up.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -1244,7 +1244,7 @@ pub struct Extras {
     /// One-time migration so existing installs switch from the legacy tray default to Quit.
     #[serde(default)]
     pub close_behavior_v2: bool,
-    /// Local custom background image path inside `data_dir()/covers` (works in both Liquid Glass and Mystify skins).
+    /// Local custom background image path inside `data_dir()/covers` (works in both Liquid Glass and Nixtify skins).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub custom_background: Option<String>,
     /// Readability dim overlay strength (0..=85%) applied over the custom background image.

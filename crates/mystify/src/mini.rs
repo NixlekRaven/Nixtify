@@ -1422,7 +1422,7 @@ mod tests {
         let tmp = std::env::temp_dir().canonicalize().unwrap();
         #[cfg(not(unix))]
         let tmp = std::env::temp_dir();
-        let path=tmp.join(format!("mystify-mini-png-{}-{}.wav",std::process::id(),
+        let path=tmp.join(format!("nixtify-mini-png-{}-{}.wav",std::process::id(),
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
         std::fs::write(&path,&fixture).unwrap();
         let result=decode_local_cover(&path);
@@ -1532,7 +1532,7 @@ mod tests {
                 h.step(a,0.05,&[E::PointerUp]);
                 h.step(a,0.05,&[]);
             };
-            if let Some(dir)=std::env::var_os("MYSTIFY_MINI_SHOTS") {
+            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS") {
                 image::RgbaImage::from_raw(w,h,host.pixels()).unwrap()
                     .save(PathBuf::from(dir).join(format!("mini-cover-clean-{w}x{h}@{dpi}.png"))).unwrap();
             }
@@ -1565,7 +1565,7 @@ mod tests {
             // touches native playback, provider traffic or credentials.
             host.step(&mut app,0.05,&[E::PointerLeft]);
             for _ in 0..22 {host.step(&mut app,0.05,&[])}
-            if let Some(dir)=std::env::var_os("MYSTIFY_MINI_SHOTS") {
+            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS") {
                 image::RgbaImage::from_raw(w,h,host.pixels()).unwrap()
                     .save(PathBuf::from(dir).join(format!("mini-spotify-{w}x{h}@{dpi}.png"))).unwrap();
             }
@@ -1686,7 +1686,7 @@ mod tests {
             for _ in 0..25{host.step(&mut app,0.05,&[]);}
             assert!(selected(&host,"We follow the road past sleeping lights"));
             assert!(!selected(&host,"The room is quiet, the night is blue"));
-            if let Some(dir)=std::env::var_os("MYSTIFY_MINI_SHOTS"){
+            if let Some(dir)=std::env::var_os("NIXTIFY_MINI_SHOTS"){
                 image::RgbaImage::from_raw(w,h,host.pixels()).unwrap()
                     .save(PathBuf::from(dir).join(format!("mini-lyrics-{w}x{h}@{dpi}.png"))).unwrap();
             }
@@ -1709,7 +1709,7 @@ mod tests {
             event_loop::EventLoop, platform::windows::EventLoopBuilderExtWindows,
         };
         let event_loop = EventLoop::builder().with_any_thread(true).build().unwrap();
-        let attrs = Window::default_attributes().with_title("Mystify mini geometry test")
+        let attrs = Window::default_attributes().with_title("Nixtify mini geometry test")
             .with_decorations(false).with_active(false)
             .with_inner_size(LogicalSize::new(900., 600.))
             .with_min_inner_size(LogicalSize::new(NORMAL_MIN_W, NORMAL_MIN_H));
@@ -1743,7 +1743,7 @@ mod tests {
             platform::x11::EventLoopBuilderExtX11,
             raw_window_handle::{HasWindowHandle, RawWindowHandle},
         };
-        assert_eq!(std::env::var("MYSTIFY_MINI_NATIVE_ISOLATED").as_deref(),Ok("1"));
+        assert_eq!(std::env::var("NIXTIFY_MINI_NATIVE_ISOLATED").or_else(|_| std::env::var("MYSTIFY_MINI_NATIVE_ISOLATED")).as_deref(),Ok("1"));
         let above = |w:&Window| -> bool {
             let raw=w.window_handle().unwrap().as_raw();
             let id=match raw {
@@ -1763,7 +1763,7 @@ mod tests {
             since:Instant, original:Option<Placement>, above:F }
         impl<F:Fn(&Window)->bool> ApplicationHandler for Native<F> {
             fn resumed(&mut self,el:&ActiveEventLoop) {
-                let attrs=Window::default_attributes().with_title("Mystify mini native QA")
+                let attrs=Window::default_attributes().with_title("Nixtify mini native QA")
                     .with_inner_size(LogicalSize::new(900.,600.))
                     .with_min_inner_size(LogicalSize::new(760.,540.))
                     .with_visible(true);
