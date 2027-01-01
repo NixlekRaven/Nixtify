@@ -6,7 +6,7 @@
 
 **Your music. Your space. A native music experience built in Rust.**
 
-[![Platform](https://img.shields.io/badge/platform-Windows-367bf5?style=flat-square)](#platform-support)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-367bf5?style=flat-square)](#platform-support)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active%20development-8b5cf6?style=flat-square)](#project-status)
 
@@ -59,6 +59,10 @@ The goal is simple: make a music player that feels personal, responsive, express
 
 *Availability can vary by platform, account, network, and connected device. Spotify is a third-party service and its own account requirements and terms apply.*
 
+
+## Platform support
+
+The codebase targets **Windows, Linux, and macOS**. The CI workflow builds and tests all three platforms; installer and release availability is still being brought into line with the new Nixtify identity. No official Nixtify release download is published yet.
 
 ## Roadmap
 
