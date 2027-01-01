@@ -87,7 +87,7 @@ fn listen(on: bool) {
             let Some(mtm) = MainThreadMarker::new() else { return };
             let watcher: Retained<Watcher> = unsafe { msg_send![Watcher::alloc(mtm), init] };
             for name in ["com.apple.screenIsLocked", "com.apple.screenIsUnlocked", "com.apple.screensaver.didstart", "com.apple.screensaver.didstop"] {
-                // Else they would wait until Mystify is in front again.
+                // Else they would wait until Nixtify is in front again.
                 unsafe {
                     center.addObserver_selector_name_object_suspensionBehavior(
                         &watcher,
@@ -463,19 +463,19 @@ mod tests {
     }
 }
 
-/// `MYSTIFY_LOCK_PREVIEW=<png>`: draws the sheet with a made-up song into `.front.png` and
+/// `NIXTIFY_LOCK_PREVIEW=<png>`: draws the sheet with a made-up song into `.front.png` and
 /// `.back.png`, without locking the screen.
 #[cfg(feature = "lab")]
 pub fn preview() {
     use objc2_app_kit::{NSBitmapImageFileType, NSBitmapImageRep};
     use objc2_foundation::NSDictionary;
-    let Some(path) = std::env::var_os("MYSTIFY_LOCK_PREVIEW") else { return };
+    let Some(path) = std::env::var_os("NIXTIFY_LOCK_PREVIEW").or_else(|| std::env::var_os("MYSTIFY_LOCK_PREVIEW")) else { return };
     let mtm = MainThreadMarker::new().expect("the main thread");
     let _ = NSApplication::sharedApplication(mtm);
     let words = ["The kettle clicks, the windows shine", "I leave the hallway light behind", "The road is thin, the hour is late", "The river doesn't mind the wait, and neither do I tonight", "It's a long way down to water", "A long way down to you"];
     let lines = words.iter().enumerate().map(|(n, w)| lyrics::LyricLine { start_ms: n as u64 * 4000, words: (*w).into(), ..Default::default() }).collect();
     let page = Page::Lyrics(lyrics::Lyrics { sync_type: "LINE_SYNCED".into(), lines, ..Default::default() });
-    let cover = std::env::var_os("MYSTIFY_LOCK_COVER").and_then(|p| std::fs::read(p).ok());
+    let cover = std::env::var_os("NIXTIFY_LOCK_COVER").or_else(|| std::env::var_os("MYSTIFY_LOCK_COVER")).and_then(|p| std::fs::read(p).ok());
     let now = Now {
         uri: "preview".into(),
         title: "Long Way Down to Water".into(),
