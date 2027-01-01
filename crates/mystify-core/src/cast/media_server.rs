@@ -183,7 +183,7 @@ impl MediaServer {
         });
         let bg = state.clone();
         std::thread::Builder::new()
-            .name("mystify-cast-http".into())
+            .name("nixtify-cast-http".into())
             .spawn(move || accept_loop(listener, bg))?;
         Ok(Self { port, state })
     }
@@ -328,7 +328,7 @@ fn accept_loop(listener: TcpListener, state: Arc<ServerState>) {
         }
         let guard = ClientGuard(state.clone());
         let spawned = std::thread::Builder::new()
-            .name("mystify-cast-req".into())
+            .name("nixtify-cast-req".into())
             .spawn(move || {
                 let _guard = guard;
                 handle_client(stream, &_guard.0);
