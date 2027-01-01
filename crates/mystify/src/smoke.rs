@@ -362,7 +362,7 @@ async fn live_memory_navigation() {
 #[test]
 #[ignore = "requires an audio output, GPU and synthetic cache fixtures"]
 fn memory_playback() {
-    let cache = AudioCache::new(std::env::var("MYSTIFY_RAM_DIR").unwrap(), 512 << 20);
+    let cache = AudioCache::new(std::env::var("NIXTIFY_RAM_DIR").or_else(|_| std::env::var("MYSTIFY_RAM_DIR")).unwrap(), 512 << 20);
     let rt = tokio::runtime::Runtime::new().unwrap();
     let session = rt.block_on(AuthSession::from_default()).ok().unwrap();
     let player = Player::spawn_with(session, cache.clone());
@@ -487,7 +487,7 @@ async fn live_ui_dj() {
     desk.player.send(PlayerCommand::SkipDjSpeech(false));
     let mut app = Demo(desk, glow(&mut host.ctx));
     fn preview(h: &Headless, name: &str) {
-        let Ok(dir) = std::env::var("MYSTIFY_DJ_PREVIEW_DIR") else {
+        let Ok(dir) = std::env::var("NIXTIFY_DJ_PREVIEW_DIR").or_else(|_| std::env::var("MYSTIFY_DJ_PREVIEW_DIR")) else {
             return;
         };
         let _ = std::fs::create_dir_all(&dir);
