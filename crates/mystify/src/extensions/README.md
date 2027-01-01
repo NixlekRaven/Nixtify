@@ -81,8 +81,8 @@ The canonical extension namespace is `Nixtify`. `Mystify` remains an alias for c
 | `Platform.History.push("/album/…")`, `goBack()`, `goForward()`, `listen(fn)` | |
 | `Platform.ClipboardAPI.copy(text)` | |
 | `URI.fromString(…)`, `URI.isTrack(uri)`, … | |
-| `Nixtify.theme.set({ accent: "#ff8800", bgTop: "#000" })`*, `theme.reset()`* | The names are those of the variables of a [theme](https://github.com/Angelydapeely56/Nixtify/blob/main/docs/themes.md#variables), such as `--bg-top`. Sizes work as well: `{ buttonRadius: "6px" }`. |
-| `Nixtify.theme.readable(color, on)`, `shade`, `mix`, `hsl`, `contrast`* | Help with colors. The [themes page](https://github.com/Angelydapeely56/Nixtify/blob/main/docs/themes.md#scripts) explains them. |
+| `Nixtify.theme.set({ accent: "#ff8800", bgTop: "#000" })`*, `theme.reset()`* | The names are those of the variables of a [theme](https://github.com/NixlekRaven/Nixtify/blob/main/docs/themes.md#variables), such as `--bg-top`. Sizes work as well: `{ buttonRadius: "6px" }`. |
+| `Nixtify.theme.readable(color, on)`, `shade`, `mix`, `hsl`, `contrast`* | Help with colors. The [themes page](https://github.com/NixlekRaven/Nixtify/blob/main/docs/themes.md#scripts) explains them. |
 | `fetch(url, { method, headers, body, signal })`, `CosmosAsync.get(url)` | Needs `// @permission network`. |
 | `URL`, `URLSearchParams`, `AbortController`, `structuredClone`, `DOMException`, `atob`/`btoa`, `setTimeout`, `setInterval`, `console`, `Promise`, `async`/`await` | |
 
