@@ -5,7 +5,9 @@ pub use mystify_core::spclient::AudioQuality;
 pub const LIKED: &str = COLLECTION_TRACKS_URI;
 /// Local playback context followed by the full URI of the credited artist.
 pub const LIKED_BY: &str = "mystify:liked:";
-pub const LOCAL: &str = "mystify:files";
+pub const LOCAL: &str = "nixtify:files";
+/// Stored in older profiles and still accepted as an incoming playback context.
+pub const LEGACY_LOCAL: &str = "mystify:files";
 #[derive(Clone, Debug, PartialEq, Eq, Hash)]
 pub enum Route {
     Home(String),
@@ -68,7 +70,7 @@ impl Route {
             Self::Item(u, _) => {
                 if u == LIKED || u == LIKED_SONGS_URI {
                     "LikedSongs"
-                } else if u == LOCAL {
+                } else if u == LOCAL || u == LEGACY_LOCAL {
                     "LocalFiles"
                 } else if u.starts_with("spotify:playlist:") {
                     "Playlist"
@@ -103,6 +105,9 @@ impl Route {
     }
     pub fn link(raw: &str) -> Option<Self> {
         let raw = found::list_of(raw.trim());
+        if raw == LOCAL || raw == LEGACY_LOCAL {
+            return Some(Self::Files);
+        }
         if raw.starts_with(moods::CONTEXT) {
             return Some(Self::item(LIKED));
         }
@@ -223,7 +228,7 @@ impl Page {
 pub fn playlist_cover_art(path: &str) -> ImageSet {
     ImageSet {
         sources: vec![ImageSource {
-            url: format!("mystify-cover:{path}"),
+            url: format!("nixtify-cover:{path}"),
             width: Some(640),
             height: Some(640),
         }],
