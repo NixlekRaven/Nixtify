@@ -17,7 +17,7 @@ fn own(w: &mut Walk) -> String {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_theme_is_made_changed_and_added() {
     let mut w = Walk::playing(NORMAL).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
