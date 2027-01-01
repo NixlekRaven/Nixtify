@@ -666,7 +666,7 @@ impl Desk {
                     }
                     setting_hint(
                         ui,
-                        tr("Leave blank to use Nixtify’s built-in Discord app, or enter a custom Application ID."),
+                        tr("Enter your own Discord Application ID to enable Rich Presence."),
                     );
                 }
             },
