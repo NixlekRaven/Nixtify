@@ -335,7 +335,7 @@ mod tests {
 
     #[test]
     fn a_choice_survives_a_restart_and_damage_does_not_undo_it() {
-        let dir = std::env::temp_dir().join(format!("mystify-proxy-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nixtify-proxy-test-{}", std::process::id()));
         let path = dir.join("proxy.json");
         let _ = std::fs::remove_dir_all(&dir);
         assert_eq!(load(&path), ProxySettings::default(), "Auto before the first choice");

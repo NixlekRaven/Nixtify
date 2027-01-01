@@ -603,7 +603,7 @@ impl AuthSession {
     async fn refresh_desktop(&self, state: &mut SessionState, cached: Dbrts) -> Result<String, SpotifyError> {
         // The official desktop app refreshes/rotates the DPoP session in
         // `dbrts`. Reload it before every refresh so an already running
-        // Mystify does not keep using a stale refresh token or nonce.
+        // Nixtify does not keep using a stale refresh token or nonce.
         let fresh = Dbrts::load_default().ok().filter(|fresh| {
             let old = cached.username.trim();
             let new = fresh.username.trim();

@@ -427,7 +427,7 @@ mod tests {
     fn saved_session_file_is_private_on_unix() {
         use std::os::unix::fs::PermissionsExt;
         let dir = std::env::temp_dir().join(format!(
-            "mystify-login-perm-{}",
+            "nixtify-login-perm-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);

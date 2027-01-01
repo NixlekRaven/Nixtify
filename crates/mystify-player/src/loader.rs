@@ -328,7 +328,7 @@ mod tests {
     }
 
     fn loader() -> Loader {
-        let dir = std::env::temp_dir().join("mystify-loader-test-unused");
+        let dir = std::env::temp_dir().join("nixtify-loader-test-unused");
         Loader::new(ApiClient::new("test"), AudioCache::new(dir, 1)).unwrap()
     }
 

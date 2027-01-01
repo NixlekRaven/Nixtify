@@ -4519,7 +4519,7 @@ pub async fn remove_recent_searches(
 }
 
 /// Saves an entity to Spotify's search history (used for results opened from
-/// Mystify search).
+/// Nixtify search).
 pub async fn save_recent_searches(
     pf: &Pathfinder,
     uris: &[String],

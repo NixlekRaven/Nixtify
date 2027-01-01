@@ -790,7 +790,7 @@ mod tests {
         let tmp = std::env::temp_dir();
         #[cfg(unix)]
         let tmp = tmp.canonicalize().unwrap();
-        let path=tmp.join(format!("mystify-cover-{}-{}.wav", std::process::id(),
+        let path=tmp.join(format!("nixtify-cover-{}-{}.wav", std::process::id(),
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
         std::fs::write(&path,&bytes).unwrap();
         let found=probe_embedded_cover(&path);
@@ -857,7 +857,7 @@ mod tests {
     fn artwork_rejects_directories_and_symbolic_leaf_or_parent() {
         use std::os::unix::fs::symlink;
         let tmp = std::env::temp_dir().canonicalize().unwrap().join(format!(
-            "mystify-cover-links-{}-{}",
+            "nixtify-cover-links-{}-{}",
             std::process::id(),
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()
         ));
@@ -885,7 +885,7 @@ mod tests {
     #[test]
     fn lyric_sidecar_guard_rejects_links_and_oversized_text(){
         use std::os::unix::fs::symlink;
-        let dir=std::env::temp_dir().canonicalize().unwrap().join(format!("mystify-sidecar-{}-{}",std::process::id(),
+        let dir=std::env::temp_dir().canonicalize().unwrap().join(format!("nixtify-sidecar-{}-{}",std::process::id(),
             std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap().as_nanos()));
         std::fs::create_dir_all(&dir).unwrap();
         let audio=dir.join("song.wav");
@@ -1068,7 +1068,7 @@ mod tests {
     fn damaged_file_is_an_error() {
         let mut bytes = wav();
         bytes[24..28].fill(0); // sample rate
-        let path = std::env::temp_dir().join(format!("mystify-damaged-{}.wav", std::process::id()));
+        let path = std::env::temp_dir().join(format!("nixtify-damaged-{}.wav", std::process::id()));
         std::fs::write(&path, &bytes).unwrap();
         assert_eq!(probe_info(&path), None);
         assert!(decode_file(&path).is_err());
@@ -1117,9 +1117,9 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires synthetic FLAC and Vorbis fixtures in MYSTIFY_RAM_DIR"]
+    #[ignore = "requires synthetic FLAC and Vorbis fixtures in NIXTIFY_RAM_DIR"]
     fn cached_streams() {
-        let dir = std::path::PathBuf::from(std::env::var("MYSTIFY_RAM_DIR").unwrap());
+        let dir = std::path::PathBuf::from(std::env::var("NIXTIFY_RAM_DIR").or_else(|_| std::env::var("MYSTIFY_RAM_DIR")).unwrap());
         for name in ["normal", "large", "vorbis", "prefixed"] {
             let path = dir.join(format!("{name}.ogg"));
             let mut stream = StreamDecoder::cached(File::open(&path).unwrap()).unwrap();
@@ -1151,9 +1151,9 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "requires 5s stereo 44.1 kHz fixtures in MYSTIFY_RAM_DIR"]
+    #[ignore = "requires 5s stereo 44.1 kHz fixtures in NIXTIFY_RAM_DIR"]
     fn local_streams() {
-        let dir = std::path::PathBuf::from(std::env::var("MYSTIFY_RAM_DIR").unwrap());
+        let dir = std::path::PathBuf::from(std::env::var("NIXTIFY_RAM_DIR").unwrap());
         for ext in ["wav", "flac", "ogg", "mp3", "m4a", "aac"] {
             let path = dir.join(format!("local.{ext}"));
             let mut reader = StreamDecoder::file(&path).unwrap();

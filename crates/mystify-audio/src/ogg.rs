@@ -259,7 +259,7 @@ mod tests {
         let end = data.len();
         data.extend_from_slice(&[0u8]);
         assert_eq!(ogg_stream_bounds(&data).unwrap(), (start, end));
-        let path = std::env::temp_dir().join(format!("mystify-ogg-bounds-{}.ogg", std::process::id()));
+        let path = std::env::temp_dir().join(format!("nixtify-ogg-bounds-{}.ogg", std::process::id()));
         std::fs::write(&path, &data).unwrap();
         let file_bounds = ogg_file_bounds(&path).unwrap();
         let _ = std::fs::remove_file(&path);
