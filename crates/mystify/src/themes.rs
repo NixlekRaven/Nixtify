@@ -529,7 +529,7 @@ impl Desk {
         }
         self.desktop_settings(ui);
 
-        // Custom background image (works in both Liquid Glass and Mystify layouts).
+        // Custom background image (works in both Liquid Glass and Nixtify layouts).
         let has_bg = self.extra.custom_background.is_some();
         let bg_state = if has_bg { tr("Active") } else { tr("Default") };
         if self.fold(ui, "custom-bg", tr("Custom background"), bg_state) {
@@ -574,7 +574,7 @@ impl Desk {
                         this.jobs.pick_background();
                     }
                 }
-                settings::setting_hint(ui, tr("Use a custom wallpaper image in both Liquid Glass and Mystify layouts."));
+                settings::setting_hint(ui, tr("Use a custom wallpaper image in both Liquid Glass and Nixtify layouts."));
             });
         }
     }
@@ -661,7 +661,7 @@ mod tests {
         let mut ctx = Context::new();
         ctx.text.add_font(other);
         add_fonts(&mut ctx);
-        for text in ["Воспроизвести", "Запускать Mystify при входе в Windows", "Ой\u{301}, «ёж»…"] {
+        for text in ["Воспроизвести", "Запускать Nixtify при входе в Windows", "Ой\u{301}, «ёж»…"] {
             let regular = ctx.measure(text, 15., Weight::Regular);
             assert_eq!(ctx.measure(text, 15., Weight::Medium), regular, "{text}");
         }
