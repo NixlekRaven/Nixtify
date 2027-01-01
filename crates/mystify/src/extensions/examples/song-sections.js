@@ -7,7 +7,6 @@
 // @example Save a section: Press Shift+I at the start of a chorus or solo, then press Shift+O at the end.
 // @example Loop or highlights-only: Press Shift+L to loop a section, or press Shift+P to play only saved sections and automatically skip everything else in a playlist.
 // @version 1.0
-// @author Mystify
 
 (function SongSections() {
     const { Player, LocalStorage, Playbar, Keyboard, PopupModal, showNotification } = Spicetify;
