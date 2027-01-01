@@ -20,7 +20,7 @@ pub struct AudioCache {
 }
 
 impl AudioCache {
-    /// Default cache directory: `%LOCALAPPDATA%\mystify\cache\audio`
+    /// Default cache directory: `%LOCALAPPDATA%\nixtify\cache\audio`
     /// (or `$MYSTIFY_CACHE/audio` when set).
     pub fn default_dir() -> Self {
         let base = if let Ok(p) = std::env::var("MYSTIFY_CACHE") {
@@ -376,7 +376,7 @@ mod tests {
     #[test]
     fn roundtrip_and_prune() {
         let dir = std::env::temp_dir().join(format!(
-            "mystify-cache-test-{}",
+            "nixtify-cache-test-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);
@@ -398,7 +398,7 @@ mod tests {
     #[test]
     fn pinned_audio_survives_prune_and_unpin() {
         let dir = std::env::temp_dir().join(format!(
-            "mystify-cache-pin-test-{}",
+            "nixtify-cache-pin-test-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);
@@ -428,7 +428,7 @@ mod tests {
     #[test]
     fn pin_cleanup_keeps_referenced_files() {
         let dir = std::env::temp_dir().join(format!(
-            "mystify-cache-pin-clean-test-{}",
+            "nixtify-cache-pin-clean-test-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);
@@ -448,7 +448,7 @@ mod tests {
     #[test]
     fn unfinished_entries_are_hidden_until_committed() {
         let dir = std::env::temp_dir().join(format!(
-            "mystify-cache-begin-test-{}",
+            "nixtify-cache-begin-test-{}",
             std::process::id()
         ));
         let _ = fs::remove_dir_all(&dir);
@@ -467,7 +467,7 @@ mod tests {
     }
 
     fn temp_cache(name: &str, max_bytes: u64) -> AudioCache {
-        let dir = std::env::temp_dir().join(format!("mystify-{name}-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nixtify-{name}-{}", std::process::id()));
         let _ = fs::remove_dir_all(&dir);
         AudioCache::new(&dir, max_bytes)
     }
@@ -518,7 +518,7 @@ mod tests {
 
     #[test]
     fn live_limit_reduction_and_sibling_budget_prune_immediately() {
-        let sib = std::env::temp_dir().join(format!("mystify-sib-{}", std::process::id()));
+        let sib = std::env::temp_dir().join(format!("nixtify-sib-{}", std::process::id()));
         let _ = fs::remove_dir_all(&sib);
         fs::create_dir_all(&sib).unwrap();
         fs::write(sib.join("cover.img"), vec![1u8; 300]).unwrap();
