@@ -2,7 +2,7 @@
 use super::*;
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and a GPU"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and a GPU"]
 async fn selected_songs_leave_the_playlist_together() {
     for skin in [Skin::Glass, Skin::Spotify] {
         let mut w = Walk::new(NORMAL).await;
@@ -67,7 +67,7 @@ async fn selected_songs_leave_the_playlist_together() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and a GPU"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and a GPU"]
 async fn lyrics_without_buttons() {
     let mut w = Walk::playing(NORMAL).await;
     w.desk().v.lyrics_open = true;
