@@ -213,7 +213,7 @@ mod tests {
 
     #[cfg(feature = "lab")]
     #[tokio::test(flavor = "multi_thread")]
-    #[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+    #[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
     async fn thought_frames() {
         use rust_glass::{headless::Headless, input::Event as E};
         assert!(crate::lab::fixture::active());
@@ -320,7 +320,7 @@ mod tests {
 
     #[cfg(feature = "lab")]
     #[tokio::test(flavor = "multi_thread")]
-    #[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+    #[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
     async fn liquid_frames() {
         use rust_glass::headless::Headless;
         assert!(crate::lab::fixture::active());
