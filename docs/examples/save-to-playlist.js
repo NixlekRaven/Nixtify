@@ -4,9 +4,8 @@
 // @category Playlists
 // @permission playlists
 // @version 1.0
-// @author Mystify
 
-const { Player, Playbar, playlists, settings, showNotification } = Mystify;
+const { Player, Playbar, playlists, settings, showNotification } = Nixtify;
 
 settings.define([{ id: "target", type: "playlist", label: "Playlist to save to" }]);
 
