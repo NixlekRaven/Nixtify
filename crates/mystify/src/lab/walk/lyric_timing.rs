@@ -2,7 +2,7 @@
 use super::*;
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn one_song_gets_its_own_timing() {
     for (skin, tag) in [(Skin::Spotify, "flat"), (Skin::Glass, "glass")] {
         let mut w = Walk::playing(NORMAL).await;
@@ -48,7 +48,7 @@ async fn one_song_gets_its_own_timing() {
 
 /// While the panels at the sides slide, the lines go along evenly: no new line breaks, no hops.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn lines_follow_the_room_beside_the_panels() {
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "flat")] {
         let mut w = Walk::playing(NORMAL).await;
