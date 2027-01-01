@@ -4,7 +4,7 @@ use crate::connect::{ClusterView, ConnectState, DeviceKind, DeviceView};
 use mystify_core::cast::Speaker;
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE and a GPU"]
 async fn dlna_does_not_require_spotify_connect() {
     let mut w = Walk::new(NORMAL).await;
     let tv = upnp_cast::test_tv();
@@ -30,7 +30,7 @@ async fn dlna_does_not_require_spotify_connect() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_speaker_is_picked_and_playback_moves_there() {
     // Nothing listens on this port, so the device cannot be reached.
     let speaker = |name, model, capabilities, port| Speaker::new(name, model, capabilities, [127, 0, 0, 1].into(), port).unwrap();
