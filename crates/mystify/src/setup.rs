@@ -53,7 +53,7 @@ pub fn startup() -> Option<Result<(), String>> {
     }
     let existing = install::registered();
     if remove && !install::installed(&exe) {
-        return Some(Err(tr("Mystify is not installed here.").into()));
+        return Some(Err(tr("Nixtify is not installed here.").into()));
     }
     let dir = existing
         .as_deref()
@@ -70,9 +70,9 @@ pub fn startup() -> Option<Result<(), String>> {
     Some(run(
         Options {
             title: if remove {
-                tr("Uninstall Mystify")
+                tr("Uninstall Nixtify")
             } else {
-                tr("Mystify Setup")
+                tr("Nixtify Setup")
             }
             .into(),
             icon: Some(chrome::app_icon()),
@@ -147,12 +147,12 @@ impl Setup {
                     ctx.host_commands.push(HostCommand::Close);
                     return;
                 }
-                let player = Path::new(&self.dir).join("Mystify.exe");
+                let player = Path::new(&self.dir).join("Nixtify.exe");
                 if Command::new(player).current_dir(&self.dir).spawn().is_err() {
                     self.finishing = false;
                     self.existing = true;
                     self.error =
-                        tr("Installed. Couldn’t start Mystify. Try the Start menu.").into();
+                        tr("Installed. Couldn’t start Nixtify. Try the Start menu.").into();
                 } else {
                     ctx.host_commands.push(HostCommand::Close);
                 }
@@ -202,9 +202,9 @@ impl Setup {
                     let mut path = PathBuf::from(selected);
                     if path
                         .file_name()
-                        .is_none_or(|n| !n.eq_ignore_ascii_case("Mystify"))
+                        .is_none_or(|n| !n.eq_ignore_ascii_case("Nixtify"))
                     {
-                        path.push("Mystify");
+                        path.push("Nixtify");
                     }
                     self.dir = path.display().to_string();
                     self.error.clear();
@@ -227,16 +227,16 @@ impl Setup {
         let w = a.width();
         let busy = self.task.is_some() || self.finishing;
         let title = if self.remove {
-            tr("Uninstall Mystify?")
+            tr("Uninstall Nixtify?")
         } else if self.existing {
-            tr("Reinstall Mystify")
+            tr("Reinstall Nixtify")
         } else {
-            tr("Install Mystify")
+            tr("Install Nixtify")
         };
         let subtitle = if self.remove {
             tr("This removes the app and its shortcuts.").into()
         } else if self.existing {
-            tr("Reinstall closes any open Mystify window first.").into()
+            tr("Reinstall closes any open Nixtify window first.").into()
         } else {
             tf(
                 "For your Windows account  ·  {version}",
@@ -266,9 +266,9 @@ impl Setup {
         }
         if busy {
             let msg = if self.remove {
-                tr("Removing Mystify…")
+                tr("Removing Nixtify…")
             } else {
-                tr("Installing Mystify…")
+                tr("Installing Nixtify…")
             };
             center(
                 ui,
@@ -367,7 +367,7 @@ fn setup_screens() {
     use rust_glass::{headless::Headless, input::Event as E};
     let mut host = Headless::new(610, 506, 1.).unwrap();
     let save = |h: &Headless, name: &str| {
-        if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+        if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|_| std::env::var_os("MYSTIFY_SETUP_SHOTS"))) {
             image::RgbaImage::from_raw(610, 506, h.pixels())
                 .unwrap()
                 .save(Path::new(&dir).join(name))
@@ -375,7 +375,7 @@ fn setup_screens() {
         }
     };
     let mut app = Setup {
-        dir: r"C:\Users\Listener\AppData\Local\Programs\Mystify".into(),
+        dir: r"C:\Users\Listener\AppData\Local\Programs\Nixtify".into(),
         desktop: true,
         drives: drives::Picker::preview(),
         ..Default::default()
@@ -401,17 +401,17 @@ fn setup_screens() {
         host.step(app, 0.04, &[E::PointerUp]);
         host.settle(app, 0.35);
     };
-    app.dir = r"C:\Programs\Mystify".into();
+    app.dir = r"C:\Programs\Nixtify".into();
     click(&mut host, &mut app, 469., 333.);
     save(&host, "drives.png");
     click(&mut host, &mut app, 411., 332.);
-    assert_eq!(app.dir, r"D:\Programs\Mystify");
+    assert_eq!(app.dir, r"D:\Programs\Nixtify");
     save(&host, "drive-selected.png");
     click(&mut host, &mut app, 469., 333.);
     host.step(&mut app, 0.04, &[E::Key(Key::Down)]);
     host.step(&mut app, 0.04, &[E::Key(Key::Enter)]);
     host.settle(&mut app, 0.35);
-    assert_eq!(app.dir, r"E:\Programs\Mystify");
+    assert_eq!(app.dir, r"E:\Programs\Nixtify");
     click(&mut host, &mut app, 469., 333.);
     click(&mut host, &mut app, 52., 420.);
     assert!(!app.drives.is_open());
@@ -434,7 +434,7 @@ fn setup_screens() {
     host.step(&mut app, 0.02, &[E::Key(Key::Escape)]);
     host.settle(&mut app, 0.35);
     assert!(!app.drives.is_open());
-    assert_eq!(app.dir, r"E:\Programs\Mystify");
+    assert_eq!(app.dir, r"E:\Programs\Nixtify");
     host.ctx.theme.reduce_motion = false;
     host.step(&mut app, 0.04, &[E::PointerMoved(vec2(82., 331.))]);
     host.step(&mut app, 0.04, &[E::PointerDown]);
