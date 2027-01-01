@@ -2,7 +2,7 @@
 
 use super::*;
 use rust_glass::accessibility::Role;
-use nixtify_core::user_data;
+use mystify_core::user_data;
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -104,7 +104,7 @@ fn asset_name(version: &str) -> String {
 }
 
 fn http_client(seconds: u64) -> Result<reqwest::Client, String> {
-    nixtify_core::proxy::client_builder()
+    mystify_core::proxy::client_builder()
         .user_agent(format!("Nixtify/{CURRENT_VERSION}"))
         .connect_timeout(Duration::from_secs(8))
         .timeout(Duration::from_secs(seconds))
