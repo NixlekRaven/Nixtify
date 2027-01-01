@@ -1,4 +1,4 @@
-//! Native `rust-glass` renderer for declarative custom pages registered via `Mystify.pages`.
+//! Native `rust-glass` renderer for declarative custom pages registered via `Nixtify.pages`.
 use super::engine::PageBlock;
 use super::*;
 
