@@ -11,8 +11,8 @@ const OP_FRAME: u32 = 1;
 const MAX_FRAME_BYTES: u32 = 64 * 1024;
 const RECONNECT_INTERVAL: Duration = Duration::from_secs(15);
 const SEEK_DRIFT_MS: u64 = 3_000;
-/// Official Nixtify Discord Application ID used when no custom ID is configured.
-pub const DEFAULT_APP_ID: &str = "1588115762961457164";
+/// No shared Discord application is bundled; users can supply their own application ID.
+pub const DEFAULT_APP_ID: &str = "";
 
 pub fn effective_app_id(custom: &str) -> &str {
     let trimmed = custom.trim();
