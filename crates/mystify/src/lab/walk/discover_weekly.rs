@@ -9,7 +9,7 @@ static WEEKLY_WALK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 fn isolated_fixture() {
     let base =
-        PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("isolated fixture directory"));
+        fixture::dir().expect("isolated fixture directory");
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     assert!(std::env::var("SPOTIFY_ACCESS_TOKEN").is_ok_and(|s| s == "fixture"));
 }
@@ -115,7 +115,7 @@ impl SignalsWalk {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs isolated MYSTIFY_FIXTURE, LOCALAPPDATA and fixture token; no GPU or audio"]
+#[ignore = "needs isolated NIXTIFY_FIXTURE, LOCALAPPDATA and fixture token; no GPU or audio"]
 async fn discover_weekly_choices_in_both_layouts() {
     let _walk = WEEKLY_WALK.lock().await;
     for skin in [Skin::Glass, Skin::Spotify] {
@@ -248,7 +248,7 @@ async fn discover_weekly_choices_in_both_layouts() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs isolated MYSTIFY_FIXTURE and GPU; saves fixture screenshots without playing audio"]
+#[ignore = "needs isolated NIXTIFY_FIXTURE and GPU; saves fixture screenshots without playing audio"]
 async fn discover_weekly_screenshots() {
     let _walk = WEEKLY_WALK.lock().await;
     isolated_fixture();
