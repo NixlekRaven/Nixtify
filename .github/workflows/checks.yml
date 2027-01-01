@@ -62,18 +62,18 @@ jobs:
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         run: |
           mkdir pack
-          cp target/release/Mystify packaging/linux/mystify.desktop packaging/linux/INSTALL.txt pack/
-          cp assets/logo-256.png pack/mystify.png
-          tar -czf mystify-linux.tar.gz -C pack Mystify mystify.desktop mystify.png INSTALL.txt
+          cp target/release/Nixtify packaging/linux/nixtify.desktop packaging/linux/INSTALL.txt pack/
+          cp assets/nixtify-logo.png pack/nixtify.png
+          tar -czf nixtify-linux.tar.gz -C pack Nixtify nixtify.desktop nixtify.png INSTALL.txt
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         with:
-          name: mystify-linux
-          path: mystify-linux.tar.gz
+          name: nixtify-linux
+          path: nixtify-linux.tar.gz
           if-no-files-found: error
       - name: Pack the Mac app
         if: ${{ !cancelled() && runner.os == 'macOS' }}
-        run: ./scripts/package-macos.sh target/{aarch64,x86_64}-apple-darwin/release/Mystify
+        run: ./scripts/package-macos.sh target/{aarch64,x86_64}-apple-darwin/release/Nixtify
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() && runner.os == 'macOS' }}
         with:
