@@ -1813,7 +1813,7 @@ pub struct View {
     pub proxy: proxy::Form,
     /// The proxy changed, so the session has to be built again.
     pub reconnect: bool,
-    /// Settings asked for it. `Mystify::update` has the window and the timings it needs.
+    /// Settings asked for it. `Nixtify::update` has the window and the timings it needs.
     pub copy_debug_info: bool,
     pub open_logs_folder: bool,
     pub last_perf_log: f64,
