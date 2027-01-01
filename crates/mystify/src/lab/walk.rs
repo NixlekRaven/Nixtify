@@ -26,13 +26,13 @@ const SMALL: (u32, u32) = (760, 540);
 const WIDE: (u32, u32) = (1904, 1026);
 
 /// Drive the real shell and inspect its accessibility tree without rendering pixels,
-/// opening an audio stream, or loading a listener's library. Run with MYSTIFY_FIXTURE
+/// opening an audio stream, or loading a listener's library. Run with NIXTIFY_FIXTURE
 /// set to a scratch directory, the platform app-data directory under that directory,
 /// and SPOTIFY_ACCESS_TOKEN=fixture.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and fixture token"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and fixture token"]
 async fn everyday_listening_shortcuts() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("a fixture directory"));
+    let base = fixture::dir().expect("a fixture directory");
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     assert!(std::env::var("SPOTIFY_ACCESS_TOKEN").is_ok_and(|s| s == "fixture"));
     let session = AuthSession::from_default().await.expect("fixture session");
@@ -166,13 +166,13 @@ async fn everyday_listening_shortcuts() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and fixture token"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and fixture token"]
 async fn shuffle_style_menu_updates_queue_and_fits_smart_shuffle() {
     use mystify_core::catalog::ArtistRef;
     use mystify_player::{PlayerCommand, ShuffleMode};
     use rust_glass::text::Weight;
 
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("a fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("a fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     assert!(std::env::var("SPOTIFY_ACCESS_TOKEN").is_ok_and(|s| s == "fixture"));
     let session = AuthSession::from_default().await.expect("fixture session");
@@ -349,7 +349,7 @@ impl Walk {
     /// one is drawn with as many pixels per point as asked for.
     async fn scaled(size: (u32, u32), ppp: f32) -> Self {
         std::env::set_var("SPOTIFY_ACCESS_TOKEN", "fixture");
-        assert!(fixture::active(), "set MYSTIFY_FIXTURE, or this test would sign in for real");
+        assert!(fixture::active(), "set NIXTIFY_FIXTURE, or this test would sign in for real");
         let mut host = Headless::new(size.0, size.1, ppp).expect("a GPU");
         // The same look as `Mystify::setup`.
         host.ctx.theme.dark = true;
@@ -538,10 +538,10 @@ impl Walk {
 
 /// Column clicks share the playlist dropdown, saved preference, and displayed row order.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and a GPU"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and a GPU"]
 async fn track_headers_sort_in_both_skins() {
     use rust_glass::accessibility::Role;
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("a fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("a fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "spotify")] {
         let mut w = Walk::new(WIDE).await;
@@ -601,7 +601,7 @@ async fn track_headers_sort_in_both_skins() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn every_page() {
     let mut w = Walk::new(NORMAL).await;
     w.save("00-idle");
@@ -649,7 +649,7 @@ async fn every_page() {
     assert!(nameless.is_empty(), "controls without a name at {nameless:?}");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn liked_songs_by_artist() {
     let artist = Route::item("spotify:artist:ferry");
     let shortcut = "Liked Songs by Night Ferry";
@@ -685,7 +685,7 @@ async fn liked_songs_by_artist() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn every_size() {
     let titles: HashSet<String> = fixture::all_tracks().into_iter().map(|t| t.title).collect();
     for (size, tag, rows) in [(SMALL, "small", 5), ((1000, 640), "medium", 6), (NORMAL, "normal", 11), (WIDE, "wide", 15), ((2560, 1400), "huge", 22)] {
@@ -727,7 +727,7 @@ async fn every_size() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn songs_are_mixed() {
     for (skin, size, tag) in [(Skin::Spotify, NORMAL, "sp"), (Skin::Glass, NORMAL, "glass"), (Skin::Spotify, SMALL, "sp-small"), (Skin::Glass, SMALL, "glass-small")] {
         let mut w = Walk::playing(size).await;
@@ -831,7 +831,7 @@ async fn songs_are_mixed() {
 }
 /// The whole way: a list with Mix on, the tempos, the plan, and the player that follows it.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_mix_plays_through() {
     let mut w = Walk::new(NORMAL).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
@@ -922,7 +922,7 @@ impl App for Choice {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn spotify_version() {
     let mut w = Walk::playing(NORMAL).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
@@ -969,7 +969,7 @@ async fn spotify_version() {
     w.save("sp-29-back-to-glass");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn spotify_sidebar() {
     // Pixels and points of a maximized window on a 2560 by 1440 screen.
     let mut w = Walk::scaled((2560, 1440), 1.112).await;
@@ -1031,7 +1031,7 @@ async fn spotify_sidebar() {
     w.save("sb-9-lyrics");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn glass_queue_shows_what_was_played() {
     let mut w = Walk::playing(NORMAL).await;
     w.desk().v.pane = Pane::Queue;
@@ -1071,7 +1071,7 @@ fn sung_page() -> Page {
     Page::Lyrics(lyrics::Lyrics { sync_type: "SYLLABLE_SYNCED".into(), lines, provider_display_name: Some("Mystify fixtures".into()), ..Default::default() })
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn lyrics_are_sung() {
     for (skin, tag) in [(Skin::Spotify, "flat"), (Skin::Glass, "glass")] {
         let mut w = Walk::scaled((1700, 1060), 1.25).await;
@@ -1107,7 +1107,7 @@ async fn lyrics_are_sung() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn podcast_order_can_be_chosen() {
     for (skin, size, tag) in [
         (Skin::Spotify, NORMAL, "spotify"),
@@ -1156,7 +1156,7 @@ async fn podcast_order_can_be_chosen() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn spotify_version_at_every_size() {
     let titles: HashSet<String> = fixture::all_tracks().into_iter().map(|t| t.title).collect();
     for (size, tag, rows) in [(SMALL, "small", 1), ((1000, 640), "medium", 2), (WIDE, "wide", 7), ((2560, 1400), "huge", 14)] {
@@ -1191,7 +1191,7 @@ async fn spotify_version_at_every_size() {
 }
 /// The Spotify bar shows the tempo and key right after the song, and leaves no gap without one.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn spotify_bar_tempo() {
     // A window below the least size shows the same, only smaller.
     for size in [NORMAL, SMALL, (520, 480)] {
@@ -1258,7 +1258,7 @@ fn the_first_start_asks_for_a_version() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn search_answers_twice() {
     let mut w = Walk::playing(NORMAL).await;
     w.go(list("m_rain")).await;
@@ -1334,7 +1334,7 @@ async fn search_answers_twice() {
     assert!(!w.desk().v.expanded && w.desk().v.searching);
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn pointer_and_menus() {
     let mut w = Walk::playing(NORMAL).await;
     w.at(vec2(500., 164.));
@@ -1450,7 +1450,7 @@ async fn pointer_and_menus() {
     w.save("57-dj");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn the_library_resizes() {
     let mut w = Walk::playing(NORMAL).await;
     w.go(list("m_rain")).await;
@@ -1529,7 +1529,7 @@ async fn the_library_resizes() {
     assert_eq!(w.desk().route, Route::home());
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn the_library_sorts_and_searches() {
     let mut w = Walk::playing(NORMAL).await;
     w.go(list("m_rain")).await;
@@ -1626,7 +1626,7 @@ async fn the_library_sorts_and_searches() {
     assert_eq!(w.shelf().iter().filter(|n| *n == "Rain on the window").count(), 1);
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn zoom_by_keys() {
     let mut w = Walk::playing(NORMAL).await;
     w.go(list("m_rain")).await;
@@ -1654,7 +1654,7 @@ async fn zoom_by_keys() {
     assert_eq!(w.host.ctx.pixels_per_point, 1.);
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn keyboard_alone() {
     let mut w = Walk::playing(NORMAL).await;
     // Back and Forward are off, so: avatar, search, three places, four buttons, six kinds, list.
@@ -1677,7 +1677,7 @@ async fn keyboard_alone() {
     w.save("61-tab-in-page");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_song_in_the_history_pauses() {
     let mut w = Walk::new(NORMAL).await;
     w.play("water", 1, 74_000, false).await;
@@ -1700,7 +1700,7 @@ async fn a_song_in_the_history_pauses() {
 }
 /// Fast and out-of-order input. Nothing here waits for motion or loading to finish.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn impatient() {
     let mut w = Walk::new(NORMAL).await;
     w.play("water", 0, 1_000, false).await;
@@ -1775,7 +1775,7 @@ async fn impatient() {
     w.save("74-after-all");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn tuner_changes_the_layout_while_it_runs() {
     let mut w = Walk::playing(NORMAL).await;
     assert!(w.find("Glass blur").is_none(), "closed until asked for");
@@ -1803,7 +1803,7 @@ async fn tuner_changes_the_layout_while_it_runs() {
 }
 /// What people see on Full HD, QHD and 4K without scaling, in a full screen window.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn every_monitor() {
     for (size, tag) in [((1920, 1080), "full-hd"), ((2560, 1440), "qhd"), ((3840, 2160), "4k")] {
         let mut w = Walk::scaled(size, USUAL * display_scale(size.1 as f32)).await;
@@ -1853,7 +1853,7 @@ async fn play_sound(w: &mut Walk, album: &str) {
     assert!(w.desk().audio.is_playing(), "{:?}", w.desk().audio.error);
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn player_bar_columns() {
     struct Bar(Desk, ImageId, f32);
     impl App for Bar {
@@ -1909,7 +1909,7 @@ async fn player_bar_columns() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn equalizer() {
     let band = |w: &Walk, hz: u32| w.node(&format!("{hz} Hz equalizer")).expect("a band").rect;
     let mut w = Walk::new(NORMAL).await;
@@ -2021,7 +2021,7 @@ async fn equalizer() {
 }
 /// The smallest window, and the narrowest card with everything it can hold.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn equalizer_in_small_windows() {
     let mut w = Walk::new(SMALL).await;
     play_sound(&mut w, "harbor").await;
@@ -2068,7 +2068,7 @@ async fn equalizer_in_small_windows() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn zoom_in_settings() {
     let mut w = Walk::new(NORMAL).await;
     w.go(Route::Settings).await;
@@ -2113,7 +2113,7 @@ async fn zoom_in_settings() {
     assert_eq!(w.host.ctx.pixels_per_point, 1.);
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn settings_at_every_size() {
     const CLOSE: &str = "Close button should minimize the Mystify window";
     for (size, tag) in [(SMALL, "small"), (NORMAL, "normal"), (WIDE, "wide"), ((2560, 1400), "huge")] {
@@ -2158,7 +2158,7 @@ async fn settings_at_every_size() {
 }
 /// Never applies what it enters: that would write to the profile.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn proxy_in_settings() {
     const APPLY: &str = "Apply and reconnect";
     for (size, tag) in [(SMALL, "small"), (NORMAL, "normal")] {
@@ -2203,7 +2203,7 @@ async fn proxy_in_settings() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn playback_shortcuts() {
     let mut w = Walk::playing(NORMAL).await;
     let near = |w: &mut Walk, ms: u64| {
@@ -2293,7 +2293,7 @@ async fn playback_shortcuts() {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn covers_and_debug_info_in_settings() {
     let mut w = Walk::playing(NORMAL).await;
     w.go(Route::Settings).await;
@@ -2316,7 +2316,7 @@ async fn covers_and_debug_info_in_settings() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn mix_editor_visuals() {
     let mut w = Walk::new(WIDE).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
@@ -2431,17 +2431,17 @@ async fn themed(skin: Skin, tag: &str, page: Route) -> Walk {
     w
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn themes_on_glass() {
     themed(Skin::Glass, "glass", Route::item("spotify:album:water")).await;
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn themes_on_panels() {
     themed(Skin::Spotify, "spotify", Route::item("spotify:album:water")).await;
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn themes_are_picked_in_settings() {
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "spotify")] {
         let mut w = Walk::playing(NORMAL).await;
@@ -2461,7 +2461,7 @@ async fn themes_are_picked_in_settings() {
 }
 /// Extensions from the switch in Settings to their buttons, menus, messages and colors.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn extensions_in_the_app() {
     const CODE: &str = r##"// @name Greeter
 // @description Says hello in every way it can.
@@ -2552,18 +2552,18 @@ async fn small(skin: Skin, tag: &str) {
     }
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn small_windows_on_glass() {
     small(Skin::Glass, "glass").await;
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn small_windows_on_panels() {
     small(Skin::Spotify, "spotify").await;
 }
 /// Pages load while the pointer rests on what opens them, and show what is known of them first.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn pages_come_ahead() {
     let mut w = Walk::playing(NORMAL).await;
     let r = Route::item("spotify:artist:juno");
@@ -2607,7 +2607,7 @@ async fn arranged(tag: &str) -> (Walk, Skin, String) {
 }
 /// What the listener can arrange: the settings themselves, the home page, the bar and the volume.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn settings_in_order() {
     let (mut w, _, tag) = arranged("sound").await;
     let shot = |w: &Walk, name: &str| w.save(&format!("{tag}-{name}"));
@@ -2650,7 +2650,7 @@ async fn settings_in_order() {
 }
 /// The home page goes by what is chosen in Settings.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn home_in_order() {
     let (mut w, _, tag) = arranged("home").await;
     let shot = |w: &Walk, name: &str| w.save(&format!("{tag}-{name}"));
@@ -2673,7 +2673,7 @@ async fn home_in_order() {
 }
 /// The bar over the whole window, and lyrics without a hole above the first line.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn bar_and_lyrics() {
     let (mut w, skin, tag) = arranged("bar").await;
     let shot = |w: &Walk, name: &str| w.save(&format!("{tag}-{name}"));
@@ -2695,7 +2695,7 @@ async fn bar_and_lyrics() {
 }
 /// The languages added later and those in other scripts, in a normal and in a small window.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn new_languages() {
     use i18n::Language::*;
     let only = std::env::var("LAB_LANG").unwrap_or_default();
@@ -2722,7 +2722,7 @@ async fn new_languages() {
 }
 /// The pictures of the README, sharp enough for a large screen. `LAB_PICTURE` takes one alone.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn readme_pictures() {
     for name in ["home", "spotify", "lyrics", "equalizer", "themes", "sections"] {
         if std::env::var("LAB_PICTURE").is_ok_and(|only| only != name) {
@@ -2777,7 +2777,7 @@ async fn readme_pictures() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn custom_controls() {
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "flat")] {
         let mut w = Walk::new(SMALL).await;
@@ -2847,7 +2847,7 @@ async fn custom_controls() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn download_artwork() {
     async fn check_download(w: &mut Walk, path: PathBuf, original: &[u8]) {
         w.click("Download artwork");
@@ -2902,7 +2902,7 @@ async fn download_artwork() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn enlarge_artwork() {
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "flat")] {
         let mut w = Walk::new(SMALL).await;
@@ -2933,7 +2933,7 @@ async fn enlarge_artwork() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn theme_editor() {
     for (skin, tag, size) in [(Skin::Glass, "glass", NORMAL), (Skin::Spotify, "flat", SMALL)] {
         let mut w = Walk::new(size).await;
@@ -2982,7 +2982,7 @@ async fn theme_editor() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn updates_from_settings_and_sidebar() {
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "flat")] {
         let mut w = Walk::new(NORMAL).await;
@@ -3017,7 +3017,7 @@ async fn updates_from_settings_and_sidebar() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn about_legal_notices() {
     for (skin, tag, size) in [(Skin::Glass, "glass", NORMAL), (Skin::Spotify, "flat", SMALL)] {
         let mut w = Walk::new(size).await;
@@ -3043,9 +3043,9 @@ async fn about_legal_notices() {
 /// Issue #101. Force frames even after repaint requests stop to catch tiny
 /// changes to the light that would invalidate the next unrelated pointer event.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "requires a GPU and isolated MYSTIFY_FIXTURE and app-data directories"]
+#[ignore = "requires a GPU and isolated NIXTIFY_FIXTURE and app-data directories"]
 async fn settings_scroll_settles_without_full_redraws() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     for skin in [Skin::Spotify, Skin::Glass] {
         let mut w = Walk::new((1434, 903)).await;
@@ -3076,9 +3076,9 @@ async fn settings_scroll_settles_without_full_redraws() {
 
 /// Compare the same pointer sweep at a fixed timestep, independent of display Hz.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "requires a GPU and isolated MYSTIFY_FIXTURE and app-data directories"]
+#[ignore = "requires a GPU and isolated NIXTIFY_FIXTURE and app-data directories"]
 async fn settings_scroll_and_playlist_hover_presets() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     let mut w = Walk::new((1500, 891)).await;
     w.app.0.extra.skin = Some(Skin::Glass);
@@ -3114,9 +3114,9 @@ async fn settings_scroll_and_playlist_hover_presets() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "requires a GPU and isolated MYSTIFY_FIXTURE and app-data directories"]
+#[ignore = "requires a GPU and isolated NIXTIFY_FIXTURE and app-data directories"]
 async fn now_playing_regression_back_and_mini_art() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     let mut w = Walk::new(NORMAL).await;
     w.go(Route::Settings).await;
@@ -3200,9 +3200,9 @@ fn now_playing_regression_neutral_glass() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "requires a GPU and isolated MYSTIFY_FIXTURE and app-data directories"]
+#[ignore = "requires a GPU and isolated NIXTIFY_FIXTURE and app-data directories"]
 async fn folded_library_edge() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     for skin in [Skin::Glass, Skin::Spotify] {
         let mut w = Walk::new(NORMAL).await;
