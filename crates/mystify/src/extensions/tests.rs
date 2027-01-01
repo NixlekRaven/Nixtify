@@ -80,7 +80,7 @@ fn the_player_is_there_from_the_first_line() {
 }
 #[test]
 fn nixtify_and_legacy_extension_names_share_one_api() {
-    let b = start("alert(Nixtify === Mystify && Nixtify.playNext === Mystify.playNext && Nixtify.settings === Mystify.settings)");
+    let b = start("alert(Nixtify === Mystify && Nixtify.playNext === Nixtify.playNext && Nixtify.settings === Nixtify.settings)");
     assert_eq!(b.said(), "true");
 }
 #[test]
@@ -109,7 +109,7 @@ fn events_tell_songs_from_pauses() {
 fn answers_go_to_whoever_asked() {
     let b = start("Spicetify.addToQueue([{ uri: 'spotify:track:x' }]).then((n) => alert('queued ' + n), (e) => alert(e.message))");
     for (result, text) in [(Ok(json!(1)), "queued 1"), (Err("none".to_string()), "none")] {
-        let b = if text == "none" { start("Mystify.playNext('spotify:track:x').catch((e) => alert(e.message))") } else { start("Spicetify.addToQueue([{ uri: 'spotify:track:x' }]).then((n) => alert('queued ' + n))") };
+        let b = if text == "none" { start("Nixtify.playNext('spotify:track:x').catch((e) => alert(e.message))") } else { start("Spicetify.addToQueue([{ uri: 'spotify:track:x' }]).then((n) => alert('queued ' + n))") };
         let Call::Queue { id, uris, next } = b.next() else { panic!() };
         assert_eq!((uris.as_slice(), next), (["spotify:track:x".to_string()].as_slice(), text == "none"));
         b.handle.send(&answer(id, result));
@@ -448,9 +448,9 @@ fn playlist_rootlist_library_and_catalog_calls_bridge() {
         Spicetify.Platform.PlaylistAPI.remove("spotify:playlist:abc", [{ uri: "spotify:track:1", uid: "" }]);
         Spicetify.Platform.LibraryAPI.getTracks({ offset: 0, limit: 20, sort: { field: "ADDED_AT", order: "DESC" } });
         Spicetify.Platform.LibraryAPI.contains("spotify:track:1", "spotify:track:2");
-        Mystify.catalog.getArtist("spotify:artist:xyz");
-        Mystify.catalog.getAlbum("spotify:album:xyz");
-        Mystify.catalog.getTempos(["spotify:track:1"]);
+        Nixtify.catalog.getArtist("spotify:artist:xyz");
+        Nixtify.catalog.getAlbum("spotify:album:xyz");
+        Nixtify.catalog.getTempos(["spotify:track:1"]);
     "#);
     assert!(matches!(b.next(), Call::RootlistContents { .. }));
     assert!(matches!(
@@ -504,15 +504,15 @@ fn library_and_playlist_events_reach_listeners() {
 fn native_settings_and_interactive_modals_roundtrip() {
     let dir = temp();
     let b = start_in(&dir, r#"
-        const cur = Mystify.settings.define([
+        const cur = Nixtify.settings.define([
             { id: "auto", type: "toggle", label: "Auto sort", default: true },
             { id: "status", type: "info", label: "Status", text: "Idle" },
             { id: "scan", type: "button", label: "Scan now", icon: "Sparkles" },
         ]);
-        Mystify.settings.onChange((k, v) => alert("chg:" + k + "=" + v));
-        Mystify.settings.onAction((id) => {
-            Mystify.settings.setInfo("status", "Running");
-            Mystify.ui.showModal({
+        Nixtify.settings.onChange((k, v) => alert("chg:" + k + "=" + v));
+        Nixtify.settings.onAction((id) => {
+            Nixtify.settings.setInfo("status", "Running");
+            Nixtify.ui.showModal({
                 title: "Organizer",
                 text: "Done",
                 progress: 0.5,
@@ -538,7 +538,7 @@ fn native_settings_and_interactive_modals_roundtrip() {
     drop(b);
     // Persisted setting survives restart.
     let b2 = start_in(&dir, r#"
-        const cur = Mystify.settings.define([{ id: "auto", type: "toggle", label: "Auto sort", default: true }]);
+        const cur = Nixtify.settings.define([{ id: "auto", type: "toggle", label: "Auto sort", default: true }]);
         alert("after:" + cur.auto);
     "#);
     let Call::SettingsSchema { fields } = b2.next() else { panic!() };
