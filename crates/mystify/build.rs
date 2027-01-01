@@ -94,7 +94,7 @@ fn main() {
     res.set("OriginalFilename", "Nixtify.exe");
     res.set("InternalName", "Nixtify");
     res.set("CompanyName", "Nixtify");
-    res.set("LegalCopyright", "Copyright (c) 2027 Nixtify");
+    res.set("LegalCopyright", "Copyright (c) 2027 NixlekRaven");
     res.set("Comments", "Nixtify - independent music desktop");
     res.set_manifest(
         r#"<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
