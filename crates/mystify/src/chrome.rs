@@ -50,7 +50,7 @@ pub fn show_minimized(w: &Window) {
 #[cfg(any(windows, target_os = "macos"))]
 static ZOOM: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(100);
 
-/// How far a page stays below the top of the window. `own` is the room for the controls Mystify
+/// How far a page stays below the top of the window. `own` is the room for the controls Nixtify
 /// draws itself. macOS lays its title bar over the page instead, equally tall at any zoom.
 #[cfg(not(target_os = "macos"))]
 pub fn top_inset(own: f32) -> f32 {

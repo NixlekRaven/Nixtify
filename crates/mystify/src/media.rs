@@ -541,7 +541,7 @@ mod linux {
         #[ignore = "requires a D-Bus session bus and a dummy token"]
         fn live_mpris_service() {
             use mystify_core::catalog::{AlbumRef, ArtistRef, ImageSource, Track};
-            let data = std::env::temp_dir().join(format!("mystify-mpris-{}", std::process::id()));
+            let data = std::env::temp_dir().join(format!("nixtify-mpris-{}", std::process::id()));
             std::env::set_var("XDG_DATA_HOME", &data);
             std::env::set_var("SPOTIFY_ACCESS_TOKEN", "test-token");
             let rt = tokio::runtime::Builder::new_current_thread()

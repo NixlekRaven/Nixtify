@@ -985,7 +985,7 @@ pub fn draw(
     let a=ctx.screen;
     let compact=if snapshot.lyrics.open {rect(a.left(),a.top(),a.width(),LYRICS_HEADER_H.min(a.height()))} else {a};
     let l=layout(compact);
-    // The regular Mystify palette, custom CSS and device-local Glass
+    // The regular Nixtify palette, custom CSS and device-local Glass
     // settings now feed the mini player exactly as they do the main shell.
     if !snapshot.desktop {background_bleed(ctx,glow,0x8056fa,64.);}
     let cover=l.shape==MiniShape::Cover;
