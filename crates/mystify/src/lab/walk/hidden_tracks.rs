@@ -59,9 +59,9 @@ fn tracks() -> Vec<Track> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and fixture token"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and fixture token"]
 async fn discover_weekly_hidden_tracks_interactions() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("a fixture directory"));
+    let base = fixture::dir().expect("a fixture directory");
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     assert!(std::env::var("SPOTIFY_ACCESS_TOKEN").is_ok_and(|s| s == "fixture"));
     i18n::set(i18n::Language::English);
@@ -153,9 +153,9 @@ async fn discover_weekly_hidden_tracks_interactions() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs an isolated MYSTIFY_FIXTURE data directory and a GPU"]
+#[ignore = "needs an isolated NIXTIFY_FIXTURE data directory and a GPU"]
 async fn discover_weekly_hidden_tracks_screenshots() {
-    let base = PathBuf::from(std::env::var_os("MYSTIFY_FIXTURE").expect("a fixture directory"));
+    let base = PathBuf::from(std::env::var_os("NIXTIFY_FIXTURE").expect("a fixture directory"));
     assert!(base.is_absolute() && user_data::data_dir().starts_with(&base));
     for (skin, tag) in [(Skin::Glass, "glass"), (Skin::Spotify, "flat")] {
         for (size, narrow) in [(NORMAL, false), (SMALL, true)] {
