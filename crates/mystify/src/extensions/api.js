@@ -36,7 +36,7 @@
 
     const define = (target, name, get) => Object.defineProperty(target, name, { get, configurable: true, enumerable: false });
     const pageOnly = (what) => () => {
-        throw new Error(`${what} is not available: Mystify has no web page. Use Mystify.settings, Mystify.playlists, Mystify.library, Mystify.catalog, Player, Topbar, Playbar, Menu, ContextMenu, PopupModal and showNotification instead.`);
+        throw new Error(`${what} is not available: Nixtify has no web page. Use Nixtify.settings, Nixtify.playlists, Nixtify.library, Nixtify.catalog, Player, Topbar, Playbar, Menu, ContextMenu, PopupModal and showNotification instead.`);
     };
 
     // ---- Standard Web JS polyfills for QuickJS -------------------------------------------------
@@ -721,7 +721,7 @@
     };
     const settingsApi = {
         define(fields) {
-            if (!Array.isArray(fields)) throw new TypeError("Mystify.settings.define expects an array of fields");
+            if (!Array.isArray(fields)) throw new TypeError("Nixtify.settings.define expects an array of fields");
             const saved = loadSavedSettings();
             settingsValues = { ...saved };
             const normalized = fields.map((f, idx) => {
@@ -847,7 +847,7 @@
     const cosmos = (method) => async (url, body, headers) => {
         url = String(url);
         if (!url.startsWith("https://") || /^https:\/\/([a-z0-9-]+\.)*spotify\.com\//i.test(url))
-            throw new Error(`${url} needs your Spotify account, which Mystify does not share with extensions. Use Spicetify.Platform.PlaylistAPI / RootlistAPI / LibraryAPI or Mystify.playlists / library / catalog instead.`);
+            throw new Error(`${url} needs your Spotify account, which Nixtify does not share with extensions. Use Spicetify.Platform.PlaylistAPI / RootlistAPI / LibraryAPI or Nixtify.playlists / library / catalog instead.`);
         const r = await fetch(url, { method, headers: { ...(body ? { "content-type": "application/json" } : {}), ...headers }, body: body ? (typeof body === "string" ? body : JSON.stringify(body)) : undefined });
         const raw = await r.text();
         try {
@@ -1191,7 +1191,7 @@
         },
         open: (id) => send("open_page", { id: String(id ?? "") }),
     };
-    Mystify.playlists = {
+    Nixtify.playlists = {
         list: async () => {
             const root = await RootlistAPI.getContents();
             const out = [];
@@ -1221,7 +1221,7 @@
             return () => playlistEvents.api.removeListener("operation_complete", fn);
         },
     };
-    Mystify.library = {
+    Nixtify.library = {
         getTracks: (opts) => LibraryAPI.getTracks(opts),
         contains: (uris) => LibraryAPI.contains(uris),
         like: (uris) => LibraryAPI.add({ uris: normalizeUrisArg(uris) }),
@@ -1231,7 +1231,7 @@
             return () => libraryEvents.api.removeListener("operation_complete", fn);
         },
     };
-    Mystify.catalog = {
+    Nixtify.catalog = {
         getTracks: (uris) => request("catalog_tracks", { uris: normalizeUrisArg(uris) }),
         getAlbum: (uri) => request("catalog_album", { uri: text(uri) }),
         getArtist: (uri) => request("catalog_artist", { uri: text(uri) }),
