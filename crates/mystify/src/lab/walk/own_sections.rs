@@ -1,8 +1,8 @@
-//! What Mystify adds to the home page.
+//! What Nixtify adds to the home page.
 use super::*;
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn home_has_sections_of_its_own() {
     let mut w = Walk::new(NORMAL).await;
     for skin in [Skin::Glass, Skin::Spotify] {
