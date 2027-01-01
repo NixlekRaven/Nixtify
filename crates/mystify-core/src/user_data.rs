@@ -254,8 +254,9 @@ mod tests {
         let _ = fs::remove_dir_all(&base);
         let (old, new) = (base.join(name), base.join("nixtify"));
         assert!(adopt(&old, &new) && !new.exists(), "nothing to take over");
-        fs::create_dir_all(old.join("cache/audio")).unwrap();
+        fs::create_dir_all(&old).unwrap();
         assert!(adopt(&old, &new) && !new.exists(), "an empty folder stays put");
+        fs::create_dir_all(old.join("cache/audio")).unwrap();
         fs::write(old.join("session.json"), "login").unwrap();
         fs::write(old.join("cache/audio/a.ogg"), "song").unwrap();
         let cover = serde_json::json!({ "cover": format!("{name}-cover:{}", old.join("covers").join("a.jpg").display()) });
@@ -271,6 +272,22 @@ mod tests {
         assert!(adopt(&old, &new) && old.exists());
         assert_eq!(fs::read_to_string(new.join("session.json")).unwrap(), "login");
         fs::remove_dir_all(base).unwrap();
+    }
+
+    #[test]
+    fn folders_with_only_local_files_or_downloads_are_migrated() {
+        for marker in ["local_files.json", "downloads.json"] {
+            let base = std::env::temp_dir().join(format!("nixtify-adopt-partial-{}-{marker}", std::process::id()));
+            let _ = fs::remove_dir_all(&base);
+            let old = base.join("mystify");
+            let new = base.join("nixtify");
+            fs::create_dir_all(&old).unwrap();
+            fs::write(old.join(marker), "{}").unwrap();
+            assert!(adopt(&old, &new));
+            assert!(!old.exists());
+            assert!(new.join(marker).is_file());
+            fs::remove_dir_all(base).unwrap();
+        }
     }
     use crate::catalog::Track;
 
