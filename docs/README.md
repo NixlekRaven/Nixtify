@@ -1,6 +1,6 @@
-# Build for Mystify
+# Build for Nixtify
 
-Mystify can be extended, restyled, or modified at three levels depending on what you want to change.
+Nixtify can be extended, restyled, or modified at three levels depending on what you want to change.
 
 | Goal | What you write | Needs Rust build? | Guide |
 | --- | --- | --- | --- |
@@ -8,7 +8,7 @@ Mystify can be extended, restyled, or modified at three levels depending on what
 | Change colors, corners, spacing, layout placement, fonts, wallpaper, or reactive visuals | One `.css` file (with optional `<script>`) | No (works in the downloaded app) | [Theme & Scripting Guide](themes.md) |
 | Change core playback, UI pages, audio DSP, lyrics, casting, or translations | Rust crates or `i18n/*.json` | Yes (except GitHub translation edits) | [App Architecture & Contributing Guide](app.md) |
 
-## Where Mystify stores local files
+## Where Nixtify stores local files
 
 | Platform | App data folder (`<data_dir>`) |
 | --- | --- |
@@ -36,9 +36,9 @@ All of these can be built today with the sandboxed JavaScript API:
 | Lower volume automatically at night | `setInterval`, `Player.setVolume` (`none`) |
 | Pause after a chosen number of tracks | `songchange`, `Player.pause`, `settings.define` (`none`) |
 | Auto-skip specific artists or short skits | `Player.data.item.artists`, `Player.getDuration`, `Player.next` (`none`) |
-| Show BPM and musical key for the playing song | `Mystify.catalog.getTempos`, `showNotification` (`library`) |
-| Find duplicate songs in a playlist | `Mystify.playlists.get`, `Mystify.ui.showModal` (`library`) |
-| Create a playlist seeded from the current track | `Mystify.playlists.create`, `Mystify.playlists.add` (`playlists`) |
+| Show BPM and musical key for the playing song | `Nixtify.catalog.getTempos`, `showNotification` (`library`) |
+| Find duplicate songs in a playlist | `Nixtify.playlists.get`, `Nixtify.ui.showModal` (`library`) |
+| Create a playlist seeded from the current track | `Nixtify.playlists.create`, `Nixtify.playlists.add` (`playlists`) |
 | Scrobble or sync playback to a webhook/service | `fetch`, `songchange` (`network`) |
 
-Extensions cannot add full custom pages, play separate audio streams, read arbitrary local files, or access your Spotify credentials. If your idea needs a new native capability, open a feature request on [GitHub Issues](https://github.com/Angelydapeely56/Mystify/issues).
+Extensions cannot add full custom pages, play separate audio streams, read arbitrary local files, or access your Spotify credentials. If your idea needs a new native capability, open a feature request on [GitHub Issues](https://github.com/Angelydapeely56/Nixtify/issues).
