@@ -80,7 +80,7 @@ fn the_player_is_there_from_the_first_line() {
 }
 #[test]
 fn nixtify_and_legacy_extension_names_share_one_api() {
-    let b = start("alert(Nixtify === Mystify && Nixtify.playNext === Nixtify.playNext && Nixtify.settings === Nixtify.settings)");
+    let b = start("alert(Nixtify === Mystify && Nixtify.playNext === Mystify.playNext && Nixtify.settings === Mystify.settings)");
     assert_eq!(b.said(), "true");
 }
 #[test]
