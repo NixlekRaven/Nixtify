@@ -1,7 +1,7 @@
 //! Local user data that lives outside Spotify's own directories:
 //! an offline/UI cache of Liked Songs and UI/player preferences under
-//! `%LOCALAPPDATA%\mystify` on Windows, `~/Library/Application Support/mystify`
-//! on macOS and `~/.local/share/mystify` on Linux.
+//! `%LOCALAPPDATA%\nixtify` on Windows, `~/Library/Application Support/nixtify`
+//! on macOS and `~/.local/share/nixtify` on Linux.
 //! The authoritative server-side Liked Songs
 //! collection is fetched through `catalog::load_liked_songs_for` and
 //! modified through `actions`.
@@ -29,7 +29,7 @@ fn system_dir(name: &str) -> PathBuf {
 }
 const OLD: &str = "rustify";
 const PREVIOUS: &str = "stopify";
-const NAMES: [&str; 3] = ["mystify", PREVIOUS, OLD];
+const NAMES: [&str; 4] = ["nixtify", "mystify", PREVIOUS, OLD];
 static ACTIVE: AtomicUsize = AtomicUsize::new(0);
 
 pub fn data_dir() -> PathBuf {
@@ -71,10 +71,10 @@ fn adopt(old: &Path, new: &Path) -> bool {
         let path = new.join(file);
         let Ok(text) = fs::read_to_string(&path) else { continue };
         let fixed = text
-            .replace(&format!("{OLD}-cover:"), "mystify-cover:")
-            .replace(&format!("{PREVIOUS}-cover:"), "mystify-cover:")
-            .replace(&format!("{PREVIOUS}:section:"), "mystify:section:")
-            .replace(&format!("{PREVIOUS}:files"), "mystify:files")
+            .replace(&format!("{OLD}-cover:"), "nixtify-cover:")
+            .replace(&format!("{PREVIOUS}-cover:"), "nixtify-cover:")
+            .replace(&format!("{PREVIOUS}:section:"), "nixtify:section:")
+            .replace(&format!("{PREVIOUS}:files"), "nixtify:files")
             .replace(&from, &to);
         if fixed != text {
             crate::util::replace_file(&path, fixed);
@@ -249,9 +249,9 @@ mod tests {
     }
 
     fn verify_move(name: &str) {
-        let base = std::env::temp_dir().join(format!("mystify-adopt-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("nixtify-adopt-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
-        let (old, new) = (base.join(name), base.join("mystify"));
+        let (old, new) = (base.join(name), base.join("nixtify"));
         assert!(adopt(&old, &new) && !new.exists(), "nothing to take over");
         fs::create_dir_all(old.join("cache/audio")).unwrap();
         assert!(adopt(&old, &new) && !new.exists(), "a folder of somebody else stays");
@@ -263,7 +263,7 @@ mod tests {
         assert_eq!(fs::read_to_string(new.join("session.json")).unwrap(), "login");
         assert_eq!(fs::read_to_string(new.join("cache/audio/a.ogg")).unwrap(), "song");
         let cover: serde_json::Value = serde_json::from_slice(&fs::read(new.join("local_files.json")).unwrap()).unwrap();
-        assert_eq!(cover["cover"], format!("mystify-cover:{}", new.join("covers").join("a.jpg").display()));
+        assert_eq!(cover["cover"], format!("nixtify-cover:{}", new.join("covers").join("a.jpg").display()));
         // A later one is not touched, and does not replace anything.
         fs::create_dir_all(&old).unwrap();
         fs::write(old.join("session.json"), "other").unwrap();
@@ -289,7 +289,7 @@ mod tests {
 
     #[test]
     fn liked_roundtrip_and_missing_file() {
-        let dir = std::env::temp_dir().join(format!("mystify-liked-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nixtify-liked-test-{}", std::process::id()));
         let path = dir.join("liked.json");
         let _ = fs::remove_dir_all(&dir);
         assert!(load_liked_from(&path).is_empty());
@@ -308,7 +308,7 @@ mod tests {
 
     #[test]
     fn preferences_roundtrip() {
-        let dir = std::env::temp_dir().join(format!("mystify-prefs-test-{}", std::process::id()));
+        let dir = std::env::temp_dir().join(format!("nixtify-prefs-test-{}", std::process::id()));
         let path = dir.join("prefs.json");
         let _ = fs::remove_dir_all(&dir);
         let mut p = Preferences::default();
