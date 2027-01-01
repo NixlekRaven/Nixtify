@@ -165,6 +165,9 @@ impl Meta {
                 "RootlistAPI",
                 "LibraryAPI",
                 "CurationAPI",
+                "Nixtify.playlists",
+                "Nixtify.library",
+                "Nixtify.catalog",
                 "Mystify.playlists",
                 "Mystify.library",
                 "Mystify.catalog",
@@ -277,7 +280,7 @@ fn found(file: &str, code: &str, bundled: bool) -> Found {
     Found { file: file.into(), meta: Meta::parse(file, code), code: code.into(), bundled }
 }
 
-pub const DISCUSSIONS_URL: &str = "https://github.com/Angelydapeely56/Mystify/discussions";
+pub const DISCUSSIONS_URL: &str = "https://github.com/NixlekRaven/Nixtify/discussions";
 
 pub fn folder() -> PathBuf {
     user_data::data_dir().join("extensions")
@@ -826,7 +829,7 @@ fn client() -> reqwest::Client {
         Ok(()) => to.error("too many redirects"),
         Err(why) => to.error(why),
     });
-    mystify_core::proxy::client_builder().redirect(redirects).dns_resolver(Arc::new(PublicNames)).user_agent("Mystify extension").build().unwrap_or_default()
+    mystify_core::proxy::client_builder().redirect(redirects).dns_resolver(Arc::new(PublicNames)).user_agent("Nixtify extension").build().unwrap_or_default()
 }
 async fn download(http: reqwest::Client, r: engine::Request) -> Result<Value, String> {
     let url = reqwest::Url::parse(&r.url).map_err(|_| "This is not a full address".to_string())?;
