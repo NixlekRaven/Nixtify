@@ -14,7 +14,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{Mutex, OnceLock};
 
 const AUDIO_EXTS: &[&str] = &["mp3", "flac", "ogg", "oga", "wav", "m4a", "aac"];
-pub const LOCAL_ART_PREFIX: &str = "mystify-local-art:";
+pub const LOCAL_ART_PREFIX: &str = "nixtify-local-art:";
+pub const LEGACY_LOCAL_ART_PREFIX: &str = "mystify-local-art:";
 const FOLDER_COVERS: &[&str] = &[
     "cover.jpg",
     "cover.jpeg",
