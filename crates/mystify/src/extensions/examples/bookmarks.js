@@ -7,7 +7,6 @@
 // @example Save a bookmark: Press Shift+B (or use "Bookmark this moment" in the player menu) while a track is playing.
 // @example Jump back: Press Shift+G (or use "Go to bookmark" in the player menu) to seek directly to the saved timestamp.
 // @version 1.0
-// @author Mystify
 
 (function Bookmarks() {
     const { Player, LocalStorage, Playbar, Keyboard, showNotification } = Spicetify;
