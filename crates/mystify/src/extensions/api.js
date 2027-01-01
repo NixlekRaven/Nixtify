@@ -1121,6 +1121,8 @@
 
     /** What only this app has. */
     const Mystify = Object.create(api);
+    // The Nixtify name is an alias, not a separate API object: older extensions still use Mystify.
+    const Nixtify = Mystify;
     Mystify.version = info.version;
     Mystify.name = info.name;
     Mystify.playNext = (tracks) => enqueue(tracks, true);
