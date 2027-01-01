@@ -167,7 +167,7 @@ fn a_web_page_is_missed_in_plain_words() {
                 other => panic!("{other:?}"),
             }
         };
-        assert!(why.contains("Mystify has no web page"), "{why}");
+        assert!(why.contains("Nixtify has no web page"), "{why}");
     }
 }
 #[test]
