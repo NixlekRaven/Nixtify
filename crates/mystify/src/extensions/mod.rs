@@ -168,6 +168,8 @@ impl Meta {
                 "Nixtify.playlists",
                 "Nixtify.library",
                 "Nixtify.catalog",
+                // The old namespace remains supported for extensions written before the rename.
+                "Mystify.playlists",
                 "Mystify.playlists",
                 "Mystify.library",
                 "Mystify.catalog",
