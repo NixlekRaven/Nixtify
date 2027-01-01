@@ -65,7 +65,7 @@ fn device_icon(kind: connect::DeviceKind) -> Icon {
 fn local_device(id: &str) -> connect::DeviceView {
     connect::DeviceView {
         id: id.into(),
-        name: "Mystify".into(),
+        name: "Nixtify".into(),
         kind: connect::DeviceKind::Computer,
         is_self: true,
         can_play: true,
