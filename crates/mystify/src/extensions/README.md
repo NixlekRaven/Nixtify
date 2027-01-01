@@ -1,4 +1,4 @@
-# Mystify extensions
+# Nixtify extensions
 
 An extension is one JavaScript file. Put it in this folder, drop it on the window, or click **Add
 extension…** in **Settings → Extensions**, then turn it on. Save the file and it starts again with
@@ -40,14 +40,16 @@ You can combine permissions on one line: `// @permission network, library, playl
 ## Extensions made for Spicetify
 
 The interface has the names of Spicetify's, so extensions that control the player, the queue,
-playlists, Liked Songs, menus, or shortcuts can run as they are, or with small changes. Mystify is
+playlists, Liked Songs, menus, or shortcuts can run as they are, or with small changes. Nixtify is
 not a web page, though: there is no `document`, no HTML and CSS, no React, and no Spotify-internal
-modules. Use `Mystify.settings` for native extension settings in **Settings → Extensions**, and
-`PopupModal.display` / `Mystify.ui.showModal` for native interactive dialogs.
+modules. Use `Nixtify.settings` for native extension settings in **Settings → Extensions**, and
+`PopupModal.display` / `Nixtify.ui.showModal` for native interactive dialogs.
+
+The canonical extension namespace is `Nixtify`. `Mystify` remains an alias for compatibility with extensions written before the rebrand.
 
 ## What there is
 
-`Spicetify` and `Mystify` are the same, except for what is marked with a star, which only `Mystify` has.
+`Spicetify` and `Nixtify` are the same, except for what is marked with a star, which only `Nixtify` has.
 
 | | |
 |---|---|
@@ -60,15 +62,15 @@ modules. Use `Mystify.settings` for native extension settings in **Settings → 
 | `Player.getShuffle()` `setShuffle(on)` `getRepeat()` `setRepeat(0, 1 or 2)` | 1 repeats everything, 2 the song. |
 | `Player.getHeart()` `setHeart(on)` `toggleHeart()` | Liked Songs. |
 | `Player.playUri(uri)` | A song, album, playlist, artist or episode. |
-| `Queue`, `addToQueue([{ uri }])`, `Mystify.playNext(uris)`* | The next 50 songs, and adding to them. |
+| `Queue`, `addToQueue([{ uri }])`, `Nixtify.playNext(uris)`* | The next 50 songs, and adding to them. |
 | `Platform.RootlistAPI` | `getContents()`, `createPlaylist(name, opts)`, `createFolder(name, opts)`, `renameFolder(uri, name)`, `remove(uris)`, `move(uris, opts)`. Needs `library` / `playlists`. |
 | `Platform.PlaylistAPI` | `getContents(uri, opts)`, `getMetadata(uri)`, `getPlaylist(uri, opts)`, `add(uri, uris, opts)`, `remove(uri, items)`, `move(uri, uids, opts)`, `updateDetails(uri, details)`, `resync(uri)`, `getEvents()`. Needs `library` / `playlists`. |
 | `Platform.LibraryAPI` & `CurationAPI` | `getTracks(opts)`, `contains(...uris)`, `add({ uris })`, `remove({ uris })`, `getEvents()`. Needs `library` / `playlists`. |
-| `Mystify.playlists`* | `list()`, `tree()`, `get(uri, opts)`, `getMetadata(uri)`, `create(name, opts)`, `createFolder(name, opts)`, `renameFolder(uri, name)`, `delete(uri)`, `add(uri, uris, opts)`, `remove(uri, items)`, `move(uri, uids, opts)`, `update(uri, details)`, `resync(uri)`, `onChange(fn)`. |
-| `Mystify.library`* | `getTracks(opts)`, `contains(uris)`, `like(uris)`, `unlike(uris)`, `onChange(fn)`. |
-| `Mystify.catalog`* | `getTracks(uris)`, `getAlbum(uri)` (includes `label`, `year`), `getArtist(uri)` (includes `bio`, `topCities`, `editorialPlaylists`), `search(query, opts)`, `getTempos(uris)`, `getProfile()`. Needs `library`. |
-| `Mystify.settings`* | Native settings in **Settings → Extensions**: `define(fields)`, `get(id)`, `getAll()`, `set(id, value)`, `setInfo(id, text)`, `onChange(fn)`, `onAction(fn)`. Field types: `section`, `info`, `toggle`, `text`, `secret`, `select`, `number`, `playlist`, `button`. |
-| `Mystify.ui.showModal({...})`*, `PopupModal.display({...})`, `hide()` | Native modal with `title`, `text`/`content`, optional `sections: [{ heading, text, items }]`, `progress` (`0…1`), and `buttons: [{ id, label, primary, danger, onClick }]`. |
+| `Nixtify.playlists`* | `list()`, `tree()`, `get(uri, opts)`, `getMetadata(uri)`, `create(name, opts)`, `createFolder(name, opts)`, `renameFolder(uri, name)`, `delete(uri)`, `add(uri, uris, opts)`, `remove(uri, items)`, `move(uri, uids, opts)`, `update(uri, details)`, `resync(uri)`, `onChange(fn)`. |
+| `Nixtify.library`* | `getTracks(opts)`, `contains(uris)`, `like(uris)`, `unlike(uris)`, `onChange(fn)`. |
+| `Nixtify.catalog`* | `getTracks(uris)`, `getAlbum(uri)` (includes `label`, `year`), `getArtist(uri)` (includes `bio`, `topCities`, `editorialPlaylists`), `search(query, opts)`, `getTempos(uris)`, `getProfile()`. Needs `library`. |
+| `Nixtify.settings`* | Native settings in **Settings → Extensions**: `define(fields)`, `get(id)`, `getAll()`, `set(id, value)`, `setInfo(id, text)`, `onChange(fn)`, `onAction(fn)`. Field types: `section`, `info`, `toggle`, `text`, `secret`, `select`, `number`, `playlist`, `button`. |
+| `Nixtify.ui.showModal({...})`*, `PopupModal.display({...})`, `hide()` | Native modal with `title`, `text`/`content`, optional `sections: [{ heading, text, items }]`, `progress` (`0…1`), and `buttons: [{ id, label, primary, danger, onClick }]`. |
 | `showNotification(text, isError)` | |
 | `new Topbar.Button(label, icon, onClick, disabled)` | In the menu of the player, and at the top of the Spotify version. |
 | `new Playbar.Button(label, icon, onClick, disabled, active)` | In the menu of the player. |
@@ -79,8 +81,8 @@ modules. Use `Mystify.settings` for native extension settings in **Settings → 
 | `Platform.History.push("/album/…")`, `goBack()`, `goForward()`, `listen(fn)` | |
 | `Platform.ClipboardAPI.copy(text)` | |
 | `URI.fromString(…)`, `URI.isTrack(uri)`, … | |
-| `Mystify.theme.set({ accent: "#ff8800", bgTop: "#000" })`*, `theme.reset()`* | The names are those of the variables of a [theme](https://github.com/Angelydapeely56/Mystify/blob/main/docs/themes.md#variables), such as `--bg-top`. Sizes work as well: `{ buttonRadius: "6px" }`. |
-| `Mystify.theme.readable(color, on)`, `shade`, `mix`, `hsl`, `contrast`* | Help with colors. The [themes page](https://github.com/Angelydapeely56/Mystify/blob/main/docs/themes.md#scripts) explains them. |
+| `Nixtify.theme.set({ accent: "#ff8800", bgTop: "#000" })`*, `theme.reset()`* | The names are those of the variables of a [theme](https://github.com/Angelydapeely56/Nixtify/blob/main/docs/themes.md#variables), such as `--bg-top`. Sizes work as well: `{ buttonRadius: "6px" }`. |
+| `Nixtify.theme.readable(color, on)`, `shade`, `mix`, `hsl`, `contrast`* | Help with colors. The [themes page](https://github.com/Angelydapeely56/Nixtify/blob/main/docs/themes.md#scripts) explains them. |
 | `fetch(url, { method, headers, body, signal })`, `CosmosAsync.get(url)` | Needs `// @permission network`. |
 | `URL`, `URLSearchParams`, `AbortController`, `structuredClone`, `DOMException`, `atob`/`btoa`, `setTimeout`, `setInterval`, `console`, `Promise`, `async`/`await` | |
 
@@ -92,6 +94,6 @@ Icons go by name: `Heart`, `Star`, `Clock`, `Pin`, `Music`, `Queue`, `Palette`, 
 An extension runs on its own, apart from the app and from other extensions. It cannot read files,
 start programs or see your Spotify login token. It reaches the internet only with `network`
 permission, only over `https://`, and never your local network. It reads or edits your Spotify
-library/playlists only with `library`/`playlists` permissions through Mystify's native bridge. It
+library/playlists only with `library`/`playlists` permissions through Nixtify's native bridge. It
 may use 128 MB of memory and 8 MB of storage, and one that is busy for more than two seconds at a
 time is stopped. The menu of the player has room for the first ten buttons.
