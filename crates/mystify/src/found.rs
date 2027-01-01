@@ -4,11 +4,13 @@ use pages::track_matches_filter;
 use std::rc::Rc;
 
 /// Playback contexts of a search, followed by the list, a question mark and the words.
-const CONTEXT: &str = "mystify:found:";
+const CONTEXT: &str = "nixtify:found:";
+/// Previous releases used this scheme; keep resolving it for saved history and queues.
+const LEGACY_CONTEXT: &str = "mystify:found:";
 
 /// The list that a playback context was found in, or the context itself.
 pub fn list_of(context: &str) -> &str {
-    context.strip_prefix(CONTEXT).map_or(context, |found| found.split('?').next().unwrap_or(found))
+    context.strip_prefix(CONTEXT).or_else(|| context.strip_prefix(LEGACY_CONTEXT)).map_or(context, |found| found.split('?').next().unwrap_or(found))
 }
 
 impl Desk {
@@ -41,6 +43,7 @@ fn a_search_leads_back_to_its_list() {
     let playlist = "spotify:playlist:37i9dQZF1DXcBWIGoYBM5M";
     assert_eq!(list_of(playlist), playlist);
     assert_eq!(list_of(&format!("{CONTEXT}{playlist}?why? spotify:track:x")), playlist);
+    assert_eq!(list_of(&format!("{LEGACY_CONTEXT}{playlist}?why? spotify:track:x")), playlist);
     assert_eq!(Route::link(&format!("{CONTEXT}{playlist}?rain")), Some(Route::item(playlist)));
     assert_eq!(Route::link(&format!("{CONTEXT}{}sad?rain", moods::CONTEXT)), Some(Route::item(LIKED)));
 }
