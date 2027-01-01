@@ -13,7 +13,7 @@ fn chosen(w: &mut Walk) -> (String, Option<Skin>) {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_theme_is_picked_and_copied() {
     let mut w = Walk::playing(NORMAL).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Glass);
@@ -63,7 +63,7 @@ async fn a_theme_is_picked_and_copied() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn every_theme_of_the_gallery() {
     let mut w = Walk::playing(NORMAL).await;
     for theme in themes::shipped() {
@@ -76,7 +76,7 @@ async fn every_theme_of_the_gallery() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn the_background_moves_while_a_song_plays() {
     let mut w = Walk::playing(NORMAL).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Glass);
@@ -113,7 +113,7 @@ async fn the_background_moves_while_a_song_plays() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn parts_are_where_the_theme_puts_them() {
     let mut w = Walk::playing(NORMAL).await;
     w.app.0.set_skin(&mut w.host.ctx, Skin::Spotify);
@@ -140,7 +140,7 @@ async fn parts_are_where_the_theme_puts_them() {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn scripts_bring_themes_to_life() {
     let mut w = Walk::playing(NORMAL).await;
     play_sound(&mut w, "water").await;
@@ -208,7 +208,7 @@ async fn scripts_bring_themes_to_life() {
     w.save("script-over");
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_script_only_changes_the_look() {
     let mut w = Walk::playing(NORMAL).await;
     play_sound(&mut w, "water").await;
@@ -235,7 +235,7 @@ async fn a_script_only_changes_the_look() {
     assert_eq!((accent_color(), w.desk().extensions.error(&format!("theme-{id}"))), (Color::hex(0x0000ff), None));
 }
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_light_theme_reads_everywhere() {
     let mut w = Walk::playing(NORMAL).await;
     play_sound(&mut w, "water").await;
