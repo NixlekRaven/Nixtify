@@ -1,11 +1,11 @@
 [Desktop Entry]
 Type=Application
-Name=Mystify
+Name=Nixtify
 GenericName=Music Player
 Comment=Listen to Spotify
-Exec=Mystify
-Icon=mystify
+Exec=Nixtify
+Icon=nixtify
 Terminal=false
 Categories=AudioVideo;Audio;Music;Player;
 Keywords=spotify;music;player;
-StartupWMClass=mystify
+StartupWMClass=nixtify
