@@ -4,16 +4,15 @@
 // @category Playback
 // @permission none
 // @version 1.0
-// @author Mystify
 
-Mystify.settings.define([
+Nixtify.settings.define([
     { id: "seconds", type: "number", label: "Shortest song, in seconds", min: 10, max: 180, step: 10, default: 60 },
 ]);
 
-Mystify.Player.addEventListener("songchange", () => {
-    const song = Mystify.Player.data?.item;
-    const length = Mystify.Player.getDuration();
-    if (!song || !length || length >= Mystify.settings.get("seconds") * 1000) return;
-    Mystify.Player.next();
-    Mystify.showNotification(`Skipped ${song.name}`);
+Nixtify.Player.addEventListener("songchange", () => {
+    const song = Nixtify.Player.data?.item;
+    const length = Nixtify.Player.getDuration();
+    if (!song || !length || length >= Nixtify.settings.get("seconds") * 1000) return;
+    Nixtify.Player.next();
+    Nixtify.showNotification(`Skipped ${song.name}`);
 });
