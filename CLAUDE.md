@@ -1,21 +1,17 @@
-# Mystify
+# Nixtify
 
-A native Spotify client in Rust, with its own interface and no web page inside. `LICENSE` and the
-`NOTICE.md` files name whose work it builds on; those lines have to stay.
+A native music desktop application built with Rust. The project is maintained independently
+under the Nixtify name. Required third-party license and attribution notices must remain intact.
 
 ## Releases
 
-Only make a release when the owner asks for one. Merging, finishing a feature or raising a version
-is not a reason. When they ask:
+Only make a release when the owner explicitly asks. Do not merge, publish, tag, or create a release
+as an assumed next step.
 
-1. Raise `version` in `Cargo.toml` and let cargo update `Cargo.lock`. New features raise the middle
-   number, fixes the last one.
-2. Rewrite `RELEASE_NOTES.md` for this version, in plain words for listeners. The first line is
-   `# Mystify <version>`. Under `## What’s new` goes a list; the first three points of the file also
-   show up in the app after an update, so keep those short. Then, under `## Downloads`, the
-   downloads: `Mystify-<version>-Setup.exe` is the installer, `Mystify-<version>-Portable.exe` runs
-   without installing.
-3. Get that into `main`.
-4. Run the `Release` workflow on `main`. It tests, builds the Windows installer, and publishes the
-   release with its tag, checksums and list of changes.
-5. Look at the finished release, then give the owner its link.
+When a release is explicitly approved:
+
+1. Update the workspace version in `Cargo.toml` and regenerate `Cargo.lock` with Cargo.
+2. Update `RELEASE_NOTES.md`; its first line must be `# Nixtify <version>`.
+3. Keep installer and release asset names consistent with the Nixtify product name.
+4. Run the Release workflow only from `main`, after the owner approves the release.
+5. Verify the published assets and checksums before reporting completion.
