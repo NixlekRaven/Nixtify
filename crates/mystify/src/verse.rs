@@ -879,7 +879,7 @@ fn render_lyric_progress() {
     let mut host = rust_glass::headless::Headless::new(472, 340, 1.).unwrap();
     host.settle(&mut Demo, 0.5);
     let frame = host.pixels();
-    if let Some(path) = std::env::var_os("MYSTIFY_TEST_PREVIEW") {
+    if let Some(path) = std::env::var_os("NIXTIFY_TEST_PREVIEW").or_else(|| std::env::var_os("MYSTIFY_TEST_PREVIEW")) {
         image::save_buffer(path, &frame, 472, 340, image::ColorType::Rgba8).unwrap();
     }
     let light = |y: usize| {

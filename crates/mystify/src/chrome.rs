@@ -496,7 +496,7 @@ pub fn strip(ctx: &mut Context, maximized: bool, native: bool) -> Option<Action>
     text(
         &mut ui,
         rect(24., 7., 100., 26.),
-        "Mystify",
+        "Nixtify",
         13.,
         Weight::Bold,
         text_color(),
@@ -779,7 +779,7 @@ mod tests {
     #[test]
     #[ignore = "renders the window controls on a GPU"]
     fn control_shots() {
-        let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS").map(PathBuf::from) else {
+        let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")).map(PathBuf::from) else {
             return;
         };
         let mut host = Headless::new(1520, 240, 2.).unwrap();

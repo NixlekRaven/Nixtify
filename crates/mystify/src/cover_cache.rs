@@ -20,11 +20,10 @@ pub fn prune_now() {
 }
 
 fn cache_root() -> PathBuf {
-    if let Ok(p) = std::env::var("MYSTIFY_CACHE") {
-        PathBuf::from(p)
-    } else {
-        mystify_core::user_data::data_dir().join("cache")
-    }
+    std::env::var_os("NIXTIFY_CACHE")
+        .or_else(|| std::env::var_os("MYSTIFY_CACHE"))
+        .map(PathBuf::from)
+        .unwrap_or_else(|| mystify_core::user_data::data_dir().join("cache"))
 }
 
 pub fn dir() -> PathBuf {
@@ -157,7 +156,7 @@ mod tests {
     #[test]
     fn disk_cache_roundtrip_and_clear() {
         let dir = std::env::temp_dir().join(format!(
-            "mystify-cover-cache-{}-{}",
+            "nixtify-cover-cache-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
