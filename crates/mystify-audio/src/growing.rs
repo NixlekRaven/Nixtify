@@ -283,7 +283,7 @@ mod tests {
 
     fn temp_file() -> File {
         let path = std::env::temp_dir().join(format!(
-            "mystify-growing-{}-{:?}",
+            "nixtify-growing-{}-{:?}",
             std::process::id(),
             std::thread::current().id()
         ));
