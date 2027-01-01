@@ -454,20 +454,20 @@ impl Desk {
                     }
                     setting_hint(
                         ui,
-                        tr("Choose which monitor Mystify opens on, or remember the last window position."),
+                        tr("Choose which monitor Nixtify opens on, or remember the last window position."),
                     );
                 }
                 let minimize = this.extra.close_behavior == CloseBehavior::MinimizeToTray;
-                if this.setting_switch(ui, tr("Close button should minimize the Mystify window"), minimize) {
+                if this.setting_switch(ui, tr("Close button should minimize the Nixtify window"), minimize) {
                     this.extra.close_behavior = if minimize { CloseBehavior::Quit } else { CloseBehavior::MinimizeToTray };
                     this.save();
                 }
                 setting_hint(
                     ui,
                     match (tray::enabled(), minimize) {
-                        (false, _) => tr("This desktop has no tray, so closing the window quits Mystify."),
-                        (true, true) => tr("Mystify keeps playing and waits in the tray."),
-                        (true, false) => tr("Closing the window quits Mystify."),
+                        (false, _) => tr("This desktop has no tray, so closing the window quits Nixtify."),
+                        (true, true) => tr("Nixtify keeps playing and waits in the tray."),
+                        (true, false) => tr("Closing the window quits Nixtify."),
                     },
                 );
                 #[cfg(target_os = "macos")]
@@ -655,7 +655,7 @@ impl Desk {
                     let r = ui.in_rect("discord-app-id", b, |ui| {
                         ui.add(
                             TextEdit::new(&mut this.extra.discord_app_id)
-                                .hint(tr("Default (Mystify)"))
+                                .hint(tr("Default (Nixtify)"))
                                 .width(b.width()),
                         )
                     });
@@ -666,7 +666,7 @@ impl Desk {
                     }
                     setting_hint(
                         ui,
-                        tr("Leave blank to use Mystify’s built-in Discord app, or enter a custom Application ID."),
+                        tr("Leave blank to use Nixtify’s built-in Discord app, or enter a custom Application ID."),
                     );
                 }
             },
@@ -689,7 +689,7 @@ impl Desk {
                     setting_hint(ui, tr(&this.connect.status()));
                     setting_hint(
                         ui,
-                        tr("Open Spotify on your phone, tap the devices button and choose this computer to control Mystify from anywhere."),
+                        tr("Open Spotify on your phone, tap the devices button and choose this computer to control Nixtify from anywhere."),
                     );
                 }
                 if this.setting_switch(ui, tr("Private session"), this.extra.private_session) {
@@ -826,7 +826,7 @@ impl Desk {
                     ui,
                     match this.extra.graphics {
                         Graphics::Off => tr("Solid panels and reduced motion. No glass effects."),
-                        _ if css::spotify() => tr("Switch to Liquid Glass to see reflections. The Mystify layout stays flat."),
+                        _ if css::spotify() => tr("Switch to Liquid Glass to see reflections. The Nixtify layout stays flat."),
                         _ if this.extra.eco => tr("Energy saver overrides glass quality while it is on."),
                         Graphics::Maximum => tr("Full reflections, refraction and soft glass shadows."),
                         Graphics::Medium => tr("Lighter reflections and blur without glass shadows."),
@@ -1289,11 +1289,11 @@ impl Desk {
         self.settings_card(
             ui,
             "about",
-            tr("About Mystify"),
+            tr("About Nixtify"),
             tr("Version, licenses, and diagnostics"),
             |this, ui| {
                 let about = tf(
-                    "Mystify {version} is an unofficial Spotify client. Mystify is not affiliated with, endorsed by, or sponsored by Spotify AB.",
+                    "Nixtify {version} is an unofficial Spotify client. Nixtify is not affiliated with, endorsed by, or sponsored by Spotify AB.",
                     &[("version", updater::CURRENT_VERSION)],
                 );
                 setting_hint(ui, &about);
@@ -1303,9 +1303,9 @@ impl Desk {
                         para(ui, tr("Spotify’s terms apply when you use its service. For information about how Spotify handles your data, see its privacy policy."));
                         ui.hyperlink(tr("Spotify Terms of Use"), "https://www.spotify.com/legal/end-user-agreement/");
                         ui.hyperlink(tr("Spotify Privacy Policy"), "https://www.spotify.com/legal/privacy-policy/");
-                        para(ui, tr("Mystify’s source code is available under the MIT License and comes without warranty. Some bundled resources have separate terms."));
-                        ui.hyperlink(tr("PlayPlay resource credits"), "https://github.com/Angelydapeely56/Mystify/blob/main/crates/mystify-core/src/playplay/data/NOTICE.md");
-                        ui.hyperlink(tr("Lyrics dictionary licenses"), "https://github.com/Angelydapeely56/Mystify/blob/main/crates/mystify-core/src/readings/data/NOTICE.md");
+                        para(ui, tr("Nixtify’s source code is available under the MIT License and comes without warranty. Some bundled resources have separate terms."));
+                        ui.hyperlink(tr("PlayPlay resource credits"), "https://github.com/Angelydapeely56/Nixtify/blob/main/crates/mystify-core/src/playplay/data/NOTICE.md");
+                        ui.hyperlink(tr("Lyrics dictionary licenses"), "https://github.com/Angelydapeely56/Nixtify/blob/main/crates/mystify-core/src/readings/data/NOTICE.md");
                         if this.fold(ui, "mit-license", tr("View MIT license"), "") {
                             this.fold_body(ui, |_this, ui| {
                                 for paragraph in include_str!("../../../LICENSE").replace("\r\n", "\n").trim().split("\n\n") {
@@ -1345,7 +1345,7 @@ impl Desk {
             ui,
             "updates",
             tr("Updates"),
-            tr("Check for newer Mystify releases"),
+            tr("Check for newer Nixtify releases"),
             |this, ui| {
                 let checking = this.updater.checking();
                 let a = row(ui, 36.);
@@ -1426,13 +1426,13 @@ impl Desk {
                 on
             }
         };
-        if self.setting_switch(ui, tr("Open Spotify links in Mystify"), on) {
+        if self.setting_switch(ui, tr("Open Spotify links in Nixtify"), on) {
             if crate::links::offer(!on).is_err() {
                 ui.ctx.toast(Some(Icon::Warning), tr("Couldn’t change Windows settings."));
             }
             self.links = None;
         }
-        setting_hint(ui, tr("Windows then asks which app opens links from Discord, browsers, and other apps. Choose Mystify."));
+        setting_hint(ui, tr("Windows then asks which app opens links from Discord, browsers, and other apps. Choose Nixtify."));
     }
 
     #[cfg(windows)]
@@ -1440,7 +1440,7 @@ impl Desk {
         use crate::autostart::Mode;
         let modes = [Mode::Off, Mode::Normal, Mode::Minimized];
         let labels = [tr("No"), tr("Yes"), tr("Minimized")];
-        let b = self.setting_with(ui, tr("Launch Mystify on Windows startup"), 158.);
+        let b = self.setting_with(ui, tr("Launch Nixtify on Windows startup"), 158.);
         // Refresh external changes without querying the registry every frame.
         let current = match self.startup {
             Some((at, mode)) if at.elapsed() < Duration::from_secs(1) => mode,
