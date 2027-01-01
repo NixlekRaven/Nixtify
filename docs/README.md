@@ -12,9 +12,9 @@ Nixtify can be extended, restyled, or modified at three levels depending on what
 
 | Platform | App data folder (`<data_dir>`) |
 | --- | --- |
-| Windows | `%LOCALAPPDATA%\mystify` |
-| Linux | `~/.local/share/mystify` (or `$XDG_DATA_HOME/mystify`) |
-| macOS | `~/Library/Application Support/mystify` |
+| Windows | `%LOCALAPPDATA%\nixtify` |
+| Linux | `~/.local/share/nixtify` (or `$XDG_DATA_HOME/nixtify`) |
+| macOS | `~/Library/Application Support/nixtify` |
 
 Inside `<data_dir>`:
 
@@ -41,4 +41,4 @@ All of these can be built today with the sandboxed JavaScript API:
 | Create a playlist seeded from the current track | `Nixtify.playlists.create`, `Nixtify.playlists.add` (`playlists`) |
 | Scrobble or sync playback to a webhook/service | `fetch`, `songchange` (`network`) |
 
-Extensions cannot add full custom pages, play separate audio streams, read arbitrary local files, or access your Spotify credentials. If your idea needs a new native capability, open a feature request on [GitHub Issues](https://github.com/Angelydapeely56/Nixtify/issues).
+Extensions cannot add full custom pages, play separate audio streams, read arbitrary local files, or access your Spotify credentials. If your idea needs a new native capability, open a feature request on [GitHub Issues](https://github.com/NixlekRaven/Nixtify/issues).
