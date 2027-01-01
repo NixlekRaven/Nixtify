@@ -5,7 +5,6 @@
 // @category Playback, Filter
 // @example Automatic filtering: Turn this extension on before playing a shared queue, party mix, or radio station to keep playback clean.
 // @version 1.0
-// @author Mystify
 
 (function SkipExplicit() {
     const check = () => {
