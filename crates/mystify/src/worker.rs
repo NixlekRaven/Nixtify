@@ -1586,7 +1586,7 @@ impl Jobs {
                         && parsed.wallpaper.is_none()
                         && parsed.schemes.is_empty()
                     {
-                        return Err("That file does not look like a Mystify theme.".into());
+                        return Err("That file does not look like a Nixtify theme.".into());
                     }
                     extensions::write_downloaded_file(
                         &url,
@@ -1820,8 +1820,8 @@ fn save_artwork(folder: &std::path::Path, name: &str, ext: &str, bytes: &[u8]) -
 
 #[tokio::test]
 async fn artwork_download_preserves_the_largest_local_file_and_existing_downloads() {
-    let dir = std::env::temp_dir().join(format!("mystify-art-{}", uuid::Uuid::new_v4()));
-    let data = include_bytes!("../../../assets/icon-64.png");
+    let dir = std::env::temp_dir().join(format!("nixtify-art-{}", uuid::Uuid::new_v4()));
+    let data = include_bytes!("../../../assets/nixtify-icon-64.png");
     let source = |name: &str, width| ImageSource {
         url: format!("mystify-import-art:{}", dir.join(name).display()), width: Some(width), height: None,
     };

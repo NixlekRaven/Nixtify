@@ -174,7 +174,7 @@ fn find_spotify_token(lower: &str) -> Option<usize> {
 
 /// Directory holding `session.log`, `debug.log`, `last-crash.log`, and rotated crash reports.
 pub fn logs_dir() -> PathBuf {
-    nixtify_core::user_data::data_dir().join("logs")
+    mystify_core::user_data::data_dir().join("logs")
 }
 
 /// Returns true only when `text` is a genuine Nixtify crash report (not a corrupted CSS template

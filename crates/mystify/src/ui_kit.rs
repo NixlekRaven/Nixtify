@@ -132,7 +132,7 @@ fn logo(ctx: &mut Context) -> ImageId {
     if let Some(image) = ctx.get::<Option<ImageId>>(id) {
         return image;
     }
-    let img = image::load_from_memory(include_bytes!("../../../assets/logo-256.png")).expect("the logo of the app").into_rgba8();
+    let img = image::load_from_memory(include_bytes!("../../../assets/nixtify-logo-256.png")).expect("the logo of the app").into_rgba8();
     let image = ctx.add_image(img.width(), img.height(), img.into_raw());
     ctx.set(id, Some(image));
     image

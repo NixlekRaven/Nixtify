@@ -14,7 +14,7 @@ impl App for Demo {
 fn login_screens() {
     let mut host = Headless::new(760, 540, 1.).unwrap();
     host.ctx.theme.dark = true;
-    let mut app = Mystify {
+    let mut app = Nixtify {
         #[cfg(windows)]
         start_minimized: false,
         window: None,
@@ -41,7 +41,7 @@ fn login_screens() {
         idle_trimmed: false,
     };
     let save = |h: &Headless, name: &str| {
-        if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+        if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
             image::RgbaImage::from_raw(760, 540, h.pixels())
                 .unwrap().save(PathBuf::from(dir).join(name)).unwrap();
         }
@@ -69,12 +69,12 @@ fn login_screens() {
             app.auth = Auth::Checking;
             app.login_since = None;
             let save = |host: &Headless, name: &str| {
-                if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+                if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
                     image::RgbaImage::from_raw(w, h, host.pixels())
                         .unwrap().save(PathBuf::from(dir).join(format!("proxy-{tag}-{language:?}-{name}.png"))).unwrap();
                 }
             };
-            let press = |host: &mut Headless, app: &mut Mystify, label: &str| {
+            let press = |host: &mut Headless, app: &mut Nixtify, label: &str| {
                 let at = host.ctx.access_nodes().iter().rev().find(|n| n.label == label).unwrap_or_else(|| panic!("no widget named {label:?}")).rect.center();
                 for e in [E::PointerMoved(at), E::PointerDown, E::PointerUp] {
                     host.step(app, 0.04, &[e]);
@@ -128,7 +128,7 @@ async fn live_home_news() {
     }
     assert!(app.0.pages.contains_key(&Route::home()));
     host.settle(&mut app, 0.8);
-    if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+    if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
         let frame = image::RgbaImage::from_raw(1100, 760, host.pixels()).unwrap();
         image::imageops::crop_imm(&frame, 260, 145, 580, 470)
             .to_image().save(PathBuf::from(dir).join("home-news.png")).unwrap();
@@ -192,7 +192,7 @@ async fn live_profile_and_sign_out_dialog() {
     };
     let dj = app.0.dj.anchor.center();
     open(&mut host, &mut app);
-    if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+    if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
         let frame = image::RgbaImage::from_raw(1100, 760, host.pixels()).unwrap();
         image::imageops::crop_imm(&frame, 230, 180, 640, 400)
             .to_image().save(PathBuf::from(&dir).join("sign-out.png")).unwrap();
@@ -205,7 +205,7 @@ async fn live_profile_and_sign_out_dialog() {
     assert!(app.0.v.menu_exit.is_some());
     host.step(&mut app, 0.085, &[]);
     assert!(app.0.v.menu.is_some());
-    if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+    if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
         let frame = image::RgbaImage::from_raw(1100, 760, host.pixels()).unwrap();
         image::imageops::crop_imm(&frame, 230, 180, 640, 400)
             .to_image().save(PathBuf::from(dir).join("sign-out-closing.png")).unwrap();
@@ -674,7 +674,7 @@ async fn live_search_scroll() {
     desk.v.search_filter = 3;
     let mut app = Demo(desk, glow(&mut host.ctx));
     let save = |h: &Headless, name: &str| {
-        if let Some(dir) = std::env::var_os("MYSTIFY_SETUP_SHOTS") {
+        if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
             image::RgbaImage::from_raw(1400, 900, h.pixels())
                 .unwrap().save(PathBuf::from(dir).join(name)).unwrap();
         }

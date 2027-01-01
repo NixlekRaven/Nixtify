@@ -631,7 +631,7 @@ pub fn controls(ctx: &mut Context, w: &Window) {
 
 /// The icon of the window and the tray.
 pub fn app_icon() -> rust_glass::WindowIcon {
-    let img = image::load_from_memory(include_bytes!("../../../assets/icon-64.png")).expect("the icon of the app").into_rgba8();
+    let img = image::load_from_memory(include_bytes!("../../../assets/nixtify-icon-64.png")).expect("the icon of the app").into_rgba8();
     let (width, height) = img.dimensions();
     rust_glass::WindowIcon { width, height, rgba: img.into_raw() }
 }
