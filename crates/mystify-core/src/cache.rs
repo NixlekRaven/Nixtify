@@ -21,13 +21,19 @@ pub struct AudioCache {
 
 impl AudioCache {
     /// Default cache directory: `%LOCALAPPDATA%\nixtify\cache\audio`
-    /// (or `$MYSTIFY_CACHE/audio` when set).
+    /// (or `$NIXTIFY_CACHE/audio`; the legacy `$MYSTIFY_CACHE` is still accepted).
     pub fn default_dir() -> Self {
-        let base = if let Ok(p) = std::env::var("MYSTIFY_CACHE") {
-            PathBuf::from(p)
-        } else {
+        let base = std::env::var_os("NIXTIFY_CACHE")
+            .or_else(|| std::env::var_os("MYSTIFY_CACHE"))
+            .map(PathBuf::from)
+            .unwrap_or_else(|| crate::user_data::data_dir().join("cache"));
+        /* legacy cache environment variable remains supported */
+        let base = if base.as_os_str().is_empty() {
             crate::user_data::data_dir().join("cache")
-        };
+        } else { base };
+        /*
+            crate::user_data::data_dir().join("cache")
+        }; */
         Self {
             dir: base.join("audio"),
             max_bytes: Arc::new(AtomicU64::new(DEFAULT_MAX_BYTES)),
