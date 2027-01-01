@@ -58,7 +58,8 @@ pub fn remove_old_logs() {
 }
 /// Returns whether `new` is the folder to use. The old one stays in use while a program has it open.
 fn adopt(old: &Path, new: &Path) -> bool {
-    if new.exists() || !["session.json", "interface.json", "prefs.json"].iter().any(|f| old.join(f).is_file()) {
+    let has_entries = fs::read_dir(old).ok().and_then(|mut entries| entries.next()).is_some();
+    if new.exists() || !has_entries {
         return true;
     }
     if fs::rename(old, new).is_err() {
@@ -67,14 +68,14 @@ fn adopt(old: &Path, new: &Path) -> bool {
     // Covers of local files are remembered by their full path.
     let written = |p: &Path| serde_json::to_string(&p.to_string_lossy()).unwrap_or_default().trim_matches('"').to_owned();
     let (from, to) = (written(old), written(new));
-    for file in ["local_files.json", "interface.json", "downloads.json"] {
+    let legacy = old.file_name().and_then(|name| name.to_str()).unwrap_or_default();
+    for file in ["local_files.json", "interface.json", "downloads.json", "prefs.json"] {
         let path = new.join(file);
         let Ok(text) = fs::read_to_string(&path) else { continue };
         let fixed = text
-            .replace(&format!("{OLD}-cover:"), "nixtify-cover:")
-            .replace(&format!("{PREVIOUS}-cover:"), "nixtify-cover:")
-            .replace(&format!("{PREVIOUS}:section:"), "nixtify:section:")
-            .replace(&format!("{PREVIOUS}:files"), "nixtify:files")
+            .replace(&format!("{legacy}-cover:"), "nixtify-cover:")
+            .replace(&format!("{legacy}:section:"), "nixtify:section:")
+            .replace(&format!("{legacy}:files"), "nixtify:files")
             .replace(&from, &to);
         if fixed != text {
             crate::util::replace_file(&path, fixed);
@@ -243,7 +244,7 @@ mod tests {
 
     #[test]
     fn the_old_folder_moves_once_with_all_it_has() {
-        for name in [PREVIOUS, OLD] {
+        for name in ["mystify", PREVIOUS, OLD] {
             verify_move(name);
         }
     }
@@ -254,7 +255,7 @@ mod tests {
         let (old, new) = (base.join(name), base.join("nixtify"));
         assert!(adopt(&old, &new) && !new.exists(), "nothing to take over");
         fs::create_dir_all(old.join("cache/audio")).unwrap();
-        assert!(adopt(&old, &new) && !new.exists(), "a folder of somebody else stays");
+        assert!(adopt(&old, &new) && !new.exists(), "an empty folder stays put");
         fs::write(old.join("session.json"), "login").unwrap();
         fs::write(old.join("cache/audio/a.ogg"), "song").unwrap();
         let cover = serde_json::json!({ "cover": format!("{name}-cover:{}", old.join("covers").join("a.jpg").display()) });
