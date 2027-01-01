@@ -16,10 +16,10 @@ fn sounding(d: &Desk) -> Option<&str> {
 }
 
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "needs MYSTIFY_FIXTURE and a GPU"]
+#[ignore = "needs NIXTIFY_FIXTURE and a GPU"]
 async fn a_round_of_quick_discover() {
     let mut w = Walk::new(NORMAL).await;
-    let folder = std::env::var("MYSTIFY_FIXTURE").expect("a folder");
+    let folder = fixture::dir().expect("a folder").to_string_lossy().into_owned();
     let sound = std::fs::read(std::path::Path::new(&folder).join("sound.ogg")).expect("a song of five minutes to play");
     let cache = AudioCache::default_dir();
     let new = fixture::all_tracks().into_iter().filter(|t| !w.app.0.saved(&t.uri) || t.title == "Long Way Down to Water");
