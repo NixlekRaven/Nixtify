@@ -1,6 +1,6 @@
 // @name Animated Covers
-// @description Plays Apple Music animated album covers via Mystify's cover video hook.
-// @about Fetches matching square animated album covers, resolves the H.264 MP4 stream for your chosen quality, caches direct Apple CDN links locally to reduce network requests, and applies them with Mystify.player.setCoverVideo().
+// @description Plays Apple Music animated album covers via Nixtify's cover video hook.
+// @about Fetches matching square animated album covers, resolves the H.264 MP4 stream for your chosen quality, caches direct Apple CDN links locally to reduce network requests, and applies them with Nixtify.player.setCoverVideo().
 // @icon Sparkles
 // @category Appearance, Playback
 // @example Toggle quickly: Use "Animated cover" in the player menu (...) or configure quality in Settings -> Extensions.
@@ -10,7 +10,7 @@
 
 (function AnimatedCovers() {
     const { Player, LocalStorage, Playbar, showNotification } = Spicetify;
-    const { settings, player } = Mystify;
+    const { settings, player } = Nixtify;
 
     const API_URL = "https://artwork.m8tec.top/api/v1/artwork/search";
     const CACHE_KEY = "animated-covers:cache:v1";
