@@ -104,7 +104,7 @@ fn play(start: usize) -> (Player, Vec<Track>) {
             std::env::set_var(name, &dir);
         }
         std::env::set_var("SPOTIFY_ACCESS_TOKEN", "none");
-        std::env::set_var("MYSTIFY_FIXTURE", &dir);
+        std::env::set_var("NIXTIFY_FIXTURE", &dir);
         std::fs::create_dir_all(&dir).unwrap();
         let files: Vec<_> = ["a", "b", "c", "d"].map(|title| {
             let path = dir.join(format!("{title}.wav"));
