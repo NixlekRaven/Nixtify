@@ -1,6 +1,6 @@
 //! An offline catalog: invented artists, plus data that is broken on purpose.
 //!
-//! Active only while `MYSTIFY_FIXTURE` names a folder with `art/*.jpg` in it, so a `lab`
+//! Active only while `NIXTIFY_FIXTURE` names a folder with `art/*.jpg` in it, so a `lab`
 //! build without the variable still talks to Spotify. Paste one of the `BAD_*` links into
 //! search to open a failing, endless, empty, malformed or very long page.
 use super::*;
@@ -72,7 +72,7 @@ const LYRICS: &[&str] = &[
 ];
 
 fn dir() -> Option<PathBuf> {
-    std::env::var_os("MYSTIFY_FIXTURE").map(PathBuf::from)
+    std::env::var_os("NIXTIFY_FIXTURE").or_else(|| std::env::var_os("MYSTIFY_FIXTURE")).map(PathBuf::from)
 }
 pub fn active() -> bool {
     dir().is_some()
@@ -344,7 +344,7 @@ fn words(uri: &str) -> Page {
         lyrics::LyricLine { start_ms, words: w.to_string(), syllables, ..Default::default() }
     };
     let lines = LYRICS.iter().enumerate().map(line).collect();
-    Page::Lyrics(lyrics::Lyrics { sync_type: if timed { "LINE_SYNCED" } else { "UNSYNCED" }.into(), lines, provider_display_name: Some("Mystify fixtures".into()), ..Default::default() })
+    Page::Lyrics(lyrics::Lyrics { sync_type: if timed { "LINE_SYNCED" } else { "UNSYNCED" }.into(), lines, provider_display_name: Some("Nixtify fixtures".into()), ..Default::default() })
 }
 fn build(r: &Route) -> Option<Page> {
     let item = |u: &str| -> Option<Page> {
