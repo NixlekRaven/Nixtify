@@ -79,6 +79,11 @@ fn the_player_is_there_from_the_first_line() {
     assert_eq!(b.said(), "true", "it goes on by itself");
 }
 #[test]
+fn nixtify_and_legacy_extension_names_share_one_api() {
+    let b = start("alert(Nixtify === Mystify && Nixtify.playNext === Mystify.playNext && Nixtify.settings === Mystify.settings)");
+    assert_eq!(b.said(), "true");
+}
+#[test]
 fn commands_reach_the_player() {
     let b = start("const p = Spicetify.Player; p.next(); p.seek(0.5); p.seek(3000); p.setVolume(4); p.toggleMute(); p.setRepeat(2); p.setHeart(false); p.playUri('spotify:track:x')");
     assert_eq!(b.next(), Call::Next);
