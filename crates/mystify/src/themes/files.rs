@@ -188,7 +188,7 @@ impl Theme {
 const STARTER: &str = r#"
 <script>
 // This runs while the theme is chosen. README.md in this folder explains what you can use.
-const { theme, Player } = Mystify;
+const { theme, Player } = Nixtify;
 
 function paint() {
     const cover = Player.data?.item?.color;
@@ -292,7 +292,7 @@ impl Library {
     pub fn find(&self, id: &str) -> Option<&Theme> {
         self.own(id).or_else(|| gallery::find(id))
     }
-    /// The layout that comes with a theme. Those of the listener are for the Mystify layout.
+    /// The layout that comes with a theme. Those of the listener are for the Nixtify layout.
     pub fn layout(&self, id: &str) -> Option<Skin> {
         if self.own(id).is_some() { Some(Skin::Spotify) } else { self.find(id)?.layout }
     }
@@ -452,7 +452,7 @@ impl Desk {
                 self.set_theme(ctx, &id);
                 ctx.toast(Some(Icon::Check), tr("Theme added"))
             }
-            None => ctx.toast(Some(Icon::Warning), tr("This file has no Mystify theme in it")),
+            None => ctx.toast(Some(Icon::Warning), tr("This file has no Nixtify theme in it")),
         }
     }
     /// Adds a theme that was pasted as text. Returns whether `text` is one.
