@@ -259,13 +259,22 @@ mod tests {
         fs::create_dir_all(old.join("cache/audio")).unwrap();
         fs::write(old.join("session.json"), "login").unwrap();
         fs::write(old.join("cache/audio/a.ogg"), "song").unwrap();
-        let cover = serde_json::json!({ "cover": format!("{name}-cover:{}", old.join("covers").join("a.jpg").display()) });
+        let cover = serde_json::json!({
+            "cover": format!("{name}-cover:{}", old.join("covers").join("a.jpg").display()),
+            "section": format!("{name}:section:new-releases"),
+            "files": format!("{name}:files"),
+        });
         fs::write(old.join("local_files.json"), cover.to_string()).unwrap();
+        fs::write(old.join("prefs.json"), serde_json::json!({ "last_context_uri": format!("{name}:files") }).to_string()).unwrap();
         assert!(adopt(&old, &new) && !old.exists());
         assert_eq!(fs::read_to_string(new.join("session.json")).unwrap(), "login");
         assert_eq!(fs::read_to_string(new.join("cache/audio/a.ogg")).unwrap(), "song");
         let cover: serde_json::Value = serde_json::from_slice(&fs::read(new.join("local_files.json")).unwrap()).unwrap();
         assert_eq!(cover["cover"], format!("nixtify-cover:{}", new.join("covers").join("a.jpg").display()));
+        assert_eq!(cover["section"], "nixtify:section:new-releases");
+        assert_eq!(cover["files"], "nixtify:files");
+        let prefs: serde_json::Value = serde_json::from_slice(&fs::read(new.join("prefs.json")).unwrap()).unwrap();
+        assert_eq!(prefs["last_context_uri"], "nixtify:files");
         // A later one is not touched, and does not replace anything.
         fs::create_dir_all(&old).unwrap();
         fs::write(old.join("session.json"), "other").unwrap();
