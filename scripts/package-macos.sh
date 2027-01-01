@@ -22,7 +22,7 @@ case "$archs" in *" "*) archs=universal ;; esac
 icons=$(mktemp -d)/Nixtify.iconset
 mkdir "$icons"
 for size in 16 32 128 256; do
-    sips -z $size $size "$root/assets/logo-256.png" --out "$icons/icon_${size}x$size.png" >/dev/null
+    sips -z $size $size "$root/assets/nixtify-logo.png" --out "$icons/icon_${size}x$size.png" >/dev/null
 done
 cp "$icons/icon_32x32.png" "$icons/icon_16x16@2x.png"
 cp "$icons/icon_256x256.png" "$icons/icon_128x128@2x.png"
