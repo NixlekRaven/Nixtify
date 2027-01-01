@@ -317,14 +317,14 @@ fn remove_installed() -> Result<()> {
     // data, and remove only our renamed image and its now-empty directory.
     let cleanup = Command::new(helper)
         .args(["-NoProfile", "-NonInteractive", "-Command", r#"
-            Wait-Process -Id $env:MYSTIFY_PARENT -ErrorAction SilentlyContinue
+            Wait-Process -Id $env:NIXTIFY_PARENT -ErrorAction SilentlyContinue
             for ($i=0; $i -lt 50; $i++) {
-                try { [IO.File]::Delete($env:MYSTIFY_RETIRED); break } catch { Start-Sleep -Milliseconds 200 }
+                try { [IO.File]::Delete($env:NIXTIFY_RETIRED); break } catch { Start-Sleep -Milliseconds 200 }
             }
-            try { [IO.Directory]::Delete([IO.Path]::GetDirectoryName($env:MYSTIFY_RETIRED), $false) } catch {}
+            try { [IO.Directory]::Delete([IO.Path]::GetDirectoryName($env:NIXTIFY_RETIRED), $false) } catch {}
         "#])
-        .env("MYSTIFY_PARENT", std::process::id().to_string())
-        .env("MYSTIFY_RETIRED", &retired)
+        .env("NIXTIFY_PARENT", std::process::id().to_string())
+        .env("NIXTIFY_RETIRED", &retired)
         .current_dir(std::env::temp_dir())
         .creation_flags(0x08000000) // CREATE_NO_WINDOW
         .spawn();
