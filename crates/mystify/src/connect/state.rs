@@ -140,7 +140,7 @@ pub(super) fn controllable(s: &PlayerState) -> bool {
 }
 
 /// The quality fields reported to Spotify Connect, taken from the stream
-/// Mystify is actually playing rather than fixed constants.
+/// Nixtify is actually playing rather than fixed constants.
 fn playback_quality(
     quality: mystify_core::spclient::AudioQuality,
     format: Option<u32>,

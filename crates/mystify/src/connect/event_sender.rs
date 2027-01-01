@@ -966,7 +966,7 @@ mod tests {
 
     #[test]
     fn unsent_plays_wait_on_disk_with_their_numbers() {
-        let dir = std::env::temp_dir().join(format!("mystify-outbox-{}", Uuid::new_v4()));
+        let dir = std::env::temp_dir().join(format!("nixtify-outbox-{}", Uuid::new_v4()));
         fs::create_dir_all(&dir).unwrap();
         let play = |n: u64| sample_report(&format!("spotify:track:{n}"), "spotify:album:a", 0, n, n * 1000, 40_000);
         let mut outbox = Outbox::open(dir.clone());
