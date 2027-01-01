@@ -7,11 +7,10 @@
 **Your music. Your space. A native music experience built in Rust.**
 
 [![Platform](https://img.shields.io/badge/platform-Windows-367bf5?style=flat-square)](#platform-support)
-[![Built with Rust](https://img.shields.io/badge/built%20with-Rust-orange?style=flat-square)](#build-from-source)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active%20development-8b5cf6?style=flat-square)](#project-status)
 
-[Features](#features) · [Getting started](#getting-started) · [Build from source](#build-from-source) · [Roadmap](#roadmap) · [License](#license)
+[Features](#features) · [Roadmap](#roadmap) · [License](#license)
 
 </div>
 
@@ -60,53 +59,6 @@ The goal is simple: make a music player that feels personal, responsive, express
 
 *Availability can vary by platform, account, network, and connected device. Spotify is a third-party service and its own account requirements and terms apply.*
 
-## Getting started
-
-Nixtify does not have an official packaged release yet. During this rebrand phase, use the source build instructions below if you want to explore the project.
-
-1. Install Rust using [rustup](https://rustup.rs/).
-2. Install the native build tools required by your operating system.
-3. Clone this repository.
-4. Build and run the desktop application.
-
-## Build from source
-
-### Requirements
-- Rust toolchain (the workspace currently targets Rust 1.90 or newer).
-- A C/C++ build toolchain appropriate for your operating system.
-- Platform graphics, audio, and windowing development libraries.
-
-### Windows
-
-Install the Visual Studio C++ Build Tools and Rust, then run:
-
-```powershell
-git clone https://github.com/NixlekRaven/Nixtify.git
-cd Nixtify
-cargo build --locked --release -p mystify
-```
-
-The desktop executable is produced in `target/release/Nixtify.exe`.
-
-### Linux
-
-Install Rust and the development packages required for your distribution, then:
-
-```bash
-git clone https://github.com/NixlekRaven/Nixtify.git
-cd Nixtify
-cargo run --locked --release -p mystify
-```
-
-### macOS
-
-Install Xcode Command Line Tools and Rust, then:
-
-```bash
-git clone https://github.com/NixlekRaven/Nixtify.git
-cd Nixtify
-cargo run --locked --release -p mystify
-```
 
 ## Roadmap
 
