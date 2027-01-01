@@ -109,7 +109,7 @@ pub fn build_set_activity_payload(
             {
                 a.art_url.as_str()
             } else {
-                "mystify"
+                "nixtify"
             };
             let large_text = if a.album.trim().is_empty() {
                 "Nixtify".to_owned()
@@ -426,9 +426,9 @@ mod tests {
     }
 
     #[test]
-    fn effective_app_id_falls_back_to_default_mystify_id() {
-        assert_eq!(effective_app_id(""), DEFAULT_APP_ID);
-        assert_eq!(effective_app_id("   "), DEFAULT_APP_ID);
+    fn effective_app_id_requires_user_owned_application_id() {
+        assert_eq!(effective_app_id(""), "");
+        assert_eq!(effective_app_id("   "), "");
         assert_eq!(effective_app_id(" 999888777 "), "999888777");
     }
 
