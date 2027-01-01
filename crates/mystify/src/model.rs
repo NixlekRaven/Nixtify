@@ -2424,6 +2424,8 @@ mod tests {
             Some(Route::item(LIKED))
         );
         assert_eq!(Route::link("other:track:abc"), None);
+        assert_eq!(Route::link(LOCAL), Some(Route::Files));
+        assert_eq!(Route::link(LEGACY_LOCAL), Some(Route::Files));
         assert_eq!(
             Route::link("spotify:user:a:folder:b"),
             Some(Route::Library("spotify:user:a:folder:b".into()))
