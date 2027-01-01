@@ -28,7 +28,7 @@ fi
 
 if [ ! -x "$BIN_SRC" ]; then
   echo "Building Nixtify in release mode..."
-  (cd "$REPO_ROOT" && cargo build --locked --release -p nixtify)
+  (cd "$REPO_ROOT" && cargo build --locked --release -p mystify)
 fi
 
 install -Dm755 "$BIN_SRC" "$BIN_DIR/Nixtify"
