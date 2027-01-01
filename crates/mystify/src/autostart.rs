@@ -3,7 +3,7 @@ use std::{io, path::Path};
 use windows_registry::CURRENT_USER;
 
 const RUN: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const NAME: &str = "Mystify";
+const NAME: &str = "Nixtify";
 const NORMAL: &str = "--autostart";
 const MINIMIZED: &str = "--autostart-minimized";
 
@@ -93,7 +93,7 @@ pub fn clear_for(exe: &Path) -> io::Result<()> {
     write(RUN, exe, Mode::Off)
 }
 
-/// If the startup Run entry points to another Mystify executable,
+/// If the startup Run entry points to another Nixtify executable,
 /// retarget it to `exe` while preserving the chosen startup mode.
 pub fn retarget_to(exe: &Path) {
     let Ok(value) = CURRENT_USER.open(RUN).and_then(|k| k.get_string(NAME)) else {
@@ -130,34 +130,34 @@ mod tests {
 
     #[test]
     fn parses_and_formats_the_run_command() {
-        let value = r#""D:\Музыка и видео\Mystify portable.exe" --autostart-minimized"#;
+        let value = r#""D:\Музыка и видео\Nixtify portable.exe" --autostart-minimized"#;
         let (path, arg) = parse(value).unwrap();
         assert_eq!(
             Path::new(path),
-            Path::new(r"D:\Музыка и видео\Mystify portable.exe")
+            Path::new(r"D:\Музыка и видео\Nixtify portable.exe")
         );
         assert_eq!(Mode::from_arg(Some(arg)), Mode::Minimized);
-        assert_eq!(parse(r"C:\Mystify.exe --autostart"), None);
-        assert_eq!(parse(r#""C:\Mystify.exe""#), None);
+        assert_eq!(parse(r"C:\Nixtify.exe --autostart"), None);
+        assert_eq!(parse(r#""C:\Nixtify.exe""#), None);
         assert_eq!(
-            command(Path::new(r"C:\Mystify.exe"), Mode::Off).unwrap(),
+            command(Path::new(r"C:\Nixtify.exe"), Mode::Off).unwrap(),
             None
         );
         assert_eq!(
-            command(Path::new(r"C:\Mystify\Mystify.exe"), Mode::Normal)
+            command(Path::new(r"C:\Nixtify\Nixtify.exe"), Mode::Normal)
                 .unwrap()
                 .as_deref(),
-            Some(r#""C:\Mystify\Mystify.exe" --autostart"#)
+            Some(r#""C:\Nixtify\Nixtify.exe" --autostart"#)
         );
-        let long = format!(r"C:\{}\Mystify.exe", "a".repeat(260));
+        let long = format!(r"C:\{}\Nixtify.exe", "a".repeat(260));
         assert!(command(Path::new(&long), Mode::Normal).is_err());
     }
 
     #[test]
     fn startup_round_trip() -> io::Result<()> {
-        let key = format!(r"Software\MystifyTest-{}", uuid::Uuid::new_v4());
-        let installed = Path::new(r"C:\Program Files\Mystify\Mystify.exe");
-        let portable = Path::new(r"D:\Музыка и видео\Mystify portable.exe");
+        let key = format!(r"Software\NixtifyTest-{}", uuid::Uuid::new_v4());
+        let installed = Path::new(r"C:\Program Files\Nixtify\Nixtify.exe");
+        let portable = Path::new(r"D:\Музыка и видео\Nixtify portable.exe");
         assert_eq!(read(&key, installed)?, Mode::Off);
         write(&key, installed, Mode::Normal)?;
         assert_eq!(read(&key, installed)?, Mode::Normal);
@@ -167,7 +167,7 @@ mod tests {
         assert_eq!(read(&key, portable)?, Mode::Minimized);
         assert_eq!(
             CURRENT_USER.open(&key)?.get_string(NAME)?,
-            r#""D:\Музыка и видео\Mystify portable.exe" --autostart-minimized"#
+            r#""D:\Музыка и видео\Nixtify portable.exe" --autostart-minimized"#
         );
         write(&key, portable, Mode::Off)?;
         write(&key, portable, Mode::Off)?;
