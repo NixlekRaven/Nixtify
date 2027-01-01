@@ -1,11 +1,10 @@
 // @name Colors from the cover
 // @description Buttons and highlights take on the color of the cover that is playing.
-// @about Dynamically adapts Mystify's accent color to match the artwork of the currently playing track, automatically brightening dark album covers so controls stay legible on dark surfaces.
+// @about Dynamically adapts Nixtify's accent color to match the artwork of the currently playing track, automatically brightening dark album covers so controls stay legible on dark surfaces.
 // @icon Sparkles
 // @category Appearance, Theme
 // @example Live accent sync: Play tracks from different albums and watch play buttons, active icons, and progress highlights shift to match each cover.
 // @version 1.0
-// @author Mystify
 
 (function CoverAccent() {
     // Light enough to be read on dark panels.
@@ -17,8 +16,8 @@
     };
     const paint = () => {
         const color = Spicetify.Player.data?.item.color;
-        if (color) Mystify.theme.set({ accent: brighten(color) });
-        else Mystify.theme.reset();
+        if (color) Nixtify.theme.set({ accent: brighten(color) });
+        else Nixtify.theme.reset();
     };
     Spicetify.Player.addEventListener("songchange", paint);
     // The color of a cover can arrive a moment after the song.
