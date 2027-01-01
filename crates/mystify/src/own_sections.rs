@@ -142,7 +142,8 @@ mod tests {
     #[test]
     fn own_sections_replace_themselves_behind_the_shortcuts() {
         let spotify = |id: &str| HomeSection { uri: format!("spotify:section:{id}"), title: id.into(), subtitle: String::new(), cards: vec![] };
-        let mut h = HomeData { sections: vec![spotify("grid"), spotify("a")], ..Default::default() };
+        let legacy = HomeSection { uri: format!("{LEGACY_OWN}forgotten"), title: "Old".into(), subtitle: String::new(), cards: vec![] };
+        let mut h = HomeData { sections: vec![spotify("grid"), legacy, spotify("a")], ..Default::default() };
         for _ in 0..2 {
             place(&mut h, [section("x", "X", vec![card("1")]), section("empty", "E", vec![])]);
             assert_eq!(h.sections.iter().map(|s| s.title.as_str()).collect::<Vec<_>>(), ["grid", "X", "a"]);
