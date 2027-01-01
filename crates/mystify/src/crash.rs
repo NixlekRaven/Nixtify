@@ -517,7 +517,7 @@ struct NixtifyLogger;
 static LOGGER: NixtifyLogger = NixtifyLogger;
 
 fn is_own_log_target(target: &str) -> bool {
-    target.starts_with("nixtify")
+    target.starts_with("nixtify") || target.starts_with("mystify")
         || target.starts_with("rust_glass")
         || target.starts_with("stopify")
 }
