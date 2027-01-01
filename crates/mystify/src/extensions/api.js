@@ -1242,11 +1242,13 @@
 
     global.Spicetify = api;
     global.Mystify = Mystify;
+    // Nixtify is the canonical product namespace; keep old names for installed extensions.
+    global.Nixtify = Mystify;
     // Preserve the API and settings of extensions installed before the rename.
     global.Stopify = Mystify;
     global.window = global.self = global;
     global.alert = (message) => notify(message);
-    global.navigator = { userAgent: `Mystify/${info.version}`, language: info.language, clipboard: { writeText: copy } };
+    global.navigator = { userAgent: `Nixtify/${info.version}`, language: info.language, clipboard: { writeText: copy } };
     for (const name of ["document", "MutationObserver", "HTMLElement", "customElements"]) define(global, name, pageOnly(name));
 
     // ---- What the app says ---------------------------------------------------------------------
