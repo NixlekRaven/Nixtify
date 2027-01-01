@@ -238,7 +238,7 @@ pub fn playlist_cover_art(path: &str) -> ImageSet {
 pub fn custom_background_art(path: &str) -> ImageSet {
     ImageSet {
         sources: vec![ImageSource {
-            url: format!("mystify-cover:{path}"),
+            url: format!("nixtify-cover:{path}"),
             width: Some(1920),
             height: Some(1080),
         }],
