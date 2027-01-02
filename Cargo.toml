@@ -32,7 +32,7 @@ panic = "abort"
 strip = "symbols"
 
 # Keep hot DSP, audio codec, crypto, image, and GPU crates at full speed.
-[profile.release.package.mystify-audio]
+[profile.release.package.nixtify-audio]
 opt-level = 3
 [profile.release.package.rust-glass]
 opt-level = 3

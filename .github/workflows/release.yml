@@ -1,4 +1,4 @@
-# Makes the Windows installer and publishes it as a GitHub release.
+# Packages the Windows 10/11 app and publishes it as a GitHub release.
 # A release only happens when someone starts this by hand on main. A pull request that touches the
 # installer builds the same files to try them, and publishes nothing.
 name: Release
@@ -57,9 +57,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Test
-        run: cargo test --locked -p mystify
+        run: cargo test --locked -p nixtify
       - name: Build
-        run: cargo build --locked --release -p mystify
+        run: cargo build --locked --release -p nixtify
       - name: Package
         shell: pwsh
         run: ./scripts/package-windows.ps1

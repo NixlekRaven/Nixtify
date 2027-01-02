@@ -2025,7 +2025,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "743fb55ba31b18fb1ecef6bdc9aa2743314978ac084044301a7eee33fb99a20d"
 
 [[package]]
-name = "mystify"
+name = "nixtify"
 version = "0.10.3"
 dependencies = [
  "base64 0.22.1",
@@ -2037,8 +2037,8 @@ dependencies = [
  "libc",
  "lofty",
  "log",
- "mystify-core",
- "mystify-player",
+ "nixtify-core",
+ "nixtify-player",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
@@ -2062,7 +2062,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mystify-audio"
+name = "nixtify-audio"
 version = "0.10.3"
 dependencies = [
  "claxon",
@@ -2077,7 +2077,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mystify-core"
+name = "nixtify-core"
 version = "0.10.3"
 dependencies = [
  "anyhow",
@@ -2086,8 +2086,8 @@ dependencies = [
  "if-addrs",
  "md-5",
  "mdns-sd",
- "mystify-audio",
- "mystify-proto",
+ "nixtify-audio",
+ "nixtify-proto",
  "protobuf",
  "quick-xml",
  "reqwest",
@@ -2105,18 +2105,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "mystify-player"
+name = "nixtify-player"
 version = "0.10.3"
 dependencies = [
- "mystify-audio",
- "mystify-core",
+ "nixtify-audio",
+ "nixtify-core",
  "serde",
  "serde_json",
  "tokio",
 ]
 
 [[package]]
-name = "mystify-proto"
+name = "nixtify-proto"
 version = "0.10.3"
 
 [[package]]

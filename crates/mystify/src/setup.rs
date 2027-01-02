@@ -367,7 +367,7 @@ fn setup_screens() {
     use rust_glass::{headless::Headless, input::Event as E};
     let mut host = Headless::new(610, 506, 1.).unwrap();
     let save = |h: &Headless, name: &str| {
-        if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS").or_else(|| std::env::var_os("MYSTIFY_SETUP_SHOTS")) {
+        if let Some(dir) = std::env::var_os("NIXTIFY_SETUP_SHOTS") {
             image::RgbaImage::from_raw(610, 506, h.pixels())
                 .unwrap()
                 .save(Path::new(&dir).join(name))
