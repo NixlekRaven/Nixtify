@@ -49,18 +49,18 @@ jobs:
           targets: ${{ matrix.targets }}
       - uses: Swatinem/rust-cache@v2
       - name: Test
-        run: cargo test --locked --no-fail-fast -p rust-glass -p mystify -p mystify-player -p mystify-audio -p mystify-core -p mystify-proto ${{ matrix.skip }}
+        run: cargo test --locked --no-fail-fast -p rust-glass -p nixtify -p nixtify-player -p nixtify-audio -p nixtify-core -p nixtify-proto ${{ matrix.skip }}
       # WGSL is only compiled when the program starts, so draw once on a software adapter: WARP
       # on Windows, lavapipe on Linux, Metal on macOS.
       - name: Draw on a software adapter
         if: ${{ !cancelled() }}
-        run: cargo test --locked --no-fail-fast -p rust-glass -p mystify -p mystify-player -p mystify-audio -p mystify-core -p mystify-proto --tests see_through_glass -- --ignored --nocapture
+        run: cargo test --locked --no-fail-fast -p rust-glass -p nixtify -p nixtify-player -p nixtify-audio -p nixtify-core -p nixtify-proto --tests see_through_glass -- --ignored --nocapture
       - name: Build
         if: ${{ !cancelled() }}
         env:
           # As in the Info.plist of scripts/package-macos.sh.
           MACOSX_DEPLOYMENT_TARGET: '12.0'
-        run: cargo build --locked --release -p mystify ${{ matrix.build }}
+        run: cargo build --locked --release -p nixtify ${{ matrix.build }}
       - name: Pack for trying it out
         if: ${{ !cancelled() && runner.os == 'Linux' }}
         run: |
