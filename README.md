@@ -6,7 +6,7 @@
 
 **Your music. Your space. A native music experience built in Rust.**
 
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-367bf5?style=flat-square)](#platform-support)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-367bf5?style=flat-square)](#platform-support)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Status](https://img.shields.io/badge/status-active%20development-8b5cf6?style=flat-square)](#project-status)
 
@@ -62,7 +62,7 @@ The goal is simple: make a music player that feels personal, responsive, express
 
 ## Platform support
 
-The codebase targets **Windows, Linux, and macOS**. The CI workflow builds and tests all three platforms; installer and release availability is still being brought into line with the new Nixtify identity. No official Nixtify release download is published yet.
+Nixtify currently supports **Windows 10 and Windows 11 only**. Linux and macOS are not supported or tested targets at this stage. Support for additional platforms may be considered in the future, but there is no commitment or schedule. No official Nixtify release download is published yet.
 
 ## Roadmap
 
@@ -72,7 +72,7 @@ Nixtify is intended to grow beyond a straight rebrand. Planned work includes:
 - A refreshed visual language built around the new Nixtify identity.
 - More distinctive playback, library, and discovery experiences.
 - Expanded customization and extension capabilities.
-- Performance, reliability, accessibility, and cross-platform improvements.
+- Performance, reliability, accessibility, and Windows compatibility improvements.
 - A clean release and update process under the Nixtify project.
 
 Roadmap items are goals, not promises or release commitments. Priorities may change as development progresses.
