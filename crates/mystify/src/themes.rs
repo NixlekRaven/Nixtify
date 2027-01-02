@@ -7,7 +7,7 @@ use crate::model::BackgroundMotionStyle;
 mod editor;
 pub mod files;
 mod gallery;
-pub use files::{folder, is_own, Library, PICTURE};
+pub use files::{folder, is_own, Library, LEGACY_PICTURE, PICTURE};
 
 pub const FONT: &str = "Spotify Mix UI";
 pub const TITLE_FONT: &str = "Spotify Mix UI Title";
