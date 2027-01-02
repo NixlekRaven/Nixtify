@@ -499,7 +499,7 @@ impl PreloadedDesk {
         );
         // Pre-decode custom wallpaper while the window and GPU initialize so frame 1 paints without flash.
         if let Some(bg) = extra.custom_background.as_deref() {
-            jobs.image(format!("mystify-cover:{bg}"), false, true);
+            jobs.image(format!("nixtify-cover:{bg}"), false, true);
         }
         let mut serial = 0u64;
         let mut loading = HashMap::new();

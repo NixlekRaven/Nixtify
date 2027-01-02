@@ -4,7 +4,8 @@ pub use mystify_core::spclient::AudioQuality;
 
 pub const LIKED: &str = COLLECTION_TRACKS_URI;
 /// Local playback context followed by the full URI of the credited artist.
-pub const LIKED_BY: &str = "mystify:liked:";
+pub const LIKED_BY: &str = "nixtify:liked:";
+pub const LEGACY_LIKED_BY: &str = "mystify:liked:";
 pub const LOCAL: &str = "nixtify:files";
 /// Stored in older profiles and still accepted as an incoming playback context.
 pub const LEGACY_LOCAL: &str = "mystify:files";
@@ -108,10 +109,10 @@ impl Route {
         if raw == LOCAL || raw == LEGACY_LOCAL {
             return Some(Self::Files);
         }
-        if raw.starts_with(moods::CONTEXT) {
+        if raw.starts_with(moods::CONTEXT) || raw.starts_with(moods::LEGACY_CONTEXT) {
             return Some(Self::item(LIKED));
         }
-        if let Some(artist) = raw.strip_prefix(LIKED_BY) {
+        if let Some(artist) = raw.strip_prefix(LIKED_BY).or_else(|| raw.strip_prefix(LEGACY_LIKED_BY)) {
             let id = artist.strip_prefix("spotify:artist:")?;
             return (!id.is_empty() && id.chars().all(|c| c.is_ascii_alphanumeric()))
                 .then(|| Self::LikedBy(artist.into()));
@@ -2426,6 +2427,10 @@ mod tests {
         assert_eq!(Route::link("other:track:abc"), None);
         assert_eq!(Route::link(LOCAL), Some(Route::Files));
         assert_eq!(Route::link(LEGACY_LOCAL), Some(Route::Files));
+        assert_eq!(Route::link("nixtify:liked:spotify:artist:abc"), Some(Route::LikedBy("spotify:artist:abc".into())));
+        assert_eq!(Route::link("mystify:liked:spotify:artist:abc"), Some(Route::LikedBy("spotify:artist:abc".into())));
+        assert_eq!(Route::link("nixtify:liked:tag:sad"), Some(Route::item(LIKED)));
+        assert_eq!(Route::link("mystify:liked:tag:sad"), Some(Route::item(LIKED)));
         assert_eq!(
             Route::link("spotify:user:a:folder:b"),
             Some(Route::Library("spotify:user:a:folder:b".into()))

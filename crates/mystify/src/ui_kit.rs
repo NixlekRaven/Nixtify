@@ -1330,7 +1330,8 @@ impl Art {
 
     pub fn clear_local_failures(&mut self) {
         self.failed
-            .retain(|u, _| !u.starts_with(mystify_core::local_files::LOCAL_ART_PREFIX));
+            .retain(|u, _| !u.starts_with(mystify_core::local_files::LOCAL_ART_PREFIX)
+                && !u.starts_with(mystify_core::local_files::LEGACY_LOCAL_ART_PREFIX));
     }
 
     pub fn preload_avatar(&mut self, ctx: &Context, jobs: &Jobs, art: &ImageSet, quality: ArtworkQuality) {

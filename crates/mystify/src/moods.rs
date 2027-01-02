@@ -8,7 +8,8 @@ const MIN_SONGS: usize = 3;
 const MAX_CHIPS: usize = 30;
 const RETRY: Duration = Duration::from_secs(30);
 /// Playback contexts of the filtered list, followed by the word.
-pub const CONTEXT: &str = "mystify:liked:tag:";
+pub const CONTEXT: &str = "nixtify:liked:tag:";
+pub const LEGACY_CONTEXT: &str = "mystify:liked:tag:";
 
 #[derive(Default)]
 pub struct Moods {
