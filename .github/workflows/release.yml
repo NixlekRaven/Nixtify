@@ -57,9 +57,9 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
       - name: Test
-        run: cargo test --locked -p mystify
+        run: cargo test --locked -p nixtify
       - name: Build
-        run: cargo build --locked --release -p mystify
+        run: cargo build --locked --release -p nixtify
       - name: Package
         shell: pwsh
         run: ./scripts/package-windows.ps1
