@@ -278,7 +278,8 @@ mod tests {
             "liked": "mystify:liked:spotify:artist:abc",
             "found": "mystify:found:spotify:playlist:abc?song?query",
             "local_art": "mystify-local-art:spotify:local:track",
-            "extension_art": "mystify-ext-asset:/old/extensions/preview.png",
+            "extension_art": format!("mystify-ext-asset:{}", old.join("extensions/preview.png").display()),
+            "import_art": format!("mystify-import-art:{}", old.join("imports/a.jpg").display()),
             "tracklist": "mystify:tracklist:liked",
         });
         fs::write(old.join("local_files.json"), cover.to_string()).unwrap();
@@ -293,7 +294,8 @@ mod tests {
         assert_eq!(cover["liked"], "nixtify:liked:spotify:artist:abc");
         assert_eq!(cover["found"], "nixtify:found:spotify:playlist:abc?song?query");
         assert_eq!(cover["local_art"], "nixtify-local-art:spotify:local:track");
-        assert_eq!(cover["extension_art"], "nixtify-ext-asset:/old/extensions/preview.png");
+        assert_eq!(cover["extension_art"], format!("nixtify-ext-asset:{}", new.join("extensions/preview.png").display()));
+        assert_eq!(cover["import_art"], format!("nixtify-import-art:{}", new.join("imports/a.jpg").display()));
         assert_eq!(cover["tracklist"], "nixtify:tracklist:liked");
         let prefs: serde_json::Value = serde_json::from_slice(&fs::read(new.join("prefs.json")).unwrap()).unwrap();
         assert_eq!(prefs["last_context_uri"], "nixtify:files");
