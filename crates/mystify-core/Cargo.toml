@@ -1,12 +1,12 @@
 [package]
-name = "mystify-core"
+name = "nixtify-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 
 [dependencies]
-mystify-proto = { path = "../mystify-proto" }
-mystify-audio = { path = "../mystify-audio" }
+mystify-proto = { package = "nixtify-proto", path = "../mystify-proto" }
+mystify-audio = { package = "nixtify-audio", path = "../mystify-audio" }
 serde.workspace = true
 serde_json.workspace = true
 quick-xml = "0.41"
