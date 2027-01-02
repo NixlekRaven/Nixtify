@@ -2039,6 +2039,30 @@ fn a_shortened_playlist_is_not_taken_for_all_of_it() {
 }
 
 #[cfg(test)]
+mod art_uri_tests {
+    use super::*;
+
+    #[test]
+    fn current_and_legacy_art_schemes_are_both_recognized() {
+        for uri in [
+            "nixtify-local-art:spotify:local:track",
+            "mystify-local-art:spotify:local:track",
+            "nixtify-import-art:/music/cover.png",
+            "mystify-import-art:/music/cover.png",
+            "nixtify-cover:/profile/covers/wallpaper.png",
+            "mystify-cover:/profile/covers/wallpaper.png",
+            "nixtify-ext-asset:/profile/extensions/cover.png",
+            "mystify-ext-asset:/profile/extensions/cover.png",
+            "nixtify-theme:/profile/themes/wallpaper.png",
+            "mystify-theme:/profile/themes/wallpaper.png",
+        ] {
+            assert!(Jobs::is_local_art(uri), "not recognized: {uri}");
+        }
+        assert!(!Jobs::is_local_art("https://example.com/cover.png"));
+    }
+}
+
+#[cfg(test)]
 mod radio_tests {
     use super::*;
 
