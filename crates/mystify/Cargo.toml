@@ -1,5 +1,5 @@
 [package]
-name = "mystify"
+name = "nixtify"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
@@ -15,8 +15,8 @@ lab = ["mystify-player/lab"]
 
 [dependencies]
 rust-glass = { path = "../../vendor/rust-glass" }
-mystify-core = { path = "../mystify-core" }
-mystify-player = { path = "../mystify-player" }
+mystify-core = { package = "nixtify-core", path = "../mystify-core" }
+mystify-player = { package = "nixtify-player", path = "../mystify-player" }
 log = "0.4"
 tokio = { workspace = true, features = ["time"] }
 serde.workspace = true
