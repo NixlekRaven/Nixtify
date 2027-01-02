@@ -73,9 +73,21 @@ fn adopt(old: &Path, new: &Path) -> bool {
         let path = new.join(file);
         let Ok(text) = fs::read_to_string(&path) else { continue };
         let fixed = text
+            // Rewrite app-owned identifiers in persisted JSON. Runtime parsers keep accepting
+            // these old forms too, so interrupted or partial migrations remain readable.
             .replace(&format!("{legacy}-cover:"), "nixtify-cover:")
             .replace(&format!("{legacy}:section:"), "nixtify:section:")
             .replace(&format!("{legacy}:files"), "nixtify:files")
+            .replace("mystify-cover:", "nixtify-cover:")
+            .replace("mystify-import-art:", "nixtify-import-art:")
+            .replace("mystify-local-art:", "nixtify-local-art:")
+            .replace("mystify-ext-asset:", "nixtify-ext-asset:")
+            .replace("mystify:section:", "nixtify:section:")
+            .replace("mystify:files", "nixtify:files")
+            .replace("mystify:liked:", "nixtify:liked:")
+            .replace("mystify:found:", "nixtify:found:")
+            .replace("mystify:tracklist:", "nixtify:tracklist:")
+            .replace("mystify:dj:", "nixtify:dj:")
             .replace(&from, &to);
         if fixed != text {
             crate::util::replace_file(&path, fixed);
@@ -263,6 +275,11 @@ mod tests {
             "cover": format!("{name}-cover:{}", old.join("covers").join("a.jpg").display()),
             "section": format!("{name}:section:new-releases"),
             "files": format!("{name}:files"),
+            "liked": "mystify:liked:spotify:artist:abc",
+            "found": "mystify:found:spotify:playlist:abc?song?query",
+            "local_art": "mystify-local-art:spotify:local:track",
+            "extension_art": "mystify-ext-asset:/old/extensions/preview.png",
+            "tracklist": "mystify:tracklist:liked",
         });
         fs::write(old.join("local_files.json"), cover.to_string()).unwrap();
         fs::write(old.join("prefs.json"), serde_json::json!({ "last_context_uri": format!("{name}:files") }).to_string()).unwrap();
@@ -273,6 +290,11 @@ mod tests {
         assert_eq!(cover["cover"], format!("nixtify-cover:{}", new.join("covers").join("a.jpg").display()));
         assert_eq!(cover["section"], "nixtify:section:new-releases");
         assert_eq!(cover["files"], "nixtify:files");
+        assert_eq!(cover["liked"], "nixtify:liked:spotify:artist:abc");
+        assert_eq!(cover["found"], "nixtify:found:spotify:playlist:abc?song?query");
+        assert_eq!(cover["local_art"], "nixtify-local-art:spotify:local:track");
+        assert_eq!(cover["extension_art"], "nixtify-ext-asset:/old/extensions/preview.png");
+        assert_eq!(cover["tracklist"], "nixtify:tracklist:liked");
         let prefs: serde_json::Value = serde_json::from_slice(&fs::read(new.join("prefs.json")).unwrap()).unwrap();
         assert_eq!(prefs["last_context_uri"], "nixtify:files");
         // A later one is not touched, and does not replace anything.
