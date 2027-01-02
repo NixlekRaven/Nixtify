@@ -16,4 +16,4 @@ serde_json.workspace = true
 
 [dev-dependencies]
 # Its silent output, so tests of the whole player are not heard.
-mystify-audio = { path = "../mystify-audio", features = ["lab"] }
+mystify-audio = { package = "nixtify-audio", path = "../mystify-audio", features = ["lab"] }
