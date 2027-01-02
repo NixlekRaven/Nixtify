@@ -1,4 +1,5 @@
-# Builds and tests Nixtify on its supported platforms: Windows 10 and Windows 11.
+# Builds and tests Nixtify on a GitHub-hosted Windows runner.
+# Windows 10 and Windows 11 remain the only supported desktop OS versions.
 # This workflow publishes nothing.
 name: Checks
 
@@ -19,7 +20,7 @@ concurrency:
 
 jobs:
   test:
-    name: Windows 10/11
+    name: Windows
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
