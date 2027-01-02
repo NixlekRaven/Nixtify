@@ -587,7 +587,7 @@ console.log("hi");
     assert_eq!(m.homepage, "https://example.com/organizer");
     assert!(extension_image_set("https://example.com/screen1.png").is_some());
     assert!(extension_image_set("previews/demo.jpg")
-        .is_some_and(|s| s.sources[0].url.starts_with("mystify-ext-asset:")));
+        .is_some_and(|s| s.sources[0].url.starts_with("nixtify-ext-asset:")));
     assert!(extension_image_set("../escape.png").is_none());
     assert!(extension_image_set("script.js").is_none());
 

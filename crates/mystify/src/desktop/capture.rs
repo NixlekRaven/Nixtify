@@ -675,7 +675,7 @@ mod tests {
     #[test]
     fn dirty_and_move_rects_ignore_updates_outside_window_crop() {
         let crop = r(0, 0, 960, 1080);
-        // HyperTask animating on the right half of a 1920x1080 monitor must not wake Mystify.
+        // HyperTask animating on the right half of a 1920x1080 monitor must not wake Nixtify.
         let right_half = [r(960, 0, 1920, 1080)];
         assert!(!rects_overlap_crop(crop, &right_half, &[]));
         assert!(!rects_overlap_crop(crop, &[], &[]));

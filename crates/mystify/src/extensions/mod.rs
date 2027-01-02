@@ -170,7 +170,7 @@ impl Meta {
                 "Nixtify.catalog",
                 // The old namespace remains supported for extensions written before the rename.
                 "Mystify.playlists",
-                "Mystify.playlists",
+                "Mystify.playlist",
                 "Mystify.library",
                 "Mystify.catalog",
                 "Stopify.playlists",
@@ -256,7 +256,7 @@ pub(super) fn extension_image_set(raw: &str) -> Option<ImageSet> {
         raw.to_owned()
     } else {
         let abs = folder().join(raw);
-        format!("mystify-ext-asset:{}", abs.display())
+        format!("nixtify-ext-asset:{}", abs.display())
     };
     Some(ImageSet {
         sources: vec![ImageSource {

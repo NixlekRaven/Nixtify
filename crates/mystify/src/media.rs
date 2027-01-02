@@ -1250,7 +1250,7 @@ impl Media {
 #[cfg(windows)]
 fn local_cover_bytes(url: &str) -> Option<Vec<u8>> {
     use std::path::Component;
-    let raw = url.strip_prefix("mystify-cover:")?;
+    let raw = url.strip_prefix("nixtify-cover:").or_else(|| url.strip_prefix("mystify-cover:"))?;
     let path = std::path::PathBuf::from(raw);
     let covers = mystify_core::user_data::data_dir().join("covers");
     if !path.is_absolute()
@@ -1268,7 +1268,7 @@ fn local_cover_bytes(url: &str) -> Option<Vec<u8>> {
 
 #[cfg(windows)]
 fn fetch_art_bytes(client: &reqwest::Client, url: &str) -> Option<Vec<u8>> {
-    if let Some(uri) = url.strip_prefix(mystify_core::local_files::LOCAL_ART_PREFIX) {
+    if let Some(uri) = url.strip_prefix(mystify_core::local_files::LOCAL_ART_PREFIX).or_else(|| url.strip_prefix(mystify_core::local_files::LEGACY_LOCAL_ART_PREFIX)) {
         let path = mystify_core::local_files::path_for_uri(uri)?;
         let bytes = mystify_core::local_files::cover_art_for_path(&path)?;
         return (!bytes.is_empty() && bytes.len() <= 8 * 1024 * 1024).then_some(bytes);
