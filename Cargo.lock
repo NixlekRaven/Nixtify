@@ -2037,8 +2037,8 @@ dependencies = [
  "libc",
  "lofty",
  "log",
- "mystify-core",
- "mystify-player",
+ "nixtify-core",
+ "nixtify-player",
  "objc2 0.6.5",
  "objc2-app-kit 0.3.2",
  "objc2-foundation 0.3.2",
@@ -2086,8 +2086,8 @@ dependencies = [
  "if-addrs",
  "md-5",
  "mdns-sd",
- "mystify-audio",
- "mystify-proto",
+ "nixtify-audio",
+ "nixtify-proto",
  "protobuf",
  "quick-xml",
  "reqwest",
@@ -2108,8 +2108,8 @@ dependencies = [
 name = "nixtify-player"
 version = "0.10.3"
 dependencies = [
- "mystify-audio",
- "mystify-core",
+ "nixtify-audio",
+ "nixtify-core",
  "serde",
  "serde_json",
  "tokio",
